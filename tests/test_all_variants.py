@@ -72,5 +72,12 @@ def test_every_variant_is_in_a_sheet_group():
 
 
 def test_place_ducks_exist():
-    for n in ("burmese", "burmese-longyi", "thai", "thai-flag", "norway", "norway-winter", "viking"):
+    for n in ("burmese", "burmese-longyi", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
+              "norway-winter", "viking"):
         assert n in VARIANTS and n in GROUPS["Places"]
+
+
+def test_work_ducks_exist():
+    for n in ("data-engineer", "data-janitor", "phd-student", "phd-defended", "epidemiologist", "doctor",
+              "researcher", "reviewer-2", "deadline", "blood-donor"):
+        assert n in VARIANTS and n in GROUPS["Work"]

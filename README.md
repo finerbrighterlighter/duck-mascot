@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 58 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 70 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -80,8 +80,20 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | | `party-hat` | Celebrations, launches |
 | | `sunglasses`, `coffee`, `laptop` | Holidays, breaks, work |
 | | `beanie`, `scarf`, `winter`, `crown` | Cold weather, winners |
+| Work | `data-engineer` | Hard hat and a database stack |
+| | `data-janitor` | Cap, mop and bucket, tired eyes: data cleaning |
+| | `phd-student` | Tired eyes, a big coffee, a stack of papers |
+| | `phd-defended` | Graduation cap and diploma |
+| | `epidemiologist` | Face mask and an epidemic curve |
+| | `doctor` | Stethoscope |
+| | `researcher` | Glasses and a bell curve |
+| | `reviewer-2` | Angry eyes, glasses, red pen |
+| | `deadline` | Dizzy eyes, laptop, coffee |
+| | `blood-donor` | Plaster, blood drop, happy eyes |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
+| | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |
+| | `myanmar-flag-old` | Myanmar: the 1974–2010 flag (red, blue canton, cogwheel and 14 stars) |
 | | `thai` | Thailand: jasmine garland (phuang malai) |
 | | `thai-flag` | Thailand: the Thai flag |
 | | `norway` | Norway: the Norwegian flag |
@@ -100,7 +112,7 @@ As a 16 px browser-tab icon, the master and the colour variants read well. Props
 
 ## Scroll duck
 
-`out/anim/<variant>-scroll.svg` exists for every filled variant that is not itself a deconstruction (52 files). Each one is made to be inlined in a page.
+`out/anim/<variant>-scroll.svg` exists for the base ducks only: filled variants with no props and no explode (27 files: the master, the colours, the expressions and the poses). Each one is made to be inlined in a page.
 
 ![Scroll frames: assembled, half, exploded, then blueprint lines](out/anim-frames.png)
 
@@ -177,7 +189,7 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 
 ## Tests
 
-`pytest -q` runs about 350 tests, among them:
+`pytest -q` runs about 370 tests, among them:
 
 - The master matches the reference PNG (silhouette and colour).
 - No seams on dark backgrounds, no hairline gaps between parts.

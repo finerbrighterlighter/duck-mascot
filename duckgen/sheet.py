@@ -12,7 +12,10 @@ GROUPS = {
                     "thinking"],
     "Props": ["headphones", "book", "suitcase", "grad-cap", "party-hat", "sunglasses", "beanie", "crown", "scarf",
               "winter", "coffee", "laptop"],
-    "Places": ["burmese", "burmese-longyi", "thai", "thai-flag", "norway", "norway-winter", "viking"],
+    "Work": ["data-engineer", "data-janitor", "phd-student", "phd-defended", "epidemiologist", "doctor", "researcher",
+             "reviewer-2", "deadline", "blood-donor"],
+    "Places": ["burmese", "burmese-longyi", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
+               "norway-winter", "viking"],
     "Seasons": ["thingyan", "songkran", "syttende-mai", "santa", "halloween"],
     "Poses": ["left", "chonk", "bust", "tall", "pancake"],
 }

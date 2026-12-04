@@ -288,6 +288,171 @@
    }
   ]
  },
+ "data-engineer": {
+  "add": [
+   {
+    "prop": "hard_hat",
+    "at": "head.top"
+   },
+   {
+    "prop": "db_stack",
+    "at": "foot_l.base"
+   }
+  ],
+  "recolour": {
+   "prop_light": "#f4f4f4",
+   "prop_dark": "#2c4f9e",
+   "prop_extra": "#9fd3ff"
+  }
+ },
+ "data-janitor": {
+  "add": [
+   {
+    "prop": "cap",
+    "at": "head.top"
+   },
+   {
+    "prop": "mop_bucket",
+    "at": "foot_l.base"
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "recolour": {
+   "prop_accent": "#2c4f9e",
+   "prop_extra": "#b07a3c",
+   "prop_light": "#e6e6e6",
+   "prop_dark": "#3a7bd5"
+  }
+ },
+ "phd-student": {
+  "add": [
+   {
+    "prop": "coffee_big",
+    "at": "body.front"
+   },
+   {
+    "prop": "paper_stack",
+    "at": "foot_l.base"
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "recolour": {
+   "prop_dark": "#5a4636"
+  }
+ },
+ "phd-defended": {
+  "add": [
+   {
+    "prop": "grad_cap",
+    "at": "head.top"
+   },
+   {
+    "prop": "diploma",
+    "at": "body.front"
+   }
+  ]
+ },
+ "epidemiologist": {
+  "add": [
+   {
+    "prop": "face_mask",
+    "at": "beak.tip"
+   },
+   {
+    "prop": "clipboard_epi",
+    "at": "body.front"
+   }
+  ],
+  "recolour": {
+   "prop_light": "#cfe9f7",
+   "prop_extra": "#a0703c"
+  }
+ },
+ "doctor": {
+  "add": [
+   {
+    "prop": "stethoscope",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_dark": "#2b2b2b",
+   "prop_light": "#c9ced6"
+  }
+ },
+ "researcher": {
+  "add": [
+   {
+    "prop": "glasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "clipboard_bell",
+    "at": "body.front"
+   }
+  ],
+  "recolour": {
+   "prop_extra": "#a0703c"
+  }
+ },
+ "reviewer-2": {
+  "add": [
+   {
+    "prop": "red_pen",
+    "at": "body.front"
+   },
+   {
+    "prop": "glasses",
+    "at": "head.top"
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_angry",
+   "eye_r": "eye_r_angry"
+  }
+ },
+ "deadline": {
+  "add": [
+   {
+    "prop": "laptop",
+    "at": "foot_l.base"
+   },
+   {
+    "prop": "coffee_big",
+    "at": "body.front"
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_dizzy",
+   "eye_r": "eye_r_dizzy"
+  }
+ },
+ "blood-donor": {
+  "add": [
+   {
+    "prop": "bandage",
+    "at": "body.side"
+   },
+   {
+    "prop": "blood_drop",
+    "at": "body.side"
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "recolour": {
+   "prop_extra": "#f1c9a5",
+   "prop_accent": "#c8102e"
+  }
+ },
  "burmese": {
   "add": [
    {
@@ -348,6 +513,33 @@
   "recolour": {
    "prop_accent": "#a51931",
    "prop_dark": "#2d2a4a"
+  }
+ },
+ "myanmar-flag": {
+  "add": [
+   {
+    "prop": "myanmar_flag",
+    "at": "foot_l.base"
+   }
+  ],
+  "recolour": {
+   "prop_extra": "#fecb00",
+   "prop_dark": "#34b233",
+   "prop_accent": "#ea2839",
+   "prop_light": "#ffffff"
+  }
+ },
+ "myanmar-flag-old": {
+  "add": [
+   {
+    "prop": "myanmar_flag_old",
+    "at": "foot_l.base"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#e3242b",
+   "prop_dark": "#1b3b8f",
+   "prop_light": "#ffffff"
   }
  },
  "norway": {
