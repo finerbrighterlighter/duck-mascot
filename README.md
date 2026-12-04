@@ -84,7 +84,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `beanie`, `scarf`, `winter`, `crown` | Cold weather, winners |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and bucket, tired eyes: data cleaning |
-| | `phd-student` | Tired eyes, a big coffee, a stack of papers |
+| | `phd-student` | Tired eyes, a pile of papers with a coffee on top |
 | | `phd-defended` | Graduation cap and diploma |
 | | `epidemiologist` | Face mask and an epidemic curve |
 | | `doctor` | Stethoscope |

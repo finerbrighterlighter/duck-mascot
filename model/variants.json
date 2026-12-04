@@ -213,7 +213,13 @@
   "add": [
    {
     "prop": "grad_cap",
-    "at": "head.top"
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#1c1c1c",
+     "prop_light": "#d9d9d9",
+     "prop_accent": "#e6b800",
+     "prop_extra": "#1c1c1c"
+    }
    }
   ]
  },
@@ -341,12 +347,14 @@
  "phd-student": {
   "add": [
    {
-    "prop": "coffee_big",
-    "at": "body.front"
-   },
-   {
-    "prop": "paper_stack",
-    "at": "foot_l.base"
+    "prop": "phd_pile",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#fbfaf3",
+     "prop_extra": "#b9b4a8",
+     "prop_accent": "#ffffff",
+     "prop_dark": "#5a3a22"
+    }
    }
   ],
   "swap": {
@@ -361,7 +369,13 @@
   "add": [
    {
     "prop": "grad_cap",
-    "at": "head.top"
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#1c1c1c",
+     "prop_light": "#d9d9d9",
+     "prop_accent": "#e6b800",
+     "prop_extra": "#1c1c1c"
+    }
    },
    {
     "prop": "diploma",
