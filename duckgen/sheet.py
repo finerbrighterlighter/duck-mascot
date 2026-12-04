@@ -5,12 +5,16 @@ import html
 
 GROUPS = {
     "Master": ["duck"],
-    "Colour": ["station", "navy", "red", "ink", "night", "pastel"],
+    "Colour": ["station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "invert"],
     "Deconstruction": ["exploded", "blueprint", "blueprint-white", "blueprint-yellow", "blueprint-red",
                        "blueprint-ink", "parts-sheet"],
-    "Expressions": ["blink", "quack", "sleep"],
-    "Props": ["headphones", "book", "suitcase", "grad-cap", "party-hat"],
-    "Poses": ["left", "chonk"],
+    "Expressions": ["blink", "quack", "sleep", "wink", "happy", "surprised", "dizzy", "angry", "sad", "love",
+                    "thinking"],
+    "Props": ["headphones", "book", "suitcase", "grad-cap", "party-hat", "sunglasses", "beanie", "crown", "scarf",
+              "winter", "coffee", "laptop"],
+    "Places": ["burmese", "burmese-longyi", "thai", "thai-flag", "norway", "norway-winter", "viking"],
+    "Seasons": ["thingyan", "songkran", "syttende-mai", "santa", "halloween"],
+    "Poses": ["left", "chonk", "bust", "tall", "pancake"],
 }
 BACKGROUNDS = ["#ffffff", "#f2f2f2", "#00205b", "#000000"]
 

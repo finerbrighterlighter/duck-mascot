@@ -137,7 +137,9 @@ ANIMATABLE = ["duck", "station", "navy", "red", "ink", "night", "pastel", "blink
 
 
 def test_animatable_list():
-    assert animatable(VARIANTS) == ANIMATABLE
+    got = animatable(VARIANTS)
+    assert set(ANIMATABLE) <= set(got)
+    assert set(got) == {n for n, v in VARIANTS.items() if v.get("style", "fill") == "fill" and not v.get("explode")}
 
 
 def _states(name):
@@ -149,7 +151,7 @@ def _states(name):
     return render(a.model, t), render(e.model, t)
 
 
-@pytest.mark.parametrize("name", ANIMATABLE)
+@pytest.mark.parametrize("name", animatable(VARIANTS))
 def test_every_animatable_variant(name):
     svg, meta = scroll_svg(name, BASE, LIB, PALS, VARIANTS)
     x, y, w, h = meta["viewBox"]

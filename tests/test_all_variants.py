@@ -1,0 +1,76 @@
+"""Checks that run over every variant in model/variants.json."""
+import json
+from pathlib import Path
+
+import pytest
+
+from duckgen.colour import load_palettes, palette_tones
+from duckgen.model import Model, load_model
+from duckgen.ops import apply_variant
+from duckgen.render import render, screen_bounds
+from duckgen.sheet import GROUPS
+from tests.conftest import raster
+
+ROOT = Path(__file__).parent.parent
+BASE = load_model(ROOT / "model" / "duck.json")
+PALS = load_palettes(ROOT / "model" / "palettes.json")
+LIB = json.loads((ROOT / "model" / "parts_lib.json").read_text())
+VARIANTS = json.loads((ROOT / "model" / "variants.json").read_text())
+FLOATING = {"zzz", "water"}  # props that float near the duck on purpose
+NEW_SHAPE = {"bust", "tall", "pancake", "chonk", "left"}  # change the silhouette on purpose
+
+
+def var(name):
+    return apply_variant(name, VARIANTS[name], BASE, LIB, PALS)
+
+
+@pytest.mark.parametrize("name", list(VARIANTS))
+def test_variant_renders_in_canvas_and_budget(name):
+    v = var(name)
+    s = render(v.model, palette_tones(v.palette), v.style)
+    x1, y1, x2, y2 = screen_bounds(v.model)
+    assert 0 <= x1 and 0 <= y1 and x2 <= 512 and y2 <= 512
+    assert len(s.encode()) < 12 * 1024, len(s.encode())
+
+
+def _bbox(part):
+    pts = [c for b in part.boxes for c in (b.lo, b.hi)] + [q for f in part.flats for q in f.points]
+    return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
+
+
+PROP_CASES = [(n, a["prop"], a["at"].split(".")[0]) for n, s in VARIANTS.items()
+              for a in s.get("add", []) if a["prop"] not in FLOATING]
+
+
+@pytest.mark.parametrize("name, prop, anchor", PROP_CASES)
+def test_prop_touches_its_anchor_part(name, prop, anchor):
+    m = var(name).model
+    (plo, phi), (alo, ahi) = _bbox(m.parts[prop]), _bbox(m.parts[anchor])
+    if anchor.startswith("foot"):  # ground props stand on the ground in front of the feet
+        assert abs(plo[2] - alo[2]) <= 1, f"{prop} does not stand on the ground"
+        return
+    gap = max(max(alo[i] - phi[i], plo[i] - ahi[i], 0) for i in range(3))
+    assert gap <= 2 / m.unit + 2, f"{prop} floats {gap:.1f} from {anchor}"
+
+
+@pytest.mark.parametrize("name", [n for n in VARIANTS if n not in NEW_SHAPE and VARIANTS[n].get("style", "fill") == "fill"
+                                  and not VARIANTS[n].get("explode")])
+def test_duck_silhouette_survives(name):
+    v = var(name)
+    duck_only = Model(v.model.unit, v.model.origin_px, {n: p for n, p in v.model.parts.items() if n in BASE.parts})
+    ref = Model(v.model.unit, v.model.origin_px, BASE.parts)
+    t = palette_tones(PALS["classic"])
+    a = [x > 128 for x in raster(render(duck_only, t), 192).getchannel("A").getdata()]
+    b = [x > 128 for x in raster(render(ref, t), 192).getchannel("A").getdata()]
+    iou = sum(p and q for p, q in zip(a, b)) / sum(p or q for p, q in zip(a, b))
+    assert iou >= 0.9, f"{name}: IoU {iou:.3f}"
+
+
+def test_every_variant_is_in_a_sheet_group():
+    grouped = [v for names in GROUPS.values() for v in names]
+    assert sorted(grouped) == sorted(VARIANTS) and len(grouped) == len(set(grouped))
+
+
+def test_place_ducks_exist():
+    for n in ("burmese", "burmese-longyi", "thai", "thai-flag", "norway", "norway-winter", "viking"):
+        assert n in VARIANTS and n in GROUPS["Places"]

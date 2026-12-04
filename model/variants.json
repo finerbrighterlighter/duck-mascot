@@ -20,6 +20,48 @@
  "pastel": {
   "palette": "pastel"
  },
+ "white": {
+  "recolour": {
+   "plumage": "#f4f2ea",
+   "bill": "#ffb000",
+   "feet": "#ff9000",
+   "shadow": "#c9cdd2"
+  }
+ },
+ "mallard": {
+  "swap": {
+   "head": "head_mallard"
+  },
+  "recolour": {
+   "plumage": "#b8a48c",
+   "prop_dark": "#1f7a45",
+   "bill": "#ffc93c"
+  }
+ },
+ "gold": {
+  "recolour": {
+   "plumage": "#e8b923",
+   "bill": "#c98a00",
+   "feet": "#c98a00"
+  }
+ },
+ "mint": {
+  "recolour": {
+   "plumage": "#8fe3c8",
+   "bill": "#ff8a5c",
+   "feet": "#ff8a5c"
+  }
+ },
+ "invert": {
+  "recolour": {
+   "plumage": "#0040ff",
+   "bill": "#0098ff",
+   "feet": "#0098ff",
+   "shadow": "#606060",
+   "eye": "#f9f9f9",
+   "glint": "#cccccc"
+  }
+ },
  "exploded": {
   "palette": "classic",
   "explode": 1.0
@@ -89,6 +131,60 @@
    }
   ]
  },
+ "wink": {
+  "swap": {
+   "eye_l": "eye_l_closed"
+  }
+ },
+ "happy": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  }
+ },
+ "surprised": {
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide",
+   "beak": "beak_open"
+  }
+ },
+ "dizzy": {
+  "swap": {
+   "eye_l": "eye_l_dizzy",
+   "eye_r": "eye_r_dizzy"
+  }
+ },
+ "angry": {
+  "swap": {
+   "eye_l": "eye_l_angry",
+   "eye_r": "eye_r_angry"
+  }
+ },
+ "sad": {
+  "swap": {
+   "eye_l": "eye_l_sad",
+   "eye_r": "eye_r_sad"
+  },
+  "recolour": {
+   "prop_light": "#7cc4ff"
+  }
+ },
+ "love": {
+  "swap": {
+   "eye_l": "eye_l_love",
+   "eye_r": "eye_r_love"
+  },
+  "recolour": {
+   "prop_accent": "#e8334a"
+  }
+ },
+ "thinking": {
+  "swap": {
+   "eye_l": "eye_l_up",
+   "eye_r": "eye_r_up"
+  }
+ },
  "headphones": {
   "add": [
    {
@@ -129,6 +225,236 @@
    }
   ]
  },
+ "sunglasses": {
+  "add": [
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   }
+  ]
+ },
+ "beanie": {
+  "add": [
+   {
+    "prop": "beanie",
+    "at": "head.top"
+   }
+  ]
+ },
+ "crown": {
+  "add": [
+   {
+    "prop": "crown",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_dark": "#c99700"
+  }
+ },
+ "scarf": {
+  "add": [
+   {
+    "prop": "scarf",
+    "at": "head.top"
+   }
+  ]
+ },
+ "winter": {
+  "add": [
+   {
+    "prop": "beanie",
+    "at": "head.top"
+   },
+   {
+    "prop": "scarf",
+    "at": "head.top"
+   }
+  ]
+ },
+ "coffee": {
+  "add": [
+   {
+    "prop": "coffee",
+    "at": "body.front"
+   }
+  ]
+ },
+ "laptop": {
+  "add": [
+   {
+    "prop": "laptop",
+    "at": "foot_l.base"
+   }
+  ]
+ },
+ "burmese": {
+  "add": [
+   {
+    "prop": "gaung_baung",
+    "at": "head.top"
+   },
+   {
+    "prop": "thanaka",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#f3b3c2",
+   "prop_light": "#efd9a8"
+  }
+ },
+ "burmese-longyi": {
+  "add": [
+   {
+    "prop": "gaung_baung",
+    "at": "head.top"
+   },
+   {
+    "prop": "thanaka",
+    "at": "head.top"
+   },
+   {
+    "prop": "longyi",
+    "at": "body.front"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#f3b3c2",
+   "prop_light": "#efd9a8",
+   "prop_dark": "#2f5d50"
+  }
+ },
+ "thai": {
+  "add": [
+   {
+    "prop": "garland",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_light": "#fbfaf3",
+   "prop_accent": "#c2185b",
+   "prop_dark": "#e9b200"
+  }
+ },
+ "thai-flag": {
+  "add": [
+   {
+    "prop": "thai_flag",
+    "at": "foot_l.base"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#a51931",
+   "prop_dark": "#2d2a4a"
+  }
+ },
+ "norway": {
+  "add": [
+   {
+    "prop": "norway_flag",
+    "at": "foot_l.base"
+   }
+  ]
+ },
+ "norway-winter": {
+  "add": [
+   {
+    "prop": "beanie",
+    "at": "head.top"
+   },
+   {
+    "prop": "scarf",
+    "at": "head.top"
+   },
+   {
+    "prop": "norway_flag",
+    "at": "foot_l.base"
+   }
+  ]
+ },
+ "viking": {
+  "add": [
+   {
+    "prop": "viking_helmet",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_light": "#aeb4bc",
+   "prop_accent": "#efe4c8"
+  }
+ },
+ "thingyan": {
+  "add": [
+   {
+    "prop": "padauk",
+    "at": "head.top"
+   },
+   {
+    "prop": "water",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#ffcc00",
+   "prop_dark": "#3f8f3f",
+   "prop_light": "#7cd3ff"
+  }
+ },
+ "songkran": {
+  "add": [
+   {
+    "prop": "water_gun",
+    "at": "body.front"
+   },
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#ff3d8b",
+   "prop_light": "#7cd3ff"
+  }
+ },
+ "syttende-mai": {
+  "add": [
+   {
+    "prop": "norway_flag",
+    "at": "foot_l.base"
+   },
+   {
+    "prop": "rosette_side",
+    "at": "body.side"
+   }
+  ]
+ },
+ "santa": {
+  "add": [
+   {
+    "prop": "santa_hat",
+    "at": "head.top"
+   }
+  ]
+ },
+ "halloween": {
+  "add": [
+   {
+    "prop": "witch_hat",
+    "at": "head.top"
+   },
+   {
+    "prop": "pumpkin",
+    "at": "foot_l.base"
+   }
+  ],
+  "recolour": {
+   "prop_dark": "#2b2140",
+   "prop_accent": "#ff7a1a"
+  }
+ },
  "left": {
   "mirror": true
  },
@@ -148,6 +474,40 @@
     "part": "*",
     "axis": "z",
     "factor": 0.9
+   }
+  ]
+ },
+ "bust": {
+  "only": [
+   "head",
+   "beak",
+   "eye_l",
+   "eye_r"
+  ]
+ },
+ "tall": {
+  "scale": {
+   "part": "*",
+   "axis": "z",
+   "factor": 1.3
+  }
+ },
+ "pancake": {
+  "scale": [
+   {
+    "part": "*",
+    "axis": "z",
+    "factor": 0.6
+   },
+   {
+    "part": "*",
+    "axis": "x",
+    "factor": 1.15
+   },
+   {
+    "part": "*",
+    "axis": "y",
+    "factor": 1.15
    }
   ]
  }
