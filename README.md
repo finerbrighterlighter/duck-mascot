@@ -128,7 +128,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `recolour` | Set the base colour of roles: `{"bill": "#00ff00"}` |
 | `swap` | Replace a part with a swap part from `parts_lib.json` |
 | `add` | Attach a prop at an anchor: `[{"prop": "party_hat", "at": "head.top"}]`. A prop moves with its anchor part when the duck explodes |
-| `scale` | Stretch one part or the whole duck (`"*"`) along `x`, `y` or `z`. The factor must be > 0 |
+| `scale` | Stretch one part or the whole duck (`"*"`) along `x`, `y` or `z`. The factor must be > 0. A factor above 1 also makes the explode distances longer by the same factor, so the parts of a bigger duck still clear each other |
 | `mirror` | Face left. The light stays on the right |
 | `explode` | Move each part along its explode vector, times this number |
 | `hide`, `only` | Remove parts, or keep only the listed parts |

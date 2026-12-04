@@ -80,3 +80,16 @@ def test_quack_opens_the_beak():
     m = var("quack").model
     zs = sorted((b.lo[2], b.hi[2]) for b in m.parts["beak"].boxes if b.role == "bill")
     assert len(zs) == 2 and zs[1][0] - zs[0][1] >= 6  # a gap between the jaws
+
+
+def test_chonk_explodes_cleanly():
+    from tests.test_deconstruct import area, clip, part_hull
+    spec = dict(VARIANTS["chonk"], explode=VARIANTS["exploded"]["explode"])
+    m = apply_variant("chonk-x", spec, BASE, LIB, PALS).model
+    names = [n for n, p in m.parts.items() if p.boxes or n == "shadow"]
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            ha, hb = part_hull(m, a), part_hull(m, b)
+            inter = clip(ha, hb)
+            share = area(inter) / min(area(ha), area(hb)) if len(inter) >= 3 else 0
+            assert share < 0.02, f"{a} and {b} overlap {share:.1%}"

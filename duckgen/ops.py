@@ -82,7 +82,8 @@ def _scale(model: Model, part: str, axis: int, f: float) -> Model:
             lo, hi = sc(b.lo), sc(b.hi)
             boxes.append(replace(b, origin=lo, size=tuple(h - l for h, l in zip(hi, lo))))
         model.parts[n] = Part(n, boxes, [replace(fl, points=tuple(sc(q) for q in fl.points)) for fl in p.flats],
-                              p.explode, {k: sc(v) for k, v in p.anchors.items()})
+                              # a duck made bigger explodes further, so its parts still clear each other
+                              tuple(e * max(f, 1.0) for e in p.explode), {k: sc(v) for k, v in p.anchors.items()})
     return model
 
 
