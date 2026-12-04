@@ -8,7 +8,7 @@ from pathlib import Path
 Vec3 = tuple[float, float, float]
 
 ROLES = frozenset({"plumage", "bill", "feet", "shadow", "eye", "glint",
-                   "prop_dark", "prop_light", "prop_accent"})
+                   "prop_dark", "prop_light", "prop_accent", "prop_extra"})
 FACES = ("top", "left", "right")
 TONES = frozenset(f"{f}{i}" for f in FACES for i in (0, 1))
 

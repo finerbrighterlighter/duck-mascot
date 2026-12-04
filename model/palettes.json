@@ -35,6 +35,10 @@
     "prop_accent": {
       "base": "#ba0c2f",
       "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#3f8f3f",
+      "rule": "plumage"
     }
   },
   "station": {
@@ -72,6 +76,10 @@
     },
     "prop_accent": {
       "base": "#ba0c2f",
+      "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#ffdc00",
       "rule": "plumage"
     }
   },
@@ -111,6 +119,10 @@
     "prop_accent": {
       "base": "#ba0c2f",
       "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#7cd3ff",
+      "rule": "plumage"
     }
   },
   "red": {
@@ -148,6 +160,10 @@
     },
     "prop_accent": {
       "base": "#ffdc00",
+      "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#ffffff",
       "rule": "plumage"
     }
   },
@@ -187,6 +203,10 @@
     "prop_accent": {
       "base": "#8a8a8a",
       "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#b0b0b0",
+      "rule": "plumage"
     }
   },
   "night": {
@@ -225,6 +245,10 @@
     "prop_accent": {
       "base": "#ff5c7a",
       "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#9be89b",
+      "rule": "plumage"
     }
   },
   "pastel": {
@@ -262,6 +286,10 @@
     },
     "prop_accent": {
       "base": "#f5a6b8",
+      "rule": "plumage"
+    },
+    "prop_extra": {
+      "base": "#b8e6c9",
       "rule": "plumage"
     }
   }

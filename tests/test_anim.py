@@ -132,14 +132,15 @@ def test_lines_follow_blueprint_geometry(anim):
     assert img.getchannel("A").getbbox() is not None
 
 
-ANIMATABLE = ["duck", "station", "navy", "red", "ink", "night", "pastel", "blink", "quack", "sleep",
-              "headphones", "book", "suitcase", "grad-cap", "party-hat", "left", "chonk"]
+ANIMATABLE = ["duck", "station", "navy", "red", "ink", "night", "pastel", "blink", "quack", "left", "chonk"]
 
 
 def test_animatable_list():
+    # base ducks only: filled, not exploded, no accessories (props)
     got = animatable(VARIANTS)
-    assert set(ANIMATABLE) <= set(got)
-    assert set(got) == {n for n, v in VARIANTS.items() if v.get("style", "fill") == "fill" and not v.get("explode")}
+    assert set(got) == {n for n, v in VARIANTS.items()
+                        if v.get("style", "fill") == "fill" and not v.get("explode") and not v.get("add")}
+    assert "duck" in got and "headphones" not in got and "burmese" not in got
 
 
 def _states(name):

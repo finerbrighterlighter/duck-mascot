@@ -46,8 +46,9 @@ def _line(width: str, d: str, dash: bool = False) -> str:
 
 
 def animatable(variants: dict) -> list[str]:
-    """Variants a page can animate: filled ducks that are not already a deconstruction."""
-    return [n for n, v in variants.items() if v.get("style", "fill") == "fill" and not v.get("explode")]
+    """Base ducks a page can animate: filled, not a deconstruction, no accessories (props)."""
+    return [n for n, v in variants.items()
+            if v.get("style", "fill") == "fill" and not v.get("explode") and not v.get("add")]
 
 
 def scroll_svg(name: str, base0: Model, lib: dict, palettes: dict, variants: dict) -> tuple[str, dict]:

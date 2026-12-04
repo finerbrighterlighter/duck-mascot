@@ -51,7 +51,7 @@ def test_light_direction_every_palette(name):
 @pytest.mark.parametrize("name", NAMES)
 def test_every_palette_has_all_roles(name):
     roles = set(load_palettes(PAL)[name])
-    assert roles == {"plumage", "bill", "feet", "shadow", "eye", "glint", "prop_dark", "prop_light", "prop_accent"}
+    assert roles == {"plumage", "bill", "feet", "shadow", "eye", "glint", "prop_dark", "prop_light", "prop_accent", "prop_extra"}
 
 
 def test_grey_base_still_shades():
