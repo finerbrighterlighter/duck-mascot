@@ -9532,6 +9532,248 @@
      "tone": "top0"
     }
    ]
+  },
+  "head_mirror": {
+   "boxes": [
+    {
+     "origin": [
+      68.9,
+      -70,
+      -31
+     ],
+     "size": [
+      3.1,
+      140,
+      8
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      -70,
+      68.65,
+      -31
+     ],
+     "size": [
+      138.9,
+      3.35,
+      8
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      72,
+      -19.8,
+      -45.8
+     ],
+     "size": [
+      6,
+      33.6,
+      33.6
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      72,
+      -15.6,
+      -12.2
+     ],
+     "size": [
+      6,
+      25.2,
+      11.2
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      72,
+      -15.6,
+      -57
+     ],
+     "size": [
+      6,
+      25.2,
+      11.2
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      72,
+      13.8,
+      -41.6
+     ],
+     "size": [
+      6,
+      11.2,
+      25.2
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      72,
+      -31,
+      -41.6
+     ],
+     "size": [
+      6,
+      11.2,
+      25.2
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       78.01,
+       3,
+       -23
+      ],
+      [
+       78.01,
+       -9,
+       -23
+      ],
+      [
+       78.01,
+       -9,
+       -35
+      ],
+      [
+       78.01,
+       3,
+       -35
+      ]
+     ],
+     "role": "prop_dark",
+     "tone": "top0"
+    }
+   ]
   }
  }
 }
