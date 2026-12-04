@@ -450,6 +450,35 @@
    "prop_extra": "#a0703c"
   }
  },
+ "lab": {
+  "add": [
+   {
+    "prop": "lab_coat",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#f7f7f5",
+     "prop_dark": "#c9ced6",
+     "prop_extra": "#e2e5ea"
+    }
+   },
+   {
+    "prop": "goggles",
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#2b2b2b",
+     "prop_extra": "#bfe6f5"
+    }
+   },
+   {
+    "prop": "flask",
+    "at": "body.front",
+    "colours": {
+     "prop_accent": "#36c26b",
+     "prop_light": "#d8f1fb"
+    }
+   }
+  ]
+ },
  "reviewer-2": {
   "add": [
    {
@@ -501,6 +530,50 @@
    "prop_extra": "#f1c9a5",
    "prop_accent": "#c8102e"
   }
+ },
+ "photographer": {
+  "add": [
+   {
+    "prop": "camera",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#2b2b2b",
+     "prop_extra": "#4a4f57",
+     "prop_light": "#9fd3ff"
+    }
+   }
+  ]
+ },
+ "popcorn": {
+  "add": [
+   {
+    "prop": "popcorn",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#ffffff",
+     "prop_accent": "#e3242b",
+     "prop_extra": "#fff1c2"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  }
+ },
+ "writer": {
+  "add": [
+   {
+    "prop": "notebook",
+    "at": "body.front",
+    "colours": {
+     "prop_extra": "#2c4f9e",
+     "prop_accent": "#ffc93c",
+     "prop_light": "#f1d9b5",
+     "prop_dark": "#333333"
+    }
+   }
+  ]
  },
  "burmese": {
   "add": [

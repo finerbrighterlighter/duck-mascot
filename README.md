@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 73 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 77 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -86,10 +86,15 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | | `phd-defended` | Graduation cap and diploma |
 | | `epidemiologist` | Face mask and an epidemic curve |
 | | `doctor` | Stethoscope |
+| | `dentist` | Head mirror, face mask, toothbrush, molar |
 | | `researcher` | Glasses and a bell curve |
+| | `lab` | Lab coat, goggles, a flask |
 | | `reviewer-2` | Angry eyes, glasses, red pen |
 | | `deadline` | Dizzy eyes, laptop, coffee |
 | | `blood-donor` | Plaster, blood drop, happy eyes |
+| | `photographer` | Camera: photos |
+| | `popcorn` | Popcorn bucket, wide eyes: watching films and series |
+| | `writer` | Notebook and pencil: writing, posts |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
 | | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |

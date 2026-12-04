@@ -1,0 +1,70 @@
+# duck-mascot photographer
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_191919
+Kd 0.0980 0.0980 0.0980
+illum 1
+newmtl c_1d1d1d
+Kd 0.1137 0.1137 0.1137
+illum 1
+newmtl c_252525
+Kd 0.1451 0.1451 0.1451
+illum 1
+newmtl c_282828
+Kd 0.1569 0.1569 0.1569
+illum 1
+newmtl c_2b2b2b
+Kd 0.1686 0.1686 0.1686
+illum 1
+newmtl c_2c3234
+Kd 0.1725 0.1961 0.2039
+illum 1
+newmtl c_333232
+Kd 0.2000 0.1961 0.1961
+illum 1
+newmtl c_333a3c
+Kd 0.2000 0.2275 0.2353
+illum 1
+newmtl c_3f454b
+Kd 0.2471 0.2706 0.2941
+illum 1
+newmtl c_454a51
+Kd 0.2706 0.2902 0.3176
+illum 1
+newmtl c_4a4f57
+Kd 0.2902 0.3098 0.3412
+illum 1
+newmtl c_9fd3ff
+Kd 0.6235 0.8275 1.0000
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1
