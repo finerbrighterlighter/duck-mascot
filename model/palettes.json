@@ -1,0 +1,268 @@
+{
+  "classic": {
+    "plumage": {
+      "base": "#ffc200",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#ff6700",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#ff6700",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#9fa4a5",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#070606",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#333232",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#00205b",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#f2f2f2",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#ba0c2f",
+      "rule": "plumage"
+    }
+  },
+  "station": {
+    "plumage": {
+      "base": "#ffdc00",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#ff6700",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#ff6700",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#00205b",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#00205b",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#2c4a85",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#00205b",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#f2f2f2",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#ba0c2f",
+      "rule": "plumage"
+    }
+  },
+  "navy": {
+    "plumage": {
+      "base": "#2c4f9e",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#ffdc00",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#ffb300",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#9fa4a5",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#ffffff",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#c9d3e6",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#ffdc00",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#f2f2f2",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#ba0c2f",
+      "rule": "plumage"
+    }
+  },
+  "red": {
+    "plumage": {
+      "base": "#e8334a",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#ffdc00",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#ffb300",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#9fa4a5",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#070606",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#333232",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#00205b",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#f2f2f2",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#ffdc00",
+      "rule": "plumage"
+    }
+  },
+  "ink": {
+    "plumage": {
+      "base": "#c8c8c8",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#6e6e6e",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#8a8a8a",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#dedede",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#111111",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#444444",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#3a3a3a",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#f2f2f2",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#8a8a8a",
+      "rule": "plumage"
+    }
+  },
+  "night": {
+    "plumage": {
+      "base": "#ffd84d",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#ff9f40",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#ff7a33",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#2b3040",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#070606",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#333232",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#8fb3ff",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#f2f2f2",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#ff5c7a",
+      "rule": "plumage"
+    }
+  },
+  "pastel": {
+    "plumage": {
+      "base": "#ffe8a3",
+      "rule": "plumage"
+    },
+    "bill": {
+      "base": "#ffb894",
+      "rule": "bill"
+    },
+    "feet": {
+      "base": "#ff9f80",
+      "rule": "feet"
+    },
+    "shadow": {
+      "base": "#d8dce0",
+      "rule": "flat"
+    },
+    "eye": {
+      "base": "#4a4a4a",
+      "rule": "flat"
+    },
+    "glint": {
+      "base": "#7a7a7a",
+      "rule": "flat"
+    },
+    "prop_dark": {
+      "base": "#a9bde8",
+      "rule": "plumage"
+    },
+    "prop_light": {
+      "base": "#ffffff",
+      "rule": "plumage"
+    },
+    "prop_accent": {
+      "base": "#f5a6b8",
+      "rule": "plumage"
+    }
+  }
+}

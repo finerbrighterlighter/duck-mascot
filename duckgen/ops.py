@@ -1,0 +1,189 @@
+"""Variant operations: turn the base model and a variant spec into a model, a palette and a style."""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, replace
+
+from .geometry import COS30
+from .render import screen_bounds
+from .model import Box, Flat, Model, ModelError, Part, parse_part
+
+OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "mirror", "scale", "style")
+STYLES = ("fill", "outline", "labels")
+
+
+class VariantError(ValueError):
+    """A variant spec is not valid. The message starts with "variant '<name>':"."""
+
+
+@dataclass
+class Variant:
+    name: str
+    model: Model
+    palette: dict
+    style: str
+
+
+def _move(part: Part, d) -> Part:
+    add = lambda p: tuple(a + b for a, b in zip(p, d))  # noqa: E731
+    return Part(part.name,
+                [replace(b, origin=add(b.origin)) for b in part.boxes],
+                [replace(f, points=tuple(add(p) for p in f.points)) for f in part.flats],
+                part.explode,
+                {k: add(v) for k, v in part.anchors.items()})
+
+
+def _swap_xy(p):
+    return (p[1], p[0], p[2])
+
+
+_SIDE = {"left": "right", "right": "left"}
+
+
+def _mirror_box(b: Box) -> Box:
+    """Swap x and y. On a side face the split flips ('a' <-> 'b') and the two triangles
+    trade places; on the top face an 'a' split trades triangles. The light stays on the
+    same screen side: the new left face takes the old left face's tones, and so on."""
+    diag = {}
+    s, k0, k1 = b.face_spec("top")
+    diag["top"] = (s, k1, k0) if s == "a" else (s, k0, k1)
+    for face, other in (("left", "right"), ("right", "left")):
+        split = b.face_spec(other)[0]  # the geometry comes from the other side
+        _, t0, t1 = b.face_spec(face)  # the tones stay with this side
+        diag[face] = ("b" if split == "a" else "a", t0, t1)
+    return Box(_swap_xy(b.origin), _swap_xy(b.size), b.role, diag)
+
+
+def _mirror(model: Model) -> Model:
+    def centre(m):
+        x1, _, x2, _ = screen_bounds(m)
+        return (x1 + x2) / 2
+    parts = {}
+    for name, p in model.parts.items():
+        parts[name] = Part(name, [_mirror_box(b) for b in p.boxes],
+                           [replace(f, points=tuple(_swap_xy(q) for q in f.points)) for f in p.flats],
+                           _swap_xy(p.explode), {k: _swap_xy(v) for k, v in p.anchors.items()})
+    out = Model(model.unit, model.origin_px, parts)
+    d = (centre(model) - centre(out)) / (2 * model.unit * COS30)  # move along (+x, -y): screen x only
+    out.parts = {n: _move(p, (d, -d, 0)) for n, p in out.parts.items()}
+    return out
+
+
+def _scale(model: Model, part: str, axis: int, f: float) -> Model:
+    names = list(model.parts) if part == "*" else [part]
+    pts = [c for n in names for b in model.parts[n].boxes for c in (b.lo, b.hi)]
+    pts += [q for n in names for fl in model.parts[n].flats for q in fl.points]
+    centre = (min(p[axis] for p in pts) + max(p[axis] for p in pts)) / 2
+    sc = lambda p: tuple(centre + (c - centre) * f if i == axis else c for i, c in enumerate(p))  # noqa: E731
+    for n in names:
+        p = model.parts[n]
+        boxes = []
+        for b in p.boxes:
+            lo, hi = sc(b.lo), sc(b.hi)
+            boxes.append(replace(b, origin=lo, size=tuple(h - l for h, l in zip(hi, lo))))
+        model.parts[n] = Part(n, boxes, [replace(fl, points=tuple(sc(q) for q in fl.points)) for fl in p.flats],
+                              p.explode, {k: sc(v) for k, v in p.anchors.items()})
+    return model
+
+
+def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict, fit: bool = True) -> Variant:
+    def fail(msg):
+        raise VariantError(f"variant '{name}': {msg}")
+
+    if not isinstance(spec, dict):
+        fail(f"spec must be an object, got {type(spec).__name__}")
+    for k in spec:
+        if k not in OPS:
+            fail(f"unknown operation '{k}'")
+    model = copy.deepcopy(base)
+
+    def need_part(p, what):
+        if p not in model.parts:
+            fail(f"{what}: unknown part '{p}'")
+
+    pal_name = spec.get("palette", "classic")
+    if pal_name not in palettes:
+        fail(f"unknown palette '{pal_name}'")
+    palette = copy.deepcopy(palettes[pal_name])
+    for role, colour in spec.get("recolour", {}).items():
+        if role not in palette:
+            fail(f"recolour: unknown role '{role}'")
+        if not (isinstance(colour, str) and len(colour) == 7 and colour[0] == "#"
+                and all(c in "0123456789abcdefABCDEF" for c in colour[1:])):
+            fail(f"recolour: colour for '{role}' must be '#rrggbb', got {colour!r}")
+        palette[role]["base"] = colour
+    for key in ("hide", "only"):
+        if key in spec and not (isinstance(spec[key], list) and all(isinstance(p, str) for p in spec[key])):
+            fail(f"{key} must be a list of part names")
+    for key in ("add",):
+        if key in spec and not (isinstance(spec[key], list) and all(isinstance(i, dict) for i in spec[key])):
+            fail('add must be a list of {"prop": ..., "at": "part.anchor"} objects')
+    style = spec.get("style", "fill")
+    if style not in STYLES:
+        fail(f"unknown style '{style}'")
+
+    try:
+        for part, lib_name in spec.get("swap", {}).items():
+            need_part(part, "swap")
+            if lib_name not in lib.get("swaps", {}):
+                fail(f"swap: unknown library part '{lib_name}'")
+            new = parse_part(part, lib["swaps"][lib_name])
+            old = model.parts[part]
+            new.explode, new.anchors = (new.explode if any(new.explode) else old.explode), (new.anchors or old.anchors)
+            model.parts[part] = new
+        for item in spec.get("add", []):
+            prop, at = item.get("prop"), item.get("at", "")
+            if prop not in lib.get("props", {}):
+                fail(f"add: unknown prop '{prop}'")
+            pname, _, anchor = at.partition(".")
+            if pname not in model.parts or anchor not in model.parts[pname].anchors:
+                fail(f"add: unknown anchor '{at}'")
+            p = _move(parse_part(prop, lib["props"][prop]), model.parts[pname].anchors[anchor])
+            if not any(p.explode):
+                p.explode = model.parts[pname].explode  # a prop flies with its anchor part
+            model.parts[prop] = p
+    except ModelError as e:
+        fail(str(e))
+
+    scales = spec.get("scale", [])
+    for s in ([scales] if isinstance(scales, dict) else scales):
+        if not isinstance(s, dict):
+            fail("scale must be an object or a list of objects")
+        f = s.get("factor")
+        if isinstance(f, bool) or not isinstance(f, (int, float)) or f <= 0:
+            fail(f"scale: factor must be a number > 0, got {f!r}")
+        if s.get("part") != "*":
+            need_part(s.get("part"), "scale")
+        if s.get("axis") not in ("x", "y", "z"):
+            fail(f"scale: axis must be x, y or z, got {s.get('axis')!r}")
+        model = _scale(model, s["part"], "xyz".index(s["axis"]), float(s["factor"]))
+    if spec.get("mirror"):
+        model = _mirror(model)
+    f = spec.get("explode", 0)
+    if isinstance(f, bool) or not isinstance(f, (int, float)):
+        fail(f"explode must be a number, got {f!r}")
+    if f:
+        model.parts = {n: _move(p, tuple(f * e for e in p.explode)) for n, p in model.parts.items()}
+    for p in spec.get("hide", []):
+        need_part(p, "hide")
+        del model.parts[p]
+    if "only" in spec:
+        for p in spec["only"]:
+            need_part(p, "only")
+        model.parts = {n: p for n, p in model.parts.items() if n in spec["only"]}
+    if not model.parts:
+        fail("no parts left to draw")
+    return Variant(name, _fit(model) if fit else model, palette, style)
+
+
+def _fit(model: Model, size: float = 512, margin: float = 8) -> Model:
+    """Shrink and centre a shape that leaves the canvas. A shape inside it stays as it is."""
+    x1, y1, x2, y2 = screen_bounds(model)
+    if x1 >= 0 and y1 >= 0 and x2 <= size and y2 <= size:
+        return model
+    k = min((size - 2 * margin) / (x2 - x1), (size - 2 * margin) / (y2 - y1), 1.0)
+    ox, oy = model.origin_px
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    model.unit *= k
+    model.origin_px = (size / 2 - k * (cx - ox), size / 2 - k * (cy - oy))
+    return model

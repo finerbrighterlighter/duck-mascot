@@ -1,0 +1,154 @@
+{
+ "duck": {
+  "palette": "classic"
+ },
+ "station": {
+  "palette": "station"
+ },
+ "navy": {
+  "palette": "navy"
+ },
+ "red": {
+  "palette": "red"
+ },
+ "ink": {
+  "palette": "ink"
+ },
+ "night": {
+  "palette": "night"
+ },
+ "pastel": {
+  "palette": "pastel"
+ },
+ "exploded": {
+  "palette": "classic",
+  "explode": 1.0
+ },
+ "blueprint": {
+  "palette": "station",
+  "style": "outline",
+  "explode": 0.4
+ },
+ "blueprint-white": {
+  "palette": "station",
+  "style": "outline",
+  "explode": 0.4,
+  "recolour": {
+   "shadow": "#ffffff"
+  }
+ },
+ "blueprint-yellow": {
+  "palette": "station",
+  "style": "outline",
+  "explode": 0.4,
+  "recolour": {
+   "shadow": "#ffdc00"
+  }
+ },
+ "blueprint-red": {
+  "palette": "station",
+  "style": "outline",
+  "explode": 0.4,
+  "recolour": {
+   "shadow": "#ba0c2f"
+  }
+ },
+ "blueprint-ink": {
+  "palette": "station",
+  "style": "outline",
+  "explode": 0.4,
+  "recolour": {
+   "shadow": "#6e6e6e"
+  }
+ },
+ "parts-sheet": {
+  "palette": "classic",
+  "style": "labels",
+  "explode": 1.2
+ },
+ "blink": {
+  "swap": {
+   "eye_l": "eye_l_closed",
+   "eye_r": "eye_r_closed"
+  }
+ },
+ "quack": {
+  "swap": {
+   "beak": "beak_open"
+  }
+ },
+ "sleep": {
+  "swap": {
+   "eye_l": "eye_l_closed",
+   "eye_r": "eye_r_closed"
+  },
+  "add": [
+   {
+    "prop": "zzz",
+    "at": "head.top"
+   }
+  ]
+ },
+ "headphones": {
+  "add": [
+   {
+    "prop": "headphones",
+    "at": "head.top"
+   }
+  ]
+ },
+ "book": {
+  "add": [
+   {
+    "prop": "book",
+    "at": "body.front"
+   }
+  ]
+ },
+ "suitcase": {
+  "add": [
+   {
+    "prop": "suitcase",
+    "at": "foot_l.base"
+   }
+  ]
+ },
+ "grad-cap": {
+  "add": [
+   {
+    "prop": "grad_cap",
+    "at": "head.top"
+   }
+  ]
+ },
+ "party-hat": {
+  "add": [
+   {
+    "prop": "party_hat",
+    "at": "head.top"
+   }
+  ]
+ },
+ "left": {
+  "mirror": true
+ },
+ "chonk": {
+  "scale": [
+   {
+    "part": "*",
+    "axis": "y",
+    "factor": 1.3
+   },
+   {
+    "part": "*",
+    "axis": "x",
+    "factor": 1.1
+   },
+   {
+    "part": "*",
+    "axis": "z",
+    "factor": 0.9
+   }
+  ]
+ }
+}

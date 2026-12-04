@@ -1,0 +1,124 @@
+"""SVG writer."""
+from __future__ import annotations
+
+from .geometry import box_faces, project, split_face
+from .model import Box, Flat, Model
+from .sort import PlacedBox, depth_order
+
+HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" '
+        'stroke-width="0.75" stroke-linejoin="round">')
+
+
+def _num(v: float) -> str:
+    r = round(v * 2) / 2
+    return str(int(r)) if r == int(r) else str(r)
+
+
+def _pts(points, model: Model) -> str:
+    return " ".join(",".join(_num(c) for c in project(p, model.unit, model.origin_px)) for p in points)
+
+
+def _flat_box(f: Flat) -> Box:
+    lo = tuple(min(p[i] for p in f.points) for i in range(3))
+    hi = tuple(max(p[i] for p in f.points) for i in range(3))
+    return Box(lo, tuple(h - l for h, l in zip(hi, lo)), f.role, {})
+
+
+def items_of(model: Model) -> tuple[list[PlacedBox], dict[int, Flat]]:
+    items, flats = [], {}
+    for part in model.parts.values():
+        for b in part.boxes:
+            items.append(PlacedBox(part.name, b))
+        for f in part.flats:
+            flats[len(items)] = f
+            items.append(PlacedBox(part.name, _flat_box(f)))
+    return items, flats
+
+
+def screen_bounds(model: Model) -> tuple[float, float, float, float]:
+    """(min px, min py, max px, max py) of every box corner and flat point."""
+    pts = []
+    for part in model.parts.values():
+        for b in part.boxes:
+            (x1, y1, z1), (x2, y2, z2) = b.lo, b.hi
+            pts += [(x, y, z) for x in (x1, x2) for y in (y1, y2) for z in (z1, z2)]
+        for f in part.flats:
+            pts += list(f.points)
+    xy = [project(p, model.unit, model.origin_px) for p in pts]
+    return (min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy))
+
+
+def _poly(points: str, colour: str) -> str:
+    return f'<polygon points="{points}" fill="{colour}" stroke="{colour}"/>'
+
+
+def _outline(points: str, colour: str, width: float, dash: bool = False) -> str:
+    d = ' stroke-dasharray="4 4"' if dash else ""
+    return f'<polygon points="{points}" fill="none" stroke="{colour}" stroke-width="{_num(width)}"{d}/>'
+
+
+def _shapes(item: PlacedBox, flat: Flat | None, model: Model, tones, style: str = "fill") -> list[str]:
+    if style == "outline":
+        ink = tones["shadow"]["top0"]
+        if flat is not None:
+            return [_outline(_pts(flat.points, model), ink, 1.5)]
+        out = []
+        for face in box_faces(item.box):
+            out.append(_outline(_pts(face.corners, model), ink, 2))
+            split = item.box.face_spec(face.kind)[0]
+            tri = split_face(face, split)[0]
+            out.append(_outline(_pts((tri[0], tri[2]), model), ink, 1, dash=True))
+        return out
+    if flat is not None:
+        return [_poly(_pts(flat.points, model), tones[flat.role][flat.tone])]
+    out = []
+    t = tones[item.box.role]
+    for face in box_faces(item.box):
+        split, k0, k1 = item.box.face_spec(face.kind)
+        if t[k0] == t[k1]:
+            out.append(_poly(_pts(face.corners, model), t[k0]))
+            continue
+        for tri, key in zip(split_face(face, split), (k0, k1)):
+            out.append(_poly(_pts(tri, model), t[key]))
+    return out
+
+
+def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") -> str:
+    items, flats = items_of(model)
+    index = {id(it): i for i, it in enumerate(items)}
+    ordered = depth_order(items)
+    runs: list[tuple[str, list[str]]] = []
+    for it in ordered:
+        shapes = _shapes(it, flats.get(index[id(it)]), model, tones, style)
+        if runs and runs[-1][0] == it.part:
+            runs[-1][1].extend(shapes)
+        else:
+            runs.append((it.part, shapes))
+    seen: dict[str, int] = {}
+    body = []
+    for part, shapes in runs:
+        seen[part] = seen.get(part, 0) + 1
+        gid = part if seen[part] == 1 else f"{part}-{seen[part]}"
+        body.append(f'<g id="{gid}">{"".join(shapes)}</g>')
+    if style == "labels":
+        body.append(_labels(model, tones["prop_dark"]["top0"]))
+    return HEAD + "".join(body) + "</svg>\n"
+
+
+def _label_name(part: str) -> str:
+    return part[:-2] if part.endswith(("_l", "_r")) else part
+
+
+def _labels(model: Model, ink: str) -> str:
+    groups: dict[str, list] = {}
+    for name in model.parts:
+        sub = Model(model.unit, model.origin_px, {name: model.parts[name]})
+        groups.setdefault(_label_name(name), []).append(screen_bounds(sub))
+    out = []
+    for label, bounds in groups.items():
+        x = sum((b[0] + b[2]) / 2 for b in bounds) / len(bounds)
+        y = sum((b[1] + b[3]) / 2 for b in bounds) / len(bounds)
+        x, y = min(max(x, 30), 482), min(max(y + 5, 16), 504)
+        out.append(f'<text x="{_num(x)}" y="{_num(y)}" font-family="system-ui, sans-serif" font-size="14" '
+                   f'text-anchor="middle" fill="{ink}" stroke="#ffffff" stroke-width="3" paint-order="stroke">{label}</text>')
+    return '<g id="labels">' + "".join(out) + "</g>"

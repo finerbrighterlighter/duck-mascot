@@ -1,0 +1,100 @@
+"""python3 -m duckgen build [--out out] [--variants model/variants.json]"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+from .anim import animatable, scroll_svg
+from .colour import load_palettes, palette_tones
+from .model import load_model
+from .ops import VariantError, apply_variant
+from .sort import CycleError
+from .raster import rasterize, write_ico
+from .render import render
+from .sheet import contact_sheet
+
+ROOT = Path(__file__).resolve().parent.parent
+SIZES = (16, 32, 180, 512)
+FAVICONS = {"favicon-16x16.png": 16, "favicon-32x32.png": 32, "apple-touch-icon.png": 180,
+            "android-chrome-192x192.png": 192, "android-chrome-512x512.png": 512}
+
+
+ICO_SIZES = (16, 32, 48, 256)
+
+
+def _ico_images(svg: Path, tmpdir: Path, sizes) -> list[bytes]:
+    """PNG data of the SVG at each size, for an ICO file."""
+    images = []
+    for s in sizes:
+        tmp = tmpdir / f".ico-{s}.png"
+        rasterize(svg, tmp, s)
+        images.append(tmp.read_bytes())
+        tmp.unlink()
+    return images
+
+
+class BuildError(ValueError):
+    """The variants file cannot be read."""
+
+
+def build(out: Path, variants_path: Path) -> None:
+    base = load_model(ROOT / "model/duck.json")
+    pals = load_palettes(ROOT / "model/palettes.json")
+    lib = json.loads((ROOT / "model/parts_lib.json").read_text())
+    try:
+        variants = json.loads(Path(variants_path).read_text())
+    except (OSError, json.JSONDecodeError) as e:
+        raise BuildError(f"variants file {variants_path}: {e}") from None
+    if not isinstance(variants, dict):
+        raise BuildError(f"variants file {variants_path}: must be an object of name: spec")
+    svgs = {}
+    for name, spec in variants.items():  # validate and render all before writing anything
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+            raise VariantError(f"variant '{name}': name must use a-z, 0-9 and '-'")
+        v = apply_variant(name, spec, base, lib, pals)
+        try:
+            svgs[name] = render(v.model, palette_tones(v.palette), v.style)
+        except (CycleError, ValueError, KeyError) as e:
+            raise VariantError(f"variant '{name}': {e}") from None
+    for d in ("svg", "png", "favicon", "ico"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    for name, svg in svgs.items():
+        path = out / "svg" / f"{name}.svg"
+        path.write_text(svg)
+        for s in SIZES:
+            rasterize(path, out / "png" / f"{name}-{s}.png", s)
+        write_ico(_ico_images(path, out / "ico", ICO_SIZES), out / "ico" / f"{name}.ico")
+    if "duck" in svgs:
+        master = out / "svg" / "duck.svg"
+        for fname, s in FAVICONS.items():
+            rasterize(master, out / "favicon" / fname, s)
+        write_ico(_ico_images(master, out / "favicon", (16, 32, 48)), out / "favicon" / "favicon.ico")
+    if "exploded" in variants:
+        (out / "anim").mkdir(parents=True, exist_ok=True)
+        for name in animatable(variants):
+            anim_svg, anim_meta = scroll_svg(name, base, lib, pals, variants)
+            (out / "anim" / f"{name}-scroll.svg").write_text(anim_svg)
+            (out / "anim" / f"{name}-scroll.json").write_text(json.dumps(anim_meta, indent=1) + "\n")
+    (out / "index.html").write_text(contact_sheet(list(svgs)))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="duckgen")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build", help="write every variant to the output folder")
+    b.add_argument("--out", type=Path, default=ROOT / "out")
+    b.add_argument("--variants", type=Path, default=ROOT / "model/variants.json")
+    args = ap.parse_args(argv)
+    try:
+        build(args.out, args.variants)
+    except (VariantError, BuildError, RuntimeError) as e:
+        print(e, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

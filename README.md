@@ -1,0 +1,175 @@
+# duck-mascot
+
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and every variant: SVG, PNG, ICO, a favicon set, scroll-animation SVGs and a contact sheet.
+
+![All variants on four backgrounds](out/contact-sheet.png)
+
+## Quick start
+
+```bash
+conda create -n duck_mascot -c conda-forge python=3.12 pytest pillow   # once
+conda activate duck_mascot
+python -m duckgen build      # writes out/
+pytest -q                    # runs the tests
+```
+
+The generator uses only the Python standard library. Raster output (PNG, ICO, the tests) also needs `rsvg-convert` from librsvg. The built files are in `out/`, so you can use them without a build.
+
+## How it works
+
+```mermaid
+flowchart LR
+  M["model/duck.json<br/>boxes, flats, anchors"] --> G["duckgen"]
+  P["model/palettes.json"] --> G
+  L["model/parts_lib.json<br/>swaps, props"] --> G
+  V["model/variants.json"] --> G
+  G --> S["out/svg"]
+  G --> R["out/png, out/ico, out/favicon"]
+  G --> A["out/anim"]
+  G --> C["out/index.html"]
+```
+
+1. The duck is a set of named parts. Each part holds boxes on a true 30° isometric grid, or flat shapes on a box face.
+2. A variant applies operations to the model: palette, recolour, swap a part, add a prop, scale, mirror, explode, hide.
+3. The renderer projects the boxes and splits each visible face along one diagonal into two triangles with two tones. This gives the low-poly look.
+4. A depth sort by projected overlap draws the boxes back to front. Same-colour 0.75 px strokes close the seams between triangles.
+
+The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent background. It matches the reference PNG in `reference/`: silhouette IoU 0.98, colour match 97 %.
+
+## Outputs
+
+| Path | Content |
+|---|---|
+| `out/svg/<variant>.svg` | One SVG per variant, 512 × 512 |
+| `out/png/<variant>-<size>.png` | 16, 32, 180 and 512 px |
+| `out/ico/<variant>.ico` | One ICO per variant: 16, 32, 48 and 256 px |
+| `out/favicon/` | `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, all from the master |
+| `out/anim/<variant>-scroll.svg` + `.json` | Scroll-animation SVG per animatable variant (see below) |
+| `out/index.html` | Contact sheet: every variant on white, grey, navy and black |
+
+## Variants and use cases
+
+| Group | Variant | Use case |
+|---|---|---|
+| Master | `duck` | The mark: favicons, site header, avatar |
+| Colour | `station` | The duck in a yellow `#FFDC00` and navy brand palette |
+| | `navy` | On yellow backgrounds, where a yellow duck disappears |
+| | `red` | Errors and outages |
+| | `ink` | Greyscale: print, e-ink screens, disabled states |
+| | `night` | Dark backgrounds |
+| | `pastel` | Soft, personal pages |
+| Deconstruction | `exploded` | "How it is made": colophon, credits |
+| | `blueprint`, `-white`, `-yellow`, `-red`, `-ink` | Line drawings: docs, plans, under-construction pages. Pick a line colour that contrasts with the background |
+| | `parts-sheet` | Labelled parts, for documentation |
+| Expressions | `blink` | Idle frame |
+| | `quack` | 404 pages, easter eggs |
+| | `sleep` | Offline, maintenance, empty states |
+| Props | `headphones` | Music, "now playing" |
+| | `book` | Reading |
+| | `suitcase` | Travel, "next stop" |
+| | `grad-cap` | Papers, academic work |
+| | `party-hat` | Celebrations, launches |
+| Poses | `left` | Faces left, for a placement at the right edge (the light stays on the right) |
+| | `chonk` | Fun filler |
+
+As a 16 px browser-tab icon, the master and the colour variants read well. Props and expressions need 32 px or more. The deconstruction variants suit large sizes only.
+
+## Scroll duck
+
+`out/anim/<variant>-scroll.svg` exists for every filled variant that is not itself a deconstruction (17 files). Each one is made to be inlined in a page.
+
+![Scroll frames: assembled, half, exploded, then blueprint lines](out/anim-frames.png)
+
+| Item | Detail |
+|---|---|
+| Root | `<svg viewBox="...">`. No `width`, `height`, `<style>`, scripts, filters or gradients |
+| Groups | `<g id="dk-<part>" class="dk-part" style="--dx:..;--dy:..">` per part: head, beak, eye_l, eye_r, body, tail, foot_l, foot_r, shadow, and props (for example `dk-grad_cap`) |
+| Wrapped props | A prop that wraps round a part has two groups with one offset (`dk-headphones`, `dk-headphones-2`) |
+| Offsets | `--dx`, `--dy` move a part from the assembled duck to the exploded duck, in viewBox units |
+| Faces | `<path class="dk-face">` with fill colours |
+| Lines | `<path class="dk-line">`: blueprint outlines, `stroke="currentColor"`, `vector-effect="non-scaling-stroke"`, `opacity="0"` |
+| viewBox | Covers the assembled and the exploded positions, so no part is clipped |
+| Side file | `<variant>-scroll.json`: offsets per group, the viewBox, the line colour of each blueprint variant |
+| Size | 1.7 KB gzip or less per file |
+
+Example CSS, with `--p` from 0 (assembled) to 1 (exploded):
+
+```css
+.duck .dk-part {
+  transform: translate(calc(var(--dx) * var(--p) * 1px), calc(var(--dy) * var(--p) * 1px));
+}
+.duck .dk-face { opacity: calc(1 - var(--p)); }
+.duck .dk-line { opacity: var(--p); color: #00205b; }
+```
+
+On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are correct at any drawn size.
+
+## Model files
+
+| File | Content |
+|---|---|
+| `model/duck.json` | Parts, boxes, flats, anchors (prop attach points) and explode vectors |
+| `model/palettes.json` | Palettes: one base colour and a shading rule per role |
+| `model/parts_lib.json` | Swap parts (closed eyes, open beak) and props |
+| `model/variants.json` | One entry per output variant |
+
+| Term | Meaning |
+|---|---|
+| Role | The colour job of a box: `plumage`, `bill`, `feet`, `shadow`, `eye`, `glint`, `prop_dark`, `prop_light`, `prop_accent` |
+| Tone | One of six shades per role (`top0`, `top1`, `left0`, `left1`, `right0`, `right1`). The generator makes them from one base colour. The light comes from the right |
+| Face spec | How a box face splits into two triangles (`a` or `b`) and which tone each triangle gets |
+| Anchor | A named point where a prop attaches, for example `head.top` |
+
+## Variant operations
+
+| Key | Effect |
+|---|---|
+| `palette` | Use a named palette (default `classic`) |
+| `recolour` | Set the base colour of roles: `{"bill": "#00ff00"}` |
+| `swap` | Replace a part with a swap part from `parts_lib.json` |
+| `add` | Attach a prop at an anchor: `[{"prop": "party_hat", "at": "head.top"}]`. A prop moves with its anchor part when the duck explodes |
+| `scale` | Stretch one part or the whole duck (`"*"`) along `x`, `y` or `z`. The factor must be > 0 |
+| `mirror` | Face left. The light stays on the right |
+| `explode` | Move each part along its explode vector, times this number |
+| `hide`, `only` | Remove parts, or keep only the listed parts |
+| `style` | `fill` (default), `outline` (blueprint lines) or `labels` (parts sheet) |
+
+A variant that leaves the 512 px canvas shrinks to fit. The master keeps its size. Bad variant data stops the build with a message that names the variant.
+
+## Add a palette
+
+1. Copy the `classic` entry in `model/palettes.json` and give it a new name.
+2. Change the `base` colour of each role. Keep the `rule` values.
+3. Add a variant to `model/variants.json`: `"mint": {"palette": "mint"}`.
+4. Run the build and open `out/index.html`.
+
+## Add a prop
+
+1. Add an entry under `props` in `model/parts_lib.json`.
+2. Give the coordinates relative to the anchor point. The anchor is (0, 0, 0).
+3. Use the roles `prop_dark`, `prop_light` and `prop_accent`, so palettes can colour the prop.
+4. Add a variant: `"scarf": {"add": [{"prop": "scarf", "at": "head.side"}]}`.
+5. Run the tests. A prop must touch its anchor part.
+
+## Tests
+
+`pytest -q` runs about 160 tests, among them:
+
+- The master matches the reference PNG (silhouette and colour).
+- No seams on dark backgrounds, no hairline gaps between parts.
+- Depth order, mirror, explode and prop combinations sort without a cycle.
+- Every palette keeps the light on the right.
+- Every scroll SVG matches its assembled and its exploded variant, and never clips.
+- The build is deterministic: the same model gives byte-identical SVG files.
+
+## Layout
+
+```
+duck-mascot/
+├── duckgen/      generator: model, geometry, colour, sort, render, ops, anim, raster, sheet
+├── model/        duck, palettes, parts library, variants (JSON)
+├── reference/    the reference PNG the master is fitted to
+├── tests/        pytest
+├── tools/        fidelity.py, fit_tones.py, preview.py (model work)
+└── out/          built files
+```

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.superpowers/
+docs/
+out/debug/
+out/station-*.png
