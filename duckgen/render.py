@@ -52,23 +52,49 @@ def _poly(points: str, colour: str) -> str:
     return f'<polygon points="{points}" fill="{colour}" stroke="{colour}"/>'
 
 
-def _outline(points: str, colour: str, width: float, dash: bool = False) -> str:
-    d = ' stroke-dasharray="4 4"' if dash else ""
-    return f'<polygon points="{points}" fill="none" stroke="{colour}" stroke-width="{_num(width)}"{d}/>'
+def _d(points, model: Model, close: bool = True) -> str:
+    """Compact path data in whole pixels: 'M x y x y ... Z' (implicit line-to)."""
+    xy = [project(p, model.unit, model.origin_px) for p in points]
+    return "M" + " ".join(f"{round(x)} {round(y)}" for x, y in xy) + ("Z" if close else "")
+
+
+def _area(points, model: Model) -> float:
+    xy = [project(p, model.unit, model.origin_px) for p in points]
+    return abs(sum(xy[i][0] * xy[i - 1][1] - xy[i - 1][0] * xy[i][1] for i in range(len(xy)))) / 2
+
+
+DIAGONAL_MIN_AREA = 600  # px²: smaller faces get no dashed diagonal (noise at that size)
+
+
+def blueprint_svg(model: Model, ink: str) -> str:
+    """Blueprint line drawing of a model: every visible box face outlined (2 px), its split
+    diagonal dashed (1 px), flats outlined (1.5 px). Lines only, transparent background.
+    Same canvas and placement as the filled render of the same model."""
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" '
+            f'fill="none" stroke="{ink}" stroke-linejoin="round">')
+    body = []
+    for name, part in model.parts.items():
+        faces, diags, flats = [], [], []
+        for b in part.boxes:
+            for face in box_faces(b):
+                faces.append(_d(face.corners, model))
+                if _area(face.corners, model) >= DIAGONAL_MIN_AREA:
+                    tri = split_face(face, b.face_spec(face.kind)[0])[0]
+                    diags.append(_d((tri[0], tri[2]), model, close=False))
+        for f in part.flats:
+            flats.append(_d(f.points, model))
+        paths = []
+        if faces:
+            paths.append(f'<path stroke-width="2" d="{"".join(faces)}"/>')
+        if diags:
+            paths.append(f'<path stroke-width="1" stroke-dasharray="4 4" d="{"".join(diags)}"/>')
+        if flats:
+            paths.append(f'<path stroke-width="1.5" d="{"".join(flats)}"/>')
+        body.append(f'<g id="{name}">{"".join(paths)}</g>')
+    return head + "".join(body) + "</svg>\n"
 
 
 def _shapes(item: PlacedBox, flat: Flat | None, model: Model, tones, style: str = "fill") -> list[str]:
-    if style == "outline":
-        ink = tones["shadow"]["top0"]
-        if flat is not None:
-            return [_outline(_pts(flat.points, model), ink, 1.5)]
-        out = []
-        for face in box_faces(item.box):
-            out.append(_outline(_pts(face.corners, model), ink, 2))
-            split = item.box.face_spec(face.kind)[0]
-            tri = split_face(face, split)[0]
-            out.append(_outline(_pts((tri[0], tri[2]), model), ink, 1, dash=True))
-        return out
     if flat is not None:
         return [_poly(_pts(flat.points, model), tones[flat.role][flat.tone])]
     out = []
@@ -84,6 +110,8 @@ def _shapes(item: PlacedBox, flat: Flat | None, model: Model, tones, style: str 
 
 
 def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") -> str:
+    if style == "outline":
+        return blueprint_svg(model, tones["shadow"]["top0"])
     items, flats = items_of(model)
     index = {id(it): i for i, it in enumerate(items)}
     ordered = depth_order(items)

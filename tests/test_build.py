@@ -126,3 +126,24 @@ def test_build_writes_3d_and_views(built):
             assert (built / "3d" / f"{v}.{ext}").stat().st_size > 0, (v, ext)
         for view in ("front", "side", "top"):
             assert (built / "views" / f"{v}-{view}.svg").read_text().startswith("<svg "), (v, view)
+
+
+def test_build_writes_blueprints_and_manifest(built):
+    from duckgen.anim import animatable
+    variants = json.loads((ROOT / "model" / "variants.json").read_text())
+    man = json.loads((built / "manifest.json").read_text())
+    assert man["canvas"] == {"width": 512, "height": 512, "viewBox": "0 0 512 512"}
+    assert man["lineColours"] == {"blueprint": "#00205b", "blueprint-yellow": "#ffdc00"}
+    assert set(man["variants"]) == set(variants)
+    for name, entry in man["variants"].items():
+        assert entry["role"] and isinstance(entry["tags"], list) and entry["group"]
+        for key, path in entry["files"].items():
+            paths = path.values() if isinstance(path, dict) else [path]
+            for p in paths:
+                assert (built / p).is_file(), (name, key, p)
+        filled = variants[name].get("style", "fill") == "fill" and not variants[name].get("explode")
+        assert ("blueprint" in entry["files"]) == filled, name
+        assert ("scroll" in entry["files"]) == (name in animatable(variants)), name
+    for ink, folder in (("#00205b", "blueprint"), ("#ffdc00", "blueprint-yellow")):
+        s = (built / "svg" / folder / "santa.svg").read_text()
+        assert f'stroke="{ink}"' in s.split(">")[0]

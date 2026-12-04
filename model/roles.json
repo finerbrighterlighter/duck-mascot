@@ -1,0 +1,399 @@
+{
+ "duck": {
+  "role": "The mark: favicons, site header, avatar",
+  "tags": []
+ },
+ "station": {
+  "role": "The duck in the yellow and navy site palette",
+  "tags": []
+ },
+ "navy": {
+  "role": "A navy duck for yellow backgrounds",
+  "tags": []
+ },
+ "red": {
+  "role": "Signal: errors and outages",
+  "tags": []
+ },
+ "ink": {
+  "role": "Greyscale: print, e-ink screens, disabled states",
+  "tags": []
+ },
+ "night": {
+  "role": "Dark backgrounds",
+  "tags": []
+ },
+ "pastel": {
+  "role": "Soft, personal pages",
+  "tags": []
+ },
+ "white": {
+  "role": "A white farm duck",
+  "tags": []
+ },
+ "mallard": {
+  "role": "A mallard: green head, grey-brown body",
+  "tags": []
+ },
+ "gold": {
+  "role": "Awards and trophies",
+  "tags": [
+   "event"
+  ]
+ },
+ "mint": {
+  "role": "Playful colour swap",
+  "tags": []
+ },
+ "invert": {
+  "role": "Playful colour swap",
+  "tags": []
+ },
+ "exploded": {
+  "role": "How it is made: colophon, credits",
+  "tags": []
+ },
+ "blueprint": {
+  "role": "Navy line drawing for light backgrounds: docs, plans",
+  "tags": []
+ },
+ "blueprint-white": {
+  "role": "White line drawing for dark backgrounds",
+  "tags": []
+ },
+ "blueprint-yellow": {
+  "role": "Yellow line drawing for navy backgrounds: under construction",
+  "tags": []
+ },
+ "blueprint-red": {
+  "role": "Red line drawing: broken or needs fixing",
+  "tags": []
+ },
+ "blueprint-ink": {
+  "role": "Grey line drawing: print and e-ink",
+  "tags": []
+ },
+ "parts-sheet": {
+  "role": "Labelled parts, for documentation",
+  "tags": []
+ },
+ "blink": {
+  "role": "Idle frame",
+  "tags": []
+ },
+ "quack": {
+  "role": "Not-found pages and the quack easter egg",
+  "tags": []
+ },
+ "sleep": {
+  "role": "Offline, maintenance, empty states",
+  "tags": []
+ },
+ "wink": {
+  "role": "Thanks, a friendly nod",
+  "tags": []
+ },
+ "happy": {
+  "role": "Success, done",
+  "tags": []
+ },
+ "surprised": {
+  "role": "Something new",
+  "tags": []
+ },
+ "dizzy": {
+  "role": "Errors, too much at once",
+  "tags": []
+ },
+ "angry": {
+  "role": "Warnings, rejected actions",
+  "tags": []
+ },
+ "sad": {
+  "role": "Failed actions, goodbyes",
+  "tags": []
+ },
+ "love": {
+  "role": "Favourites, thanks",
+  "tags": []
+ },
+ "thinking": {
+  "role": "Loading, questions",
+  "tags": []
+ },
+ "headphones": {
+  "role": "Listening, music",
+  "tags": []
+ },
+ "book": {
+  "role": "Reading",
+  "tags": []
+ },
+ "suitcase": {
+  "role": "Travel, next stop",
+  "tags": []
+ },
+ "grad-cap": {
+  "role": "Papers, academic work",
+  "tags": [
+   "job:academic"
+  ]
+ },
+ "party-hat": {
+  "role": "Celebrations, launches",
+  "tags": [
+   "event"
+  ]
+ },
+ "sunglasses": {
+  "role": "Holidays, sunny days",
+  "tags": [
+   "season"
+  ]
+ },
+ "beanie": {
+  "role": "Cold weather",
+  "tags": [
+   "season"
+  ]
+ },
+ "crown": {
+  "role": "Winners, top spot",
+  "tags": [
+   "event"
+  ]
+ },
+ "scarf": {
+  "role": "Cold weather",
+  "tags": [
+   "season"
+  ]
+ },
+ "winter": {
+  "role": "Winter: hat and scarf",
+  "tags": [
+   "season"
+  ]
+ },
+ "coffee": {
+  "role": "Breaks, mornings",
+  "tags": []
+ },
+ "laptop": {
+  "role": "Work, coding",
+  "tags": [
+   "job:developer"
+  ]
+ },
+ "data-engineer": {
+  "role": "Data engineering: hard hat, database, books",
+  "tags": [
+   "job:data-engineer"
+  ]
+ },
+ "data-janitor": {
+  "role": "Data cleaning: cap, mop, bucket",
+  "tags": [
+   "job:data-janitor"
+  ]
+ },
+ "phd-student": {
+  "role": "PhD student: tired eyes, coffee, papers",
+  "tags": [
+   "job:phd-student"
+  ]
+ },
+ "phd-defended": {
+  "role": "PhD defended: graduation cap and diploma",
+  "tags": [
+   "job:phd",
+   "event"
+  ]
+ },
+ "epidemiologist": {
+  "role": "Epidemiology: mask and epidemic curve",
+  "tags": [
+   "job:epidemiologist"
+  ]
+ },
+ "doctor": {
+  "role": "Medicine: stethoscope",
+  "tags": [
+   "job:doctor"
+  ]
+ },
+ "dentist": {
+  "role": "Dentistry: head mirror, mask, toothbrush, molar",
+  "tags": [
+   "job:dentist"
+  ]
+ },
+ "researcher": {
+  "role": "Research: glasses and a bell curve",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "lab": {
+  "role": "Laboratory: lab coat, goggles, flask",
+  "tags": [
+   "job:lab"
+  ]
+ },
+ "reviewer-2": {
+  "role": "Peer review: angry eyes and a red pen",
+  "tags": [
+   "job:reviewer"
+  ]
+ },
+ "deadline": {
+  "role": "Deadline crunch: dizzy eyes, laptop, coffee",
+  "tags": []
+ },
+ "blood-donor": {
+  "role": "Blood donation",
+  "tags": [
+   "event"
+  ]
+ },
+ "photographer": {
+  "role": "Photos",
+  "tags": [
+   "job:photographer"
+  ]
+ },
+ "popcorn": {
+  "role": "Watching films and series",
+  "tags": []
+ },
+ "writer": {
+  "role": "Writing, posts",
+  "tags": [
+   "job:writer"
+  ]
+ },
+ "burmese": {
+  "role": "Myanmar: gaung baung headwrap and thanaka",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "burmese-longyi": {
+  "role": "Myanmar: full outfit with a longyi",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "burmese-flag": {
+  "role": "Myanmar: Burmese duck with the current flag",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "burmese-flag-old": {
+  "role": "Myanmar: Burmese duck with the former flag",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "thai": {
+  "role": "Thailand: jasmine garland",
+  "tags": [
+   "country:th"
+  ]
+ },
+ "thai-flag": {
+  "role": "Thailand: the Thai flag",
+  "tags": [
+   "country:th"
+  ]
+ },
+ "myanmar-flag": {
+  "role": "Myanmar: the current flag",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "myanmar-flag-old": {
+  "role": "Myanmar: the former flag (red, blue canton, cogwheel)",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "norway": {
+  "role": "Norway: the Norwegian flag",
+  "tags": [
+   "country:no"
+  ]
+ },
+ "norway-winter": {
+  "role": "Norway in winter: hat, scarf, flag",
+  "tags": [
+   "country:no",
+   "season"
+  ]
+ },
+ "viking": {
+  "role": "Norway, for fun",
+  "tags": [
+   "country:no"
+  ]
+ },
+ "thingyan": {
+  "role": "Myanmar water festival: padauk flowers and water",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ "songkran": {
+  "role": "Thai water festival: water gun and sunglasses",
+  "tags": [
+   "country:th",
+   "season",
+   "event"
+  ]
+ },
+ "syttende-mai": {
+  "role": "Norway's Constitution Day: flag and rosette",
+  "tags": [
+   "country:no",
+   "event"
+  ]
+ },
+ "santa": {
+  "role": "Year-end holidays",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ "halloween": {
+  "role": "Halloween",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ "left": {
+  "role": "Faces left, for a right-edge placement",
+  "tags": []
+ },
+ "chonk": {
+  "role": "Fun filler",
+  "tags": []
+ },
+ "bust": {
+  "role": "Head only: avatars and small icons",
+  "tags": []
+ },
+ "tall": {
+  "role": "Stretched, for fun",
+  "tags": []
+ },
+ "pancake": {
+  "role": "Squashed, for fun",
+  "tags": []
+ }
+}

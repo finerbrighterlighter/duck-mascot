@@ -41,6 +41,8 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | Path | Content |
 |---|---|
 | `out/svg/<variant>.svg` | One SVG per variant, 512 × 512 |
+| `out/svg/blueprint/<variant>.svg`, `out/svg/blueprint-yellow/<variant>.svg` | Blueprint line drawing of every filled variant: navy `#00205b` or site yellow `#ffdc00` lines |
+| `out/manifest.json` | Every variant with its group, role, tags and file paths |
 | `out/png/<variant>-<size>.png` | 16, 32, 180 and 512 px |
 | `out/ico/<variant>.ico` | One ICO per variant: 16, 32, 48 and 256 px |
 | `out/favicon/` | `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, all from the master |
@@ -153,6 +155,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `model/palettes.json` | Palettes: one base colour and a shading rule per role |
 | `model/parts_lib.json` | Swap parts (closed eyes, open beak) and props |
 | `model/variants.json` | One entry per output variant |
+| `model/roles.json` | Role text and tags per variant (`country:<iso2>`, `job:<name>`, `season`, `event`). No dates |
 
 | Term | Meaning |
 |---|---|
@@ -263,3 +266,27 @@ In three.js, load the file with `GLTFLoader`. In Blender, use File > Import > gl
 ### Views
 
 `out/views/` shows each 3D variant from the front (the beak side), the side and the top, at one scale per variant. Put the three next to the isometric duck for a character sheet.
+
+## Blueprint style and manifest
+
+Every filled variant also comes as a blueprint line drawing, props included. The drawing has the same canvas and the same fit as the variant's own SVG, so a page can swap the two files with no layout shift.
+
+| Folder | Lines | Use on |
+|---|---|---|
+| `out/svg/blueprint/` | navy `#00205b` | yellow, white and grey backgrounds |
+| `out/svg/blueprint-yellow/` | site yellow `#ffdc00` | navy backgrounds |
+
+The lines follow the blueprint variants: 2 px face outlines, 1 px dashed face diagonals (faces under 600 px² get none), 1.5 px outlines for flat details. The background is transparent. Each file is at most about 5.5 KB. The master touches the top and bottom of the canvas, so half a line width falls outside there.
+
+`out/manifest.json` lists every variant:
+
+```json
+"santa": {
+  "group": "Seasons", "role": "Year-end holidays", "tags": ["season", "event"],
+  "files": {"svg": "svg/santa.svg", "blueprint": "svg/blueprint/santa.svg",
+            "blueprint-yellow": "svg/blueprint-yellow/santa.svg", "png": {"16": "..."}, "ico": "...",
+            "glb": "3d/santa.glb", "views": {"front": "..."}}
+}
+```
+
+Paths are relative to `out/`. `scroll` and `scrollJson` appear for the base ducks only. The kit holds no dates: the site decides which duck shows when.

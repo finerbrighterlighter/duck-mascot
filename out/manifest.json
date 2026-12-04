@@ -1,0 +1,2174 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 512,
+  "viewBox": "0 0 512 512"
+ },
+ "lineColours": {
+  "blueprint": "#00205b",
+  "blueprint-yellow": "#ffdc00"
+ },
+ "variants": {
+  "duck": {
+   "group": "Master",
+   "role": "The mark: favicons, site header, avatar",
+   "tags": [],
+   "files": {
+    "svg": "svg/duck.svg",
+    "png": {
+     "16": "png/duck-16.png",
+     "32": "png/duck-32.png",
+     "180": "png/duck-180.png",
+     "512": "png/duck-512.png"
+    },
+    "ico": "ico/duck.ico",
+    "blueprint": "svg/blueprint/duck.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/duck.svg",
+    "scroll": "anim/duck-scroll.svg",
+    "scrollJson": "anim/duck-scroll.json",
+    "glb": "3d/duck.glb",
+    "obj": "3d/duck.obj",
+    "mtl": "3d/duck.mtl",
+    "stl": "3d/duck.stl",
+    "printStl": "3d/duck-print.stl",
+    "views": {
+     "front": "views/duck-front.svg",
+     "side": "views/duck-side.svg",
+     "top": "views/duck-top.svg"
+    }
+   }
+  },
+  "station": {
+   "group": "Colour",
+   "role": "The duck in the yellow and navy site palette",
+   "tags": [],
+   "files": {
+    "svg": "svg/station.svg",
+    "png": {
+     "16": "png/station-16.png",
+     "32": "png/station-32.png",
+     "180": "png/station-180.png",
+     "512": "png/station-512.png"
+    },
+    "ico": "ico/station.ico",
+    "blueprint": "svg/blueprint/station.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/station.svg",
+    "scroll": "anim/station-scroll.svg",
+    "scrollJson": "anim/station-scroll.json",
+    "glb": "3d/station.glb",
+    "obj": "3d/station.obj",
+    "mtl": "3d/station.mtl",
+    "stl": "3d/station.stl",
+    "printStl": "3d/station-print.stl",
+    "views": {
+     "front": "views/station-front.svg",
+     "side": "views/station-side.svg",
+     "top": "views/station-top.svg"
+    }
+   }
+  },
+  "navy": {
+   "group": "Colour",
+   "role": "A navy duck for yellow backgrounds",
+   "tags": [],
+   "files": {
+    "svg": "svg/navy.svg",
+    "png": {
+     "16": "png/navy-16.png",
+     "32": "png/navy-32.png",
+     "180": "png/navy-180.png",
+     "512": "png/navy-512.png"
+    },
+    "ico": "ico/navy.ico",
+    "blueprint": "svg/blueprint/navy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/navy.svg",
+    "scroll": "anim/navy-scroll.svg",
+    "scrollJson": "anim/navy-scroll.json",
+    "glb": "3d/navy.glb",
+    "obj": "3d/navy.obj",
+    "mtl": "3d/navy.mtl",
+    "stl": "3d/navy.stl",
+    "printStl": "3d/navy-print.stl",
+    "views": {
+     "front": "views/navy-front.svg",
+     "side": "views/navy-side.svg",
+     "top": "views/navy-top.svg"
+    }
+   }
+  },
+  "red": {
+   "group": "Colour",
+   "role": "Signal: errors and outages",
+   "tags": [],
+   "files": {
+    "svg": "svg/red.svg",
+    "png": {
+     "16": "png/red-16.png",
+     "32": "png/red-32.png",
+     "180": "png/red-180.png",
+     "512": "png/red-512.png"
+    },
+    "ico": "ico/red.ico",
+    "blueprint": "svg/blueprint/red.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/red.svg",
+    "scroll": "anim/red-scroll.svg",
+    "scrollJson": "anim/red-scroll.json",
+    "glb": "3d/red.glb",
+    "obj": "3d/red.obj",
+    "mtl": "3d/red.mtl",
+    "stl": "3d/red.stl",
+    "printStl": "3d/red-print.stl",
+    "views": {
+     "front": "views/red-front.svg",
+     "side": "views/red-side.svg",
+     "top": "views/red-top.svg"
+    }
+   }
+  },
+  "ink": {
+   "group": "Colour",
+   "role": "Greyscale: print, e-ink screens, disabled states",
+   "tags": [],
+   "files": {
+    "svg": "svg/ink.svg",
+    "png": {
+     "16": "png/ink-16.png",
+     "32": "png/ink-32.png",
+     "180": "png/ink-180.png",
+     "512": "png/ink-512.png"
+    },
+    "ico": "ico/ink.ico",
+    "blueprint": "svg/blueprint/ink.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/ink.svg",
+    "scroll": "anim/ink-scroll.svg",
+    "scrollJson": "anim/ink-scroll.json",
+    "glb": "3d/ink.glb",
+    "obj": "3d/ink.obj",
+    "mtl": "3d/ink.mtl",
+    "stl": "3d/ink.stl",
+    "printStl": "3d/ink-print.stl",
+    "views": {
+     "front": "views/ink-front.svg",
+     "side": "views/ink-side.svg",
+     "top": "views/ink-top.svg"
+    }
+   }
+  },
+  "night": {
+   "group": "Colour",
+   "role": "Dark backgrounds",
+   "tags": [],
+   "files": {
+    "svg": "svg/night.svg",
+    "png": {
+     "16": "png/night-16.png",
+     "32": "png/night-32.png",
+     "180": "png/night-180.png",
+     "512": "png/night-512.png"
+    },
+    "ico": "ico/night.ico",
+    "blueprint": "svg/blueprint/night.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/night.svg",
+    "scroll": "anim/night-scroll.svg",
+    "scrollJson": "anim/night-scroll.json",
+    "glb": "3d/night.glb",
+    "obj": "3d/night.obj",
+    "mtl": "3d/night.mtl",
+    "stl": "3d/night.stl",
+    "printStl": "3d/night-print.stl",
+    "views": {
+     "front": "views/night-front.svg",
+     "side": "views/night-side.svg",
+     "top": "views/night-top.svg"
+    }
+   }
+  },
+  "pastel": {
+   "group": "Colour",
+   "role": "Soft, personal pages",
+   "tags": [],
+   "files": {
+    "svg": "svg/pastel.svg",
+    "png": {
+     "16": "png/pastel-16.png",
+     "32": "png/pastel-32.png",
+     "180": "png/pastel-180.png",
+     "512": "png/pastel-512.png"
+    },
+    "ico": "ico/pastel.ico",
+    "blueprint": "svg/blueprint/pastel.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/pastel.svg",
+    "scroll": "anim/pastel-scroll.svg",
+    "scrollJson": "anim/pastel-scroll.json",
+    "glb": "3d/pastel.glb",
+    "obj": "3d/pastel.obj",
+    "mtl": "3d/pastel.mtl",
+    "stl": "3d/pastel.stl",
+    "printStl": "3d/pastel-print.stl",
+    "views": {
+     "front": "views/pastel-front.svg",
+     "side": "views/pastel-side.svg",
+     "top": "views/pastel-top.svg"
+    }
+   }
+  },
+  "white": {
+   "group": "Colour",
+   "role": "A white farm duck",
+   "tags": [],
+   "files": {
+    "svg": "svg/white.svg",
+    "png": {
+     "16": "png/white-16.png",
+     "32": "png/white-32.png",
+     "180": "png/white-180.png",
+     "512": "png/white-512.png"
+    },
+    "ico": "ico/white.ico",
+    "blueprint": "svg/blueprint/white.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/white.svg",
+    "scroll": "anim/white-scroll.svg",
+    "scrollJson": "anim/white-scroll.json",
+    "glb": "3d/white.glb",
+    "obj": "3d/white.obj",
+    "mtl": "3d/white.mtl",
+    "stl": "3d/white.stl",
+    "printStl": "3d/white-print.stl",
+    "views": {
+     "front": "views/white-front.svg",
+     "side": "views/white-side.svg",
+     "top": "views/white-top.svg"
+    }
+   }
+  },
+  "mallard": {
+   "group": "Colour",
+   "role": "A mallard: green head, grey-brown body",
+   "tags": [],
+   "files": {
+    "svg": "svg/mallard.svg",
+    "png": {
+     "16": "png/mallard-16.png",
+     "32": "png/mallard-32.png",
+     "180": "png/mallard-180.png",
+     "512": "png/mallard-512.png"
+    },
+    "ico": "ico/mallard.ico",
+    "blueprint": "svg/blueprint/mallard.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/mallard.svg",
+    "scroll": "anim/mallard-scroll.svg",
+    "scrollJson": "anim/mallard-scroll.json",
+    "glb": "3d/mallard.glb",
+    "obj": "3d/mallard.obj",
+    "mtl": "3d/mallard.mtl",
+    "stl": "3d/mallard.stl",
+    "printStl": "3d/mallard-print.stl",
+    "views": {
+     "front": "views/mallard-front.svg",
+     "side": "views/mallard-side.svg",
+     "top": "views/mallard-top.svg"
+    }
+   }
+  },
+  "gold": {
+   "group": "Colour",
+   "role": "Awards and trophies",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/gold.svg",
+    "png": {
+     "16": "png/gold-16.png",
+     "32": "png/gold-32.png",
+     "180": "png/gold-180.png",
+     "512": "png/gold-512.png"
+    },
+    "ico": "ico/gold.ico",
+    "blueprint": "svg/blueprint/gold.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/gold.svg",
+    "scroll": "anim/gold-scroll.svg",
+    "scrollJson": "anim/gold-scroll.json",
+    "glb": "3d/gold.glb",
+    "obj": "3d/gold.obj",
+    "mtl": "3d/gold.mtl",
+    "stl": "3d/gold.stl",
+    "printStl": "3d/gold-print.stl",
+    "views": {
+     "front": "views/gold-front.svg",
+     "side": "views/gold-side.svg",
+     "top": "views/gold-top.svg"
+    }
+   }
+  },
+  "mint": {
+   "group": "Colour",
+   "role": "Playful colour swap",
+   "tags": [],
+   "files": {
+    "svg": "svg/mint.svg",
+    "png": {
+     "16": "png/mint-16.png",
+     "32": "png/mint-32.png",
+     "180": "png/mint-180.png",
+     "512": "png/mint-512.png"
+    },
+    "ico": "ico/mint.ico",
+    "blueprint": "svg/blueprint/mint.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/mint.svg",
+    "scroll": "anim/mint-scroll.svg",
+    "scrollJson": "anim/mint-scroll.json",
+    "glb": "3d/mint.glb",
+    "obj": "3d/mint.obj",
+    "mtl": "3d/mint.mtl",
+    "stl": "3d/mint.stl",
+    "printStl": "3d/mint-print.stl",
+    "views": {
+     "front": "views/mint-front.svg",
+     "side": "views/mint-side.svg",
+     "top": "views/mint-top.svg"
+    }
+   }
+  },
+  "invert": {
+   "group": "Colour",
+   "role": "Playful colour swap",
+   "tags": [],
+   "files": {
+    "svg": "svg/invert.svg",
+    "png": {
+     "16": "png/invert-16.png",
+     "32": "png/invert-32.png",
+     "180": "png/invert-180.png",
+     "512": "png/invert-512.png"
+    },
+    "ico": "ico/invert.ico",
+    "blueprint": "svg/blueprint/invert.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/invert.svg",
+    "scroll": "anim/invert-scroll.svg",
+    "scrollJson": "anim/invert-scroll.json",
+    "glb": "3d/invert.glb",
+    "obj": "3d/invert.obj",
+    "mtl": "3d/invert.mtl",
+    "stl": "3d/invert.stl",
+    "printStl": "3d/invert-print.stl",
+    "views": {
+     "front": "views/invert-front.svg",
+     "side": "views/invert-side.svg",
+     "top": "views/invert-top.svg"
+    }
+   }
+  },
+  "exploded": {
+   "group": "Deconstruction",
+   "role": "How it is made: colophon, credits",
+   "tags": [],
+   "files": {
+    "svg": "svg/exploded.svg",
+    "png": {
+     "16": "png/exploded-16.png",
+     "32": "png/exploded-32.png",
+     "180": "png/exploded-180.png",
+     "512": "png/exploded-512.png"
+    },
+    "ico": "ico/exploded.ico"
+   }
+  },
+  "blueprint": {
+   "group": "Deconstruction",
+   "role": "Navy line drawing for light backgrounds: docs, plans",
+   "tags": [],
+   "files": {
+    "svg": "svg/blueprint.svg",
+    "png": {
+     "16": "png/blueprint-16.png",
+     "32": "png/blueprint-32.png",
+     "180": "png/blueprint-180.png",
+     "512": "png/blueprint-512.png"
+    },
+    "ico": "ico/blueprint.ico"
+   }
+  },
+  "blueprint-white": {
+   "group": "Deconstruction",
+   "role": "White line drawing for dark backgrounds",
+   "tags": [],
+   "files": {
+    "svg": "svg/blueprint-white.svg",
+    "png": {
+     "16": "png/blueprint-white-16.png",
+     "32": "png/blueprint-white-32.png",
+     "180": "png/blueprint-white-180.png",
+     "512": "png/blueprint-white-512.png"
+    },
+    "ico": "ico/blueprint-white.ico"
+   }
+  },
+  "blueprint-yellow": {
+   "group": "Deconstruction",
+   "role": "Yellow line drawing for navy backgrounds: under construction",
+   "tags": [],
+   "files": {
+    "svg": "svg/blueprint-yellow.svg",
+    "png": {
+     "16": "png/blueprint-yellow-16.png",
+     "32": "png/blueprint-yellow-32.png",
+     "180": "png/blueprint-yellow-180.png",
+     "512": "png/blueprint-yellow-512.png"
+    },
+    "ico": "ico/blueprint-yellow.ico"
+   }
+  },
+  "blueprint-red": {
+   "group": "Deconstruction",
+   "role": "Red line drawing: broken or needs fixing",
+   "tags": [],
+   "files": {
+    "svg": "svg/blueprint-red.svg",
+    "png": {
+     "16": "png/blueprint-red-16.png",
+     "32": "png/blueprint-red-32.png",
+     "180": "png/blueprint-red-180.png",
+     "512": "png/blueprint-red-512.png"
+    },
+    "ico": "ico/blueprint-red.ico"
+   }
+  },
+  "blueprint-ink": {
+   "group": "Deconstruction",
+   "role": "Grey line drawing: print and e-ink",
+   "tags": [],
+   "files": {
+    "svg": "svg/blueprint-ink.svg",
+    "png": {
+     "16": "png/blueprint-ink-16.png",
+     "32": "png/blueprint-ink-32.png",
+     "180": "png/blueprint-ink-180.png",
+     "512": "png/blueprint-ink-512.png"
+    },
+    "ico": "ico/blueprint-ink.ico"
+   }
+  },
+  "parts-sheet": {
+   "group": "Deconstruction",
+   "role": "Labelled parts, for documentation",
+   "tags": [],
+   "files": {
+    "svg": "svg/parts-sheet.svg",
+    "png": {
+     "16": "png/parts-sheet-16.png",
+     "32": "png/parts-sheet-32.png",
+     "180": "png/parts-sheet-180.png",
+     "512": "png/parts-sheet-512.png"
+    },
+    "ico": "ico/parts-sheet.ico"
+   }
+  },
+  "blink": {
+   "group": "Expressions",
+   "role": "Idle frame",
+   "tags": [],
+   "files": {
+    "svg": "svg/blink.svg",
+    "png": {
+     "16": "png/blink-16.png",
+     "32": "png/blink-32.png",
+     "180": "png/blink-180.png",
+     "512": "png/blink-512.png"
+    },
+    "ico": "ico/blink.ico",
+    "blueprint": "svg/blueprint/blink.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/blink.svg",
+    "scroll": "anim/blink-scroll.svg",
+    "scrollJson": "anim/blink-scroll.json",
+    "glb": "3d/blink.glb",
+    "obj": "3d/blink.obj",
+    "mtl": "3d/blink.mtl",
+    "stl": "3d/blink.stl",
+    "printStl": "3d/blink-print.stl",
+    "views": {
+     "front": "views/blink-front.svg",
+     "side": "views/blink-side.svg",
+     "top": "views/blink-top.svg"
+    }
+   }
+  },
+  "quack": {
+   "group": "Expressions",
+   "role": "Not-found pages and the quack easter egg",
+   "tags": [],
+   "files": {
+    "svg": "svg/quack.svg",
+    "png": {
+     "16": "png/quack-16.png",
+     "32": "png/quack-32.png",
+     "180": "png/quack-180.png",
+     "512": "png/quack-512.png"
+    },
+    "ico": "ico/quack.ico",
+    "blueprint": "svg/blueprint/quack.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/quack.svg",
+    "scroll": "anim/quack-scroll.svg",
+    "scrollJson": "anim/quack-scroll.json",
+    "glb": "3d/quack.glb",
+    "obj": "3d/quack.obj",
+    "mtl": "3d/quack.mtl",
+    "stl": "3d/quack.stl",
+    "printStl": "3d/quack-print.stl",
+    "views": {
+     "front": "views/quack-front.svg",
+     "side": "views/quack-side.svg",
+     "top": "views/quack-top.svg"
+    }
+   }
+  },
+  "sleep": {
+   "group": "Expressions",
+   "role": "Offline, maintenance, empty states",
+   "tags": [],
+   "files": {
+    "svg": "svg/sleep.svg",
+    "png": {
+     "16": "png/sleep-16.png",
+     "32": "png/sleep-32.png",
+     "180": "png/sleep-180.png",
+     "512": "png/sleep-512.png"
+    },
+    "ico": "ico/sleep.ico",
+    "blueprint": "svg/blueprint/sleep.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sleep.svg",
+    "glb": "3d/sleep.glb",
+    "obj": "3d/sleep.obj",
+    "mtl": "3d/sleep.mtl",
+    "stl": "3d/sleep.stl",
+    "printStl": "3d/sleep-print.stl",
+    "views": {
+     "front": "views/sleep-front.svg",
+     "side": "views/sleep-side.svg",
+     "top": "views/sleep-top.svg"
+    }
+   }
+  },
+  "wink": {
+   "group": "Expressions",
+   "role": "Thanks, a friendly nod",
+   "tags": [],
+   "files": {
+    "svg": "svg/wink.svg",
+    "png": {
+     "16": "png/wink-16.png",
+     "32": "png/wink-32.png",
+     "180": "png/wink-180.png",
+     "512": "png/wink-512.png"
+    },
+    "ico": "ico/wink.ico",
+    "blueprint": "svg/blueprint/wink.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/wink.svg",
+    "scroll": "anim/wink-scroll.svg",
+    "scrollJson": "anim/wink-scroll.json",
+    "glb": "3d/wink.glb",
+    "obj": "3d/wink.obj",
+    "mtl": "3d/wink.mtl",
+    "stl": "3d/wink.stl",
+    "printStl": "3d/wink-print.stl",
+    "views": {
+     "front": "views/wink-front.svg",
+     "side": "views/wink-side.svg",
+     "top": "views/wink-top.svg"
+    }
+   }
+  },
+  "happy": {
+   "group": "Expressions",
+   "role": "Success, done",
+   "tags": [],
+   "files": {
+    "svg": "svg/happy.svg",
+    "png": {
+     "16": "png/happy-16.png",
+     "32": "png/happy-32.png",
+     "180": "png/happy-180.png",
+     "512": "png/happy-512.png"
+    },
+    "ico": "ico/happy.ico",
+    "blueprint": "svg/blueprint/happy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/happy.svg",
+    "scroll": "anim/happy-scroll.svg",
+    "scrollJson": "anim/happy-scroll.json",
+    "glb": "3d/happy.glb",
+    "obj": "3d/happy.obj",
+    "mtl": "3d/happy.mtl",
+    "stl": "3d/happy.stl",
+    "printStl": "3d/happy-print.stl",
+    "views": {
+     "front": "views/happy-front.svg",
+     "side": "views/happy-side.svg",
+     "top": "views/happy-top.svg"
+    }
+   }
+  },
+  "surprised": {
+   "group": "Expressions",
+   "role": "Something new",
+   "tags": [],
+   "files": {
+    "svg": "svg/surprised.svg",
+    "png": {
+     "16": "png/surprised-16.png",
+     "32": "png/surprised-32.png",
+     "180": "png/surprised-180.png",
+     "512": "png/surprised-512.png"
+    },
+    "ico": "ico/surprised.ico",
+    "blueprint": "svg/blueprint/surprised.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/surprised.svg",
+    "scroll": "anim/surprised-scroll.svg",
+    "scrollJson": "anim/surprised-scroll.json",
+    "glb": "3d/surprised.glb",
+    "obj": "3d/surprised.obj",
+    "mtl": "3d/surprised.mtl",
+    "stl": "3d/surprised.stl",
+    "printStl": "3d/surprised-print.stl",
+    "views": {
+     "front": "views/surprised-front.svg",
+     "side": "views/surprised-side.svg",
+     "top": "views/surprised-top.svg"
+    }
+   }
+  },
+  "dizzy": {
+   "group": "Expressions",
+   "role": "Errors, too much at once",
+   "tags": [],
+   "files": {
+    "svg": "svg/dizzy.svg",
+    "png": {
+     "16": "png/dizzy-16.png",
+     "32": "png/dizzy-32.png",
+     "180": "png/dizzy-180.png",
+     "512": "png/dizzy-512.png"
+    },
+    "ico": "ico/dizzy.ico",
+    "blueprint": "svg/blueprint/dizzy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/dizzy.svg",
+    "scroll": "anim/dizzy-scroll.svg",
+    "scrollJson": "anim/dizzy-scroll.json",
+    "glb": "3d/dizzy.glb",
+    "obj": "3d/dizzy.obj",
+    "mtl": "3d/dizzy.mtl",
+    "stl": "3d/dizzy.stl",
+    "printStl": "3d/dizzy-print.stl",
+    "views": {
+     "front": "views/dizzy-front.svg",
+     "side": "views/dizzy-side.svg",
+     "top": "views/dizzy-top.svg"
+    }
+   }
+  },
+  "angry": {
+   "group": "Expressions",
+   "role": "Warnings, rejected actions",
+   "tags": [],
+   "files": {
+    "svg": "svg/angry.svg",
+    "png": {
+     "16": "png/angry-16.png",
+     "32": "png/angry-32.png",
+     "180": "png/angry-180.png",
+     "512": "png/angry-512.png"
+    },
+    "ico": "ico/angry.ico",
+    "blueprint": "svg/blueprint/angry.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/angry.svg",
+    "scroll": "anim/angry-scroll.svg",
+    "scrollJson": "anim/angry-scroll.json",
+    "glb": "3d/angry.glb",
+    "obj": "3d/angry.obj",
+    "mtl": "3d/angry.mtl",
+    "stl": "3d/angry.stl",
+    "printStl": "3d/angry-print.stl",
+    "views": {
+     "front": "views/angry-front.svg",
+     "side": "views/angry-side.svg",
+     "top": "views/angry-top.svg"
+    }
+   }
+  },
+  "sad": {
+   "group": "Expressions",
+   "role": "Failed actions, goodbyes",
+   "tags": [],
+   "files": {
+    "svg": "svg/sad.svg",
+    "png": {
+     "16": "png/sad-16.png",
+     "32": "png/sad-32.png",
+     "180": "png/sad-180.png",
+     "512": "png/sad-512.png"
+    },
+    "ico": "ico/sad.ico",
+    "blueprint": "svg/blueprint/sad.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sad.svg",
+    "scroll": "anim/sad-scroll.svg",
+    "scrollJson": "anim/sad-scroll.json",
+    "glb": "3d/sad.glb",
+    "obj": "3d/sad.obj",
+    "mtl": "3d/sad.mtl",
+    "stl": "3d/sad.stl",
+    "printStl": "3d/sad-print.stl",
+    "views": {
+     "front": "views/sad-front.svg",
+     "side": "views/sad-side.svg",
+     "top": "views/sad-top.svg"
+    }
+   }
+  },
+  "love": {
+   "group": "Expressions",
+   "role": "Favourites, thanks",
+   "tags": [],
+   "files": {
+    "svg": "svg/love.svg",
+    "png": {
+     "16": "png/love-16.png",
+     "32": "png/love-32.png",
+     "180": "png/love-180.png",
+     "512": "png/love-512.png"
+    },
+    "ico": "ico/love.ico",
+    "blueprint": "svg/blueprint/love.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/love.svg",
+    "scroll": "anim/love-scroll.svg",
+    "scrollJson": "anim/love-scroll.json",
+    "glb": "3d/love.glb",
+    "obj": "3d/love.obj",
+    "mtl": "3d/love.mtl",
+    "stl": "3d/love.stl",
+    "printStl": "3d/love-print.stl",
+    "views": {
+     "front": "views/love-front.svg",
+     "side": "views/love-side.svg",
+     "top": "views/love-top.svg"
+    }
+   }
+  },
+  "thinking": {
+   "group": "Expressions",
+   "role": "Loading, questions",
+   "tags": [],
+   "files": {
+    "svg": "svg/thinking.svg",
+    "png": {
+     "16": "png/thinking-16.png",
+     "32": "png/thinking-32.png",
+     "180": "png/thinking-180.png",
+     "512": "png/thinking-512.png"
+    },
+    "ico": "ico/thinking.ico",
+    "blueprint": "svg/blueprint/thinking.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/thinking.svg",
+    "scroll": "anim/thinking-scroll.svg",
+    "scrollJson": "anim/thinking-scroll.json",
+    "glb": "3d/thinking.glb",
+    "obj": "3d/thinking.obj",
+    "mtl": "3d/thinking.mtl",
+    "stl": "3d/thinking.stl",
+    "printStl": "3d/thinking-print.stl",
+    "views": {
+     "front": "views/thinking-front.svg",
+     "side": "views/thinking-side.svg",
+     "top": "views/thinking-top.svg"
+    }
+   }
+  },
+  "headphones": {
+   "group": "Props",
+   "role": "Listening, music",
+   "tags": [],
+   "files": {
+    "svg": "svg/headphones.svg",
+    "png": {
+     "16": "png/headphones-16.png",
+     "32": "png/headphones-32.png",
+     "180": "png/headphones-180.png",
+     "512": "png/headphones-512.png"
+    },
+    "ico": "ico/headphones.ico",
+    "blueprint": "svg/blueprint/headphones.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/headphones.svg",
+    "glb": "3d/headphones.glb",
+    "obj": "3d/headphones.obj",
+    "mtl": "3d/headphones.mtl",
+    "stl": "3d/headphones.stl",
+    "printStl": "3d/headphones-print.stl",
+    "views": {
+     "front": "views/headphones-front.svg",
+     "side": "views/headphones-side.svg",
+     "top": "views/headphones-top.svg"
+    }
+   }
+  },
+  "book": {
+   "group": "Props",
+   "role": "Reading",
+   "tags": [],
+   "files": {
+    "svg": "svg/book.svg",
+    "png": {
+     "16": "png/book-16.png",
+     "32": "png/book-32.png",
+     "180": "png/book-180.png",
+     "512": "png/book-512.png"
+    },
+    "ico": "ico/book.ico",
+    "blueprint": "svg/blueprint/book.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/book.svg",
+    "glb": "3d/book.glb",
+    "obj": "3d/book.obj",
+    "mtl": "3d/book.mtl",
+    "stl": "3d/book.stl",
+    "printStl": "3d/book-print.stl",
+    "views": {
+     "front": "views/book-front.svg",
+     "side": "views/book-side.svg",
+     "top": "views/book-top.svg"
+    }
+   }
+  },
+  "suitcase": {
+   "group": "Props",
+   "role": "Travel, next stop",
+   "tags": [],
+   "files": {
+    "svg": "svg/suitcase.svg",
+    "png": {
+     "16": "png/suitcase-16.png",
+     "32": "png/suitcase-32.png",
+     "180": "png/suitcase-180.png",
+     "512": "png/suitcase-512.png"
+    },
+    "ico": "ico/suitcase.ico",
+    "blueprint": "svg/blueprint/suitcase.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/suitcase.svg",
+    "glb": "3d/suitcase.glb",
+    "obj": "3d/suitcase.obj",
+    "mtl": "3d/suitcase.mtl",
+    "stl": "3d/suitcase.stl",
+    "printStl": "3d/suitcase-print.stl",
+    "views": {
+     "front": "views/suitcase-front.svg",
+     "side": "views/suitcase-side.svg",
+     "top": "views/suitcase-top.svg"
+    }
+   }
+  },
+  "grad-cap": {
+   "group": "Props",
+   "role": "Papers, academic work",
+   "tags": [
+    "job:academic"
+   ],
+   "files": {
+    "svg": "svg/grad-cap.svg",
+    "png": {
+     "16": "png/grad-cap-16.png",
+     "32": "png/grad-cap-32.png",
+     "180": "png/grad-cap-180.png",
+     "512": "png/grad-cap-512.png"
+    },
+    "ico": "ico/grad-cap.ico",
+    "blueprint": "svg/blueprint/grad-cap.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/grad-cap.svg",
+    "glb": "3d/grad-cap.glb",
+    "obj": "3d/grad-cap.obj",
+    "mtl": "3d/grad-cap.mtl",
+    "stl": "3d/grad-cap.stl",
+    "printStl": "3d/grad-cap-print.stl",
+    "views": {
+     "front": "views/grad-cap-front.svg",
+     "side": "views/grad-cap-side.svg",
+     "top": "views/grad-cap-top.svg"
+    }
+   }
+  },
+  "party-hat": {
+   "group": "Props",
+   "role": "Celebrations, launches",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/party-hat.svg",
+    "png": {
+     "16": "png/party-hat-16.png",
+     "32": "png/party-hat-32.png",
+     "180": "png/party-hat-180.png",
+     "512": "png/party-hat-512.png"
+    },
+    "ico": "ico/party-hat.ico",
+    "blueprint": "svg/blueprint/party-hat.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/party-hat.svg",
+    "glb": "3d/party-hat.glb",
+    "obj": "3d/party-hat.obj",
+    "mtl": "3d/party-hat.mtl",
+    "stl": "3d/party-hat.stl",
+    "printStl": "3d/party-hat-print.stl",
+    "views": {
+     "front": "views/party-hat-front.svg",
+     "side": "views/party-hat-side.svg",
+     "top": "views/party-hat-top.svg"
+    }
+   }
+  },
+  "sunglasses": {
+   "group": "Props",
+   "role": "Holidays, sunny days",
+   "tags": [
+    "season"
+   ],
+   "files": {
+    "svg": "svg/sunglasses.svg",
+    "png": {
+     "16": "png/sunglasses-16.png",
+     "32": "png/sunglasses-32.png",
+     "180": "png/sunglasses-180.png",
+     "512": "png/sunglasses-512.png"
+    },
+    "ico": "ico/sunglasses.ico",
+    "blueprint": "svg/blueprint/sunglasses.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sunglasses.svg",
+    "glb": "3d/sunglasses.glb",
+    "obj": "3d/sunglasses.obj",
+    "mtl": "3d/sunglasses.mtl",
+    "stl": "3d/sunglasses.stl",
+    "printStl": "3d/sunglasses-print.stl",
+    "views": {
+     "front": "views/sunglasses-front.svg",
+     "side": "views/sunglasses-side.svg",
+     "top": "views/sunglasses-top.svg"
+    }
+   }
+  },
+  "beanie": {
+   "group": "Props",
+   "role": "Cold weather",
+   "tags": [
+    "season"
+   ],
+   "files": {
+    "svg": "svg/beanie.svg",
+    "png": {
+     "16": "png/beanie-16.png",
+     "32": "png/beanie-32.png",
+     "180": "png/beanie-180.png",
+     "512": "png/beanie-512.png"
+    },
+    "ico": "ico/beanie.ico",
+    "blueprint": "svg/blueprint/beanie.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/beanie.svg",
+    "glb": "3d/beanie.glb",
+    "obj": "3d/beanie.obj",
+    "mtl": "3d/beanie.mtl",
+    "stl": "3d/beanie.stl",
+    "printStl": "3d/beanie-print.stl",
+    "views": {
+     "front": "views/beanie-front.svg",
+     "side": "views/beanie-side.svg",
+     "top": "views/beanie-top.svg"
+    }
+   }
+  },
+  "crown": {
+   "group": "Props",
+   "role": "Winners, top spot",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/crown.svg",
+    "png": {
+     "16": "png/crown-16.png",
+     "32": "png/crown-32.png",
+     "180": "png/crown-180.png",
+     "512": "png/crown-512.png"
+    },
+    "ico": "ico/crown.ico",
+    "blueprint": "svg/blueprint/crown.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/crown.svg",
+    "glb": "3d/crown.glb",
+    "obj": "3d/crown.obj",
+    "mtl": "3d/crown.mtl",
+    "stl": "3d/crown.stl",
+    "printStl": "3d/crown-print.stl",
+    "views": {
+     "front": "views/crown-front.svg",
+     "side": "views/crown-side.svg",
+     "top": "views/crown-top.svg"
+    }
+   }
+  },
+  "scarf": {
+   "group": "Props",
+   "role": "Cold weather",
+   "tags": [
+    "season"
+   ],
+   "files": {
+    "svg": "svg/scarf.svg",
+    "png": {
+     "16": "png/scarf-16.png",
+     "32": "png/scarf-32.png",
+     "180": "png/scarf-180.png",
+     "512": "png/scarf-512.png"
+    },
+    "ico": "ico/scarf.ico",
+    "blueprint": "svg/blueprint/scarf.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/scarf.svg",
+    "glb": "3d/scarf.glb",
+    "obj": "3d/scarf.obj",
+    "mtl": "3d/scarf.mtl",
+    "stl": "3d/scarf.stl",
+    "printStl": "3d/scarf-print.stl",
+    "views": {
+     "front": "views/scarf-front.svg",
+     "side": "views/scarf-side.svg",
+     "top": "views/scarf-top.svg"
+    }
+   }
+  },
+  "winter": {
+   "group": "Props",
+   "role": "Winter: hat and scarf",
+   "tags": [
+    "season"
+   ],
+   "files": {
+    "svg": "svg/winter.svg",
+    "png": {
+     "16": "png/winter-16.png",
+     "32": "png/winter-32.png",
+     "180": "png/winter-180.png",
+     "512": "png/winter-512.png"
+    },
+    "ico": "ico/winter.ico",
+    "blueprint": "svg/blueprint/winter.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/winter.svg",
+    "glb": "3d/winter.glb",
+    "obj": "3d/winter.obj",
+    "mtl": "3d/winter.mtl",
+    "stl": "3d/winter.stl",
+    "printStl": "3d/winter-print.stl",
+    "views": {
+     "front": "views/winter-front.svg",
+     "side": "views/winter-side.svg",
+     "top": "views/winter-top.svg"
+    }
+   }
+  },
+  "coffee": {
+   "group": "Props",
+   "role": "Breaks, mornings",
+   "tags": [],
+   "files": {
+    "svg": "svg/coffee.svg",
+    "png": {
+     "16": "png/coffee-16.png",
+     "32": "png/coffee-32.png",
+     "180": "png/coffee-180.png",
+     "512": "png/coffee-512.png"
+    },
+    "ico": "ico/coffee.ico",
+    "blueprint": "svg/blueprint/coffee.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/coffee.svg",
+    "glb": "3d/coffee.glb",
+    "obj": "3d/coffee.obj",
+    "mtl": "3d/coffee.mtl",
+    "stl": "3d/coffee.stl",
+    "printStl": "3d/coffee-print.stl",
+    "views": {
+     "front": "views/coffee-front.svg",
+     "side": "views/coffee-side.svg",
+     "top": "views/coffee-top.svg"
+    }
+   }
+  },
+  "laptop": {
+   "group": "Props",
+   "role": "Work, coding",
+   "tags": [
+    "job:developer"
+   ],
+   "files": {
+    "svg": "svg/laptop.svg",
+    "png": {
+     "16": "png/laptop-16.png",
+     "32": "png/laptop-32.png",
+     "180": "png/laptop-180.png",
+     "512": "png/laptop-512.png"
+    },
+    "ico": "ico/laptop.ico",
+    "blueprint": "svg/blueprint/laptop.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/laptop.svg",
+    "glb": "3d/laptop.glb",
+    "obj": "3d/laptop.obj",
+    "mtl": "3d/laptop.mtl",
+    "stl": "3d/laptop.stl",
+    "printStl": "3d/laptop-print.stl",
+    "views": {
+     "front": "views/laptop-front.svg",
+     "side": "views/laptop-side.svg",
+     "top": "views/laptop-top.svg"
+    }
+   }
+  },
+  "data-engineer": {
+   "group": "Work",
+   "role": "Data engineering: hard hat, database, books",
+   "tags": [
+    "job:data-engineer"
+   ],
+   "files": {
+    "svg": "svg/data-engineer.svg",
+    "png": {
+     "16": "png/data-engineer-16.png",
+     "32": "png/data-engineer-32.png",
+     "180": "png/data-engineer-180.png",
+     "512": "png/data-engineer-512.png"
+    },
+    "ico": "ico/data-engineer.ico",
+    "blueprint": "svg/blueprint/data-engineer.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/data-engineer.svg",
+    "glb": "3d/data-engineer.glb",
+    "obj": "3d/data-engineer.obj",
+    "mtl": "3d/data-engineer.mtl",
+    "stl": "3d/data-engineer.stl",
+    "printStl": "3d/data-engineer-print.stl",
+    "views": {
+     "front": "views/data-engineer-front.svg",
+     "side": "views/data-engineer-side.svg",
+     "top": "views/data-engineer-top.svg"
+    }
+   }
+  },
+  "data-janitor": {
+   "group": "Work",
+   "role": "Data cleaning: cap, mop, bucket",
+   "tags": [
+    "job:data-janitor"
+   ],
+   "files": {
+    "svg": "svg/data-janitor.svg",
+    "png": {
+     "16": "png/data-janitor-16.png",
+     "32": "png/data-janitor-32.png",
+     "180": "png/data-janitor-180.png",
+     "512": "png/data-janitor-512.png"
+    },
+    "ico": "ico/data-janitor.ico",
+    "blueprint": "svg/blueprint/data-janitor.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/data-janitor.svg",
+    "glb": "3d/data-janitor.glb",
+    "obj": "3d/data-janitor.obj",
+    "mtl": "3d/data-janitor.mtl",
+    "stl": "3d/data-janitor.stl",
+    "printStl": "3d/data-janitor-print.stl",
+    "views": {
+     "front": "views/data-janitor-front.svg",
+     "side": "views/data-janitor-side.svg",
+     "top": "views/data-janitor-top.svg"
+    }
+   }
+  },
+  "phd-student": {
+   "group": "Work",
+   "role": "PhD student: tired eyes, coffee, papers",
+   "tags": [
+    "job:phd-student"
+   ],
+   "files": {
+    "svg": "svg/phd-student.svg",
+    "png": {
+     "16": "png/phd-student-16.png",
+     "32": "png/phd-student-32.png",
+     "180": "png/phd-student-180.png",
+     "512": "png/phd-student-512.png"
+    },
+    "ico": "ico/phd-student.ico",
+    "blueprint": "svg/blueprint/phd-student.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/phd-student.svg",
+    "glb": "3d/phd-student.glb",
+    "obj": "3d/phd-student.obj",
+    "mtl": "3d/phd-student.mtl",
+    "stl": "3d/phd-student.stl",
+    "printStl": "3d/phd-student-print.stl",
+    "views": {
+     "front": "views/phd-student-front.svg",
+     "side": "views/phd-student-side.svg",
+     "top": "views/phd-student-top.svg"
+    }
+   }
+  },
+  "phd-defended": {
+   "group": "Work",
+   "role": "PhD defended: graduation cap and diploma",
+   "tags": [
+    "job:phd",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/phd-defended.svg",
+    "png": {
+     "16": "png/phd-defended-16.png",
+     "32": "png/phd-defended-32.png",
+     "180": "png/phd-defended-180.png",
+     "512": "png/phd-defended-512.png"
+    },
+    "ico": "ico/phd-defended.ico",
+    "blueprint": "svg/blueprint/phd-defended.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/phd-defended.svg",
+    "glb": "3d/phd-defended.glb",
+    "obj": "3d/phd-defended.obj",
+    "mtl": "3d/phd-defended.mtl",
+    "stl": "3d/phd-defended.stl",
+    "printStl": "3d/phd-defended-print.stl",
+    "views": {
+     "front": "views/phd-defended-front.svg",
+     "side": "views/phd-defended-side.svg",
+     "top": "views/phd-defended-top.svg"
+    }
+   }
+  },
+  "epidemiologist": {
+   "group": "Work",
+   "role": "Epidemiology: mask and epidemic curve",
+   "tags": [
+    "job:epidemiologist"
+   ],
+   "files": {
+    "svg": "svg/epidemiologist.svg",
+    "png": {
+     "16": "png/epidemiologist-16.png",
+     "32": "png/epidemiologist-32.png",
+     "180": "png/epidemiologist-180.png",
+     "512": "png/epidemiologist-512.png"
+    },
+    "ico": "ico/epidemiologist.ico",
+    "blueprint": "svg/blueprint/epidemiologist.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/epidemiologist.svg",
+    "glb": "3d/epidemiologist.glb",
+    "obj": "3d/epidemiologist.obj",
+    "mtl": "3d/epidemiologist.mtl",
+    "stl": "3d/epidemiologist.stl",
+    "printStl": "3d/epidemiologist-print.stl",
+    "views": {
+     "front": "views/epidemiologist-front.svg",
+     "side": "views/epidemiologist-side.svg",
+     "top": "views/epidemiologist-top.svg"
+    }
+   }
+  },
+  "doctor": {
+   "group": "Work",
+   "role": "Medicine: stethoscope",
+   "tags": [
+    "job:doctor"
+   ],
+   "files": {
+    "svg": "svg/doctor.svg",
+    "png": {
+     "16": "png/doctor-16.png",
+     "32": "png/doctor-32.png",
+     "180": "png/doctor-180.png",
+     "512": "png/doctor-512.png"
+    },
+    "ico": "ico/doctor.ico",
+    "blueprint": "svg/blueprint/doctor.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/doctor.svg",
+    "glb": "3d/doctor.glb",
+    "obj": "3d/doctor.obj",
+    "mtl": "3d/doctor.mtl",
+    "stl": "3d/doctor.stl",
+    "printStl": "3d/doctor-print.stl",
+    "views": {
+     "front": "views/doctor-front.svg",
+     "side": "views/doctor-side.svg",
+     "top": "views/doctor-top.svg"
+    }
+   }
+  },
+  "dentist": {
+   "group": "Work",
+   "role": "Dentistry: head mirror, mask, toothbrush, molar",
+   "tags": [
+    "job:dentist"
+   ],
+   "files": {
+    "svg": "svg/dentist.svg",
+    "png": {
+     "16": "png/dentist-16.png",
+     "32": "png/dentist-32.png",
+     "180": "png/dentist-180.png",
+     "512": "png/dentist-512.png"
+    },
+    "ico": "ico/dentist.ico",
+    "blueprint": "svg/blueprint/dentist.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/dentist.svg",
+    "glb": "3d/dentist.glb",
+    "obj": "3d/dentist.obj",
+    "mtl": "3d/dentist.mtl",
+    "stl": "3d/dentist.stl",
+    "printStl": "3d/dentist-print.stl",
+    "views": {
+     "front": "views/dentist-front.svg",
+     "side": "views/dentist-side.svg",
+     "top": "views/dentist-top.svg"
+    }
+   }
+  },
+  "researcher": {
+   "group": "Work",
+   "role": "Research: glasses and a bell curve",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/researcher.svg",
+    "png": {
+     "16": "png/researcher-16.png",
+     "32": "png/researcher-32.png",
+     "180": "png/researcher-180.png",
+     "512": "png/researcher-512.png"
+    },
+    "ico": "ico/researcher.ico",
+    "blueprint": "svg/blueprint/researcher.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/researcher.svg",
+    "glb": "3d/researcher.glb",
+    "obj": "3d/researcher.obj",
+    "mtl": "3d/researcher.mtl",
+    "stl": "3d/researcher.stl",
+    "printStl": "3d/researcher-print.stl",
+    "views": {
+     "front": "views/researcher-front.svg",
+     "side": "views/researcher-side.svg",
+     "top": "views/researcher-top.svg"
+    }
+   }
+  },
+  "lab": {
+   "group": "Work",
+   "role": "Laboratory: lab coat, goggles, flask",
+   "tags": [
+    "job:lab"
+   ],
+   "files": {
+    "svg": "svg/lab.svg",
+    "png": {
+     "16": "png/lab-16.png",
+     "32": "png/lab-32.png",
+     "180": "png/lab-180.png",
+     "512": "png/lab-512.png"
+    },
+    "ico": "ico/lab.ico",
+    "blueprint": "svg/blueprint/lab.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/lab.svg",
+    "glb": "3d/lab.glb",
+    "obj": "3d/lab.obj",
+    "mtl": "3d/lab.mtl",
+    "stl": "3d/lab.stl",
+    "printStl": "3d/lab-print.stl",
+    "views": {
+     "front": "views/lab-front.svg",
+     "side": "views/lab-side.svg",
+     "top": "views/lab-top.svg"
+    }
+   }
+  },
+  "reviewer-2": {
+   "group": "Work",
+   "role": "Peer review: angry eyes and a red pen",
+   "tags": [
+    "job:reviewer"
+   ],
+   "files": {
+    "svg": "svg/reviewer-2.svg",
+    "png": {
+     "16": "png/reviewer-2-16.png",
+     "32": "png/reviewer-2-32.png",
+     "180": "png/reviewer-2-180.png",
+     "512": "png/reviewer-2-512.png"
+    },
+    "ico": "ico/reviewer-2.ico",
+    "blueprint": "svg/blueprint/reviewer-2.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/reviewer-2.svg",
+    "glb": "3d/reviewer-2.glb",
+    "obj": "3d/reviewer-2.obj",
+    "mtl": "3d/reviewer-2.mtl",
+    "stl": "3d/reviewer-2.stl",
+    "printStl": "3d/reviewer-2-print.stl",
+    "views": {
+     "front": "views/reviewer-2-front.svg",
+     "side": "views/reviewer-2-side.svg",
+     "top": "views/reviewer-2-top.svg"
+    }
+   }
+  },
+  "deadline": {
+   "group": "Work",
+   "role": "Deadline crunch: dizzy eyes, laptop, coffee",
+   "tags": [],
+   "files": {
+    "svg": "svg/deadline.svg",
+    "png": {
+     "16": "png/deadline-16.png",
+     "32": "png/deadline-32.png",
+     "180": "png/deadline-180.png",
+     "512": "png/deadline-512.png"
+    },
+    "ico": "ico/deadline.ico",
+    "blueprint": "svg/blueprint/deadline.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/deadline.svg",
+    "glb": "3d/deadline.glb",
+    "obj": "3d/deadline.obj",
+    "mtl": "3d/deadline.mtl",
+    "stl": "3d/deadline.stl",
+    "printStl": "3d/deadline-print.stl",
+    "views": {
+     "front": "views/deadline-front.svg",
+     "side": "views/deadline-side.svg",
+     "top": "views/deadline-top.svg"
+    }
+   }
+  },
+  "blood-donor": {
+   "group": "Work",
+   "role": "Blood donation",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/blood-donor.svg",
+    "png": {
+     "16": "png/blood-donor-16.png",
+     "32": "png/blood-donor-32.png",
+     "180": "png/blood-donor-180.png",
+     "512": "png/blood-donor-512.png"
+    },
+    "ico": "ico/blood-donor.ico",
+    "blueprint": "svg/blueprint/blood-donor.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/blood-donor.svg",
+    "glb": "3d/blood-donor.glb",
+    "obj": "3d/blood-donor.obj",
+    "mtl": "3d/blood-donor.mtl",
+    "stl": "3d/blood-donor.stl",
+    "printStl": "3d/blood-donor-print.stl",
+    "views": {
+     "front": "views/blood-donor-front.svg",
+     "side": "views/blood-donor-side.svg",
+     "top": "views/blood-donor-top.svg"
+    }
+   }
+  },
+  "photographer": {
+   "group": "Work",
+   "role": "Photos",
+   "tags": [
+    "job:photographer"
+   ],
+   "files": {
+    "svg": "svg/photographer.svg",
+    "png": {
+     "16": "png/photographer-16.png",
+     "32": "png/photographer-32.png",
+     "180": "png/photographer-180.png",
+     "512": "png/photographer-512.png"
+    },
+    "ico": "ico/photographer.ico",
+    "blueprint": "svg/blueprint/photographer.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/photographer.svg",
+    "glb": "3d/photographer.glb",
+    "obj": "3d/photographer.obj",
+    "mtl": "3d/photographer.mtl",
+    "stl": "3d/photographer.stl",
+    "printStl": "3d/photographer-print.stl",
+    "views": {
+     "front": "views/photographer-front.svg",
+     "side": "views/photographer-side.svg",
+     "top": "views/photographer-top.svg"
+    }
+   }
+  },
+  "popcorn": {
+   "group": "Work",
+   "role": "Watching films and series",
+   "tags": [],
+   "files": {
+    "svg": "svg/popcorn.svg",
+    "png": {
+     "16": "png/popcorn-16.png",
+     "32": "png/popcorn-32.png",
+     "180": "png/popcorn-180.png",
+     "512": "png/popcorn-512.png"
+    },
+    "ico": "ico/popcorn.ico",
+    "blueprint": "svg/blueprint/popcorn.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/popcorn.svg",
+    "glb": "3d/popcorn.glb",
+    "obj": "3d/popcorn.obj",
+    "mtl": "3d/popcorn.mtl",
+    "stl": "3d/popcorn.stl",
+    "printStl": "3d/popcorn-print.stl",
+    "views": {
+     "front": "views/popcorn-front.svg",
+     "side": "views/popcorn-side.svg",
+     "top": "views/popcorn-top.svg"
+    }
+   }
+  },
+  "writer": {
+   "group": "Work",
+   "role": "Writing, posts",
+   "tags": [
+    "job:writer"
+   ],
+   "files": {
+    "svg": "svg/writer.svg",
+    "png": {
+     "16": "png/writer-16.png",
+     "32": "png/writer-32.png",
+     "180": "png/writer-180.png",
+     "512": "png/writer-512.png"
+    },
+    "ico": "ico/writer.ico",
+    "blueprint": "svg/blueprint/writer.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/writer.svg",
+    "glb": "3d/writer.glb",
+    "obj": "3d/writer.obj",
+    "mtl": "3d/writer.mtl",
+    "stl": "3d/writer.stl",
+    "printStl": "3d/writer-print.stl",
+    "views": {
+     "front": "views/writer-front.svg",
+     "side": "views/writer-side.svg",
+     "top": "views/writer-top.svg"
+    }
+   }
+  },
+  "burmese": {
+   "group": "Places",
+   "role": "Myanmar: gaung baung headwrap and thanaka",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/burmese.svg",
+    "png": {
+     "16": "png/burmese-16.png",
+     "32": "png/burmese-32.png",
+     "180": "png/burmese-180.png",
+     "512": "png/burmese-512.png"
+    },
+    "ico": "ico/burmese.ico",
+    "blueprint": "svg/blueprint/burmese.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/burmese.svg",
+    "glb": "3d/burmese.glb",
+    "obj": "3d/burmese.obj",
+    "mtl": "3d/burmese.mtl",
+    "stl": "3d/burmese.stl",
+    "printStl": "3d/burmese-print.stl",
+    "views": {
+     "front": "views/burmese-front.svg",
+     "side": "views/burmese-side.svg",
+     "top": "views/burmese-top.svg"
+    }
+   }
+  },
+  "burmese-longyi": {
+   "group": "Places",
+   "role": "Myanmar: full outfit with a longyi",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/burmese-longyi.svg",
+    "png": {
+     "16": "png/burmese-longyi-16.png",
+     "32": "png/burmese-longyi-32.png",
+     "180": "png/burmese-longyi-180.png",
+     "512": "png/burmese-longyi-512.png"
+    },
+    "ico": "ico/burmese-longyi.ico",
+    "blueprint": "svg/blueprint/burmese-longyi.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/burmese-longyi.svg",
+    "glb": "3d/burmese-longyi.glb",
+    "obj": "3d/burmese-longyi.obj",
+    "mtl": "3d/burmese-longyi.mtl",
+    "stl": "3d/burmese-longyi.stl",
+    "printStl": "3d/burmese-longyi-print.stl",
+    "views": {
+     "front": "views/burmese-longyi-front.svg",
+     "side": "views/burmese-longyi-side.svg",
+     "top": "views/burmese-longyi-top.svg"
+    }
+   }
+  },
+  "burmese-flag": {
+   "group": "Places",
+   "role": "Myanmar: Burmese duck with the current flag",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/burmese-flag.svg",
+    "png": {
+     "16": "png/burmese-flag-16.png",
+     "32": "png/burmese-flag-32.png",
+     "180": "png/burmese-flag-180.png",
+     "512": "png/burmese-flag-512.png"
+    },
+    "ico": "ico/burmese-flag.ico",
+    "blueprint": "svg/blueprint/burmese-flag.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/burmese-flag.svg",
+    "glb": "3d/burmese-flag.glb",
+    "obj": "3d/burmese-flag.obj",
+    "mtl": "3d/burmese-flag.mtl",
+    "stl": "3d/burmese-flag.stl",
+    "printStl": "3d/burmese-flag-print.stl",
+    "views": {
+     "front": "views/burmese-flag-front.svg",
+     "side": "views/burmese-flag-side.svg",
+     "top": "views/burmese-flag-top.svg"
+    }
+   }
+  },
+  "burmese-flag-old": {
+   "group": "Places",
+   "role": "Myanmar: Burmese duck with the former flag",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/burmese-flag-old.svg",
+    "png": {
+     "16": "png/burmese-flag-old-16.png",
+     "32": "png/burmese-flag-old-32.png",
+     "180": "png/burmese-flag-old-180.png",
+     "512": "png/burmese-flag-old-512.png"
+    },
+    "ico": "ico/burmese-flag-old.ico",
+    "blueprint": "svg/blueprint/burmese-flag-old.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/burmese-flag-old.svg",
+    "glb": "3d/burmese-flag-old.glb",
+    "obj": "3d/burmese-flag-old.obj",
+    "mtl": "3d/burmese-flag-old.mtl",
+    "stl": "3d/burmese-flag-old.stl",
+    "printStl": "3d/burmese-flag-old-print.stl",
+    "views": {
+     "front": "views/burmese-flag-old-front.svg",
+     "side": "views/burmese-flag-old-side.svg",
+     "top": "views/burmese-flag-old-top.svg"
+    }
+   }
+  },
+  "thai": {
+   "group": "Places",
+   "role": "Thailand: jasmine garland",
+   "tags": [
+    "country:th"
+   ],
+   "files": {
+    "svg": "svg/thai.svg",
+    "png": {
+     "16": "png/thai-16.png",
+     "32": "png/thai-32.png",
+     "180": "png/thai-180.png",
+     "512": "png/thai-512.png"
+    },
+    "ico": "ico/thai.ico",
+    "blueprint": "svg/blueprint/thai.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/thai.svg",
+    "glb": "3d/thai.glb",
+    "obj": "3d/thai.obj",
+    "mtl": "3d/thai.mtl",
+    "stl": "3d/thai.stl",
+    "printStl": "3d/thai-print.stl",
+    "views": {
+     "front": "views/thai-front.svg",
+     "side": "views/thai-side.svg",
+     "top": "views/thai-top.svg"
+    }
+   }
+  },
+  "thai-flag": {
+   "group": "Places",
+   "role": "Thailand: the Thai flag",
+   "tags": [
+    "country:th"
+   ],
+   "files": {
+    "svg": "svg/thai-flag.svg",
+    "png": {
+     "16": "png/thai-flag-16.png",
+     "32": "png/thai-flag-32.png",
+     "180": "png/thai-flag-180.png",
+     "512": "png/thai-flag-512.png"
+    },
+    "ico": "ico/thai-flag.ico",
+    "blueprint": "svg/blueprint/thai-flag.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/thai-flag.svg",
+    "glb": "3d/thai-flag.glb",
+    "obj": "3d/thai-flag.obj",
+    "mtl": "3d/thai-flag.mtl",
+    "stl": "3d/thai-flag.stl",
+    "printStl": "3d/thai-flag-print.stl",
+    "views": {
+     "front": "views/thai-flag-front.svg",
+     "side": "views/thai-flag-side.svg",
+     "top": "views/thai-flag-top.svg"
+    }
+   }
+  },
+  "myanmar-flag": {
+   "group": "Places",
+   "role": "Myanmar: the current flag",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/myanmar-flag.svg",
+    "png": {
+     "16": "png/myanmar-flag-16.png",
+     "32": "png/myanmar-flag-32.png",
+     "180": "png/myanmar-flag-180.png",
+     "512": "png/myanmar-flag-512.png"
+    },
+    "ico": "ico/myanmar-flag.ico",
+    "blueprint": "svg/blueprint/myanmar-flag.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/myanmar-flag.svg",
+    "glb": "3d/myanmar-flag.glb",
+    "obj": "3d/myanmar-flag.obj",
+    "mtl": "3d/myanmar-flag.mtl",
+    "stl": "3d/myanmar-flag.stl",
+    "printStl": "3d/myanmar-flag-print.stl",
+    "views": {
+     "front": "views/myanmar-flag-front.svg",
+     "side": "views/myanmar-flag-side.svg",
+     "top": "views/myanmar-flag-top.svg"
+    }
+   }
+  },
+  "myanmar-flag-old": {
+   "group": "Places",
+   "role": "Myanmar: the former flag (red, blue canton, cogwheel)",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/myanmar-flag-old.svg",
+    "png": {
+     "16": "png/myanmar-flag-old-16.png",
+     "32": "png/myanmar-flag-old-32.png",
+     "180": "png/myanmar-flag-old-180.png",
+     "512": "png/myanmar-flag-old-512.png"
+    },
+    "ico": "ico/myanmar-flag-old.ico",
+    "blueprint": "svg/blueprint/myanmar-flag-old.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/myanmar-flag-old.svg",
+    "glb": "3d/myanmar-flag-old.glb",
+    "obj": "3d/myanmar-flag-old.obj",
+    "mtl": "3d/myanmar-flag-old.mtl",
+    "stl": "3d/myanmar-flag-old.stl",
+    "printStl": "3d/myanmar-flag-old-print.stl",
+    "views": {
+     "front": "views/myanmar-flag-old-front.svg",
+     "side": "views/myanmar-flag-old-side.svg",
+     "top": "views/myanmar-flag-old-top.svg"
+    }
+   }
+  },
+  "norway": {
+   "group": "Places",
+   "role": "Norway: the Norwegian flag",
+   "tags": [
+    "country:no"
+   ],
+   "files": {
+    "svg": "svg/norway.svg",
+    "png": {
+     "16": "png/norway-16.png",
+     "32": "png/norway-32.png",
+     "180": "png/norway-180.png",
+     "512": "png/norway-512.png"
+    },
+    "ico": "ico/norway.ico",
+    "blueprint": "svg/blueprint/norway.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/norway.svg",
+    "glb": "3d/norway.glb",
+    "obj": "3d/norway.obj",
+    "mtl": "3d/norway.mtl",
+    "stl": "3d/norway.stl",
+    "printStl": "3d/norway-print.stl",
+    "views": {
+     "front": "views/norway-front.svg",
+     "side": "views/norway-side.svg",
+     "top": "views/norway-top.svg"
+    }
+   }
+  },
+  "norway-winter": {
+   "group": "Places",
+   "role": "Norway in winter: hat, scarf, flag",
+   "tags": [
+    "country:no",
+    "season"
+   ],
+   "files": {
+    "svg": "svg/norway-winter.svg",
+    "png": {
+     "16": "png/norway-winter-16.png",
+     "32": "png/norway-winter-32.png",
+     "180": "png/norway-winter-180.png",
+     "512": "png/norway-winter-512.png"
+    },
+    "ico": "ico/norway-winter.ico",
+    "blueprint": "svg/blueprint/norway-winter.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/norway-winter.svg",
+    "glb": "3d/norway-winter.glb",
+    "obj": "3d/norway-winter.obj",
+    "mtl": "3d/norway-winter.mtl",
+    "stl": "3d/norway-winter.stl",
+    "printStl": "3d/norway-winter-print.stl",
+    "views": {
+     "front": "views/norway-winter-front.svg",
+     "side": "views/norway-winter-side.svg",
+     "top": "views/norway-winter-top.svg"
+    }
+   }
+  },
+  "viking": {
+   "group": "Places",
+   "role": "Norway, for fun",
+   "tags": [
+    "country:no"
+   ],
+   "files": {
+    "svg": "svg/viking.svg",
+    "png": {
+     "16": "png/viking-16.png",
+     "32": "png/viking-32.png",
+     "180": "png/viking-180.png",
+     "512": "png/viking-512.png"
+    },
+    "ico": "ico/viking.ico",
+    "blueprint": "svg/blueprint/viking.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/viking.svg",
+    "glb": "3d/viking.glb",
+    "obj": "3d/viking.obj",
+    "mtl": "3d/viking.mtl",
+    "stl": "3d/viking.stl",
+    "printStl": "3d/viking-print.stl",
+    "views": {
+     "front": "views/viking-front.svg",
+     "side": "views/viking-side.svg",
+     "top": "views/viking-top.svg"
+    }
+   }
+  },
+  "thingyan": {
+   "group": "Seasons",
+   "role": "Myanmar water festival: padauk flowers and water",
+   "tags": [
+    "country:mm",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/thingyan.svg",
+    "png": {
+     "16": "png/thingyan-16.png",
+     "32": "png/thingyan-32.png",
+     "180": "png/thingyan-180.png",
+     "512": "png/thingyan-512.png"
+    },
+    "ico": "ico/thingyan.ico",
+    "blueprint": "svg/blueprint/thingyan.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/thingyan.svg",
+    "glb": "3d/thingyan.glb",
+    "obj": "3d/thingyan.obj",
+    "mtl": "3d/thingyan.mtl",
+    "stl": "3d/thingyan.stl",
+    "printStl": "3d/thingyan-print.stl",
+    "views": {
+     "front": "views/thingyan-front.svg",
+     "side": "views/thingyan-side.svg",
+     "top": "views/thingyan-top.svg"
+    }
+   }
+  },
+  "songkran": {
+   "group": "Seasons",
+   "role": "Thai water festival: water gun and sunglasses",
+   "tags": [
+    "country:th",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/songkran.svg",
+    "png": {
+     "16": "png/songkran-16.png",
+     "32": "png/songkran-32.png",
+     "180": "png/songkran-180.png",
+     "512": "png/songkran-512.png"
+    },
+    "ico": "ico/songkran.ico",
+    "blueprint": "svg/blueprint/songkran.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/songkran.svg",
+    "glb": "3d/songkran.glb",
+    "obj": "3d/songkran.obj",
+    "mtl": "3d/songkran.mtl",
+    "stl": "3d/songkran.stl",
+    "printStl": "3d/songkran-print.stl",
+    "views": {
+     "front": "views/songkran-front.svg",
+     "side": "views/songkran-side.svg",
+     "top": "views/songkran-top.svg"
+    }
+   }
+  },
+  "syttende-mai": {
+   "group": "Seasons",
+   "role": "Norway's Constitution Day: flag and rosette",
+   "tags": [
+    "country:no",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/syttende-mai.svg",
+    "png": {
+     "16": "png/syttende-mai-16.png",
+     "32": "png/syttende-mai-32.png",
+     "180": "png/syttende-mai-180.png",
+     "512": "png/syttende-mai-512.png"
+    },
+    "ico": "ico/syttende-mai.ico",
+    "blueprint": "svg/blueprint/syttende-mai.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/syttende-mai.svg",
+    "glb": "3d/syttende-mai.glb",
+    "obj": "3d/syttende-mai.obj",
+    "mtl": "3d/syttende-mai.mtl",
+    "stl": "3d/syttende-mai.stl",
+    "printStl": "3d/syttende-mai-print.stl",
+    "views": {
+     "front": "views/syttende-mai-front.svg",
+     "side": "views/syttende-mai-side.svg",
+     "top": "views/syttende-mai-top.svg"
+    }
+   }
+  },
+  "santa": {
+   "group": "Seasons",
+   "role": "Year-end holidays",
+   "tags": [
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/santa.svg",
+    "png": {
+     "16": "png/santa-16.png",
+     "32": "png/santa-32.png",
+     "180": "png/santa-180.png",
+     "512": "png/santa-512.png"
+    },
+    "ico": "ico/santa.ico",
+    "blueprint": "svg/blueprint/santa.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/santa.svg",
+    "glb": "3d/santa.glb",
+    "obj": "3d/santa.obj",
+    "mtl": "3d/santa.mtl",
+    "stl": "3d/santa.stl",
+    "printStl": "3d/santa-print.stl",
+    "views": {
+     "front": "views/santa-front.svg",
+     "side": "views/santa-side.svg",
+     "top": "views/santa-top.svg"
+    }
+   }
+  },
+  "halloween": {
+   "group": "Seasons",
+   "role": "Halloween",
+   "tags": [
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/halloween.svg",
+    "png": {
+     "16": "png/halloween-16.png",
+     "32": "png/halloween-32.png",
+     "180": "png/halloween-180.png",
+     "512": "png/halloween-512.png"
+    },
+    "ico": "ico/halloween.ico",
+    "blueprint": "svg/blueprint/halloween.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/halloween.svg",
+    "glb": "3d/halloween.glb",
+    "obj": "3d/halloween.obj",
+    "mtl": "3d/halloween.mtl",
+    "stl": "3d/halloween.stl",
+    "printStl": "3d/halloween-print.stl",
+    "views": {
+     "front": "views/halloween-front.svg",
+     "side": "views/halloween-side.svg",
+     "top": "views/halloween-top.svg"
+    }
+   }
+  },
+  "left": {
+   "group": "Poses",
+   "role": "Faces left, for a right-edge placement",
+   "tags": [],
+   "files": {
+    "svg": "svg/left.svg",
+    "png": {
+     "16": "png/left-16.png",
+     "32": "png/left-32.png",
+     "180": "png/left-180.png",
+     "512": "png/left-512.png"
+    },
+    "ico": "ico/left.ico",
+    "blueprint": "svg/blueprint/left.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/left.svg",
+    "scroll": "anim/left-scroll.svg",
+    "scrollJson": "anim/left-scroll.json",
+    "glb": "3d/left.glb",
+    "obj": "3d/left.obj",
+    "mtl": "3d/left.mtl",
+    "stl": "3d/left.stl",
+    "printStl": "3d/left-print.stl",
+    "views": {
+     "front": "views/left-front.svg",
+     "side": "views/left-side.svg",
+     "top": "views/left-top.svg"
+    }
+   }
+  },
+  "chonk": {
+   "group": "Poses",
+   "role": "Fun filler",
+   "tags": [],
+   "files": {
+    "svg": "svg/chonk.svg",
+    "png": {
+     "16": "png/chonk-16.png",
+     "32": "png/chonk-32.png",
+     "180": "png/chonk-180.png",
+     "512": "png/chonk-512.png"
+    },
+    "ico": "ico/chonk.ico",
+    "blueprint": "svg/blueprint/chonk.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/chonk.svg",
+    "scroll": "anim/chonk-scroll.svg",
+    "scrollJson": "anim/chonk-scroll.json",
+    "glb": "3d/chonk.glb",
+    "obj": "3d/chonk.obj",
+    "mtl": "3d/chonk.mtl",
+    "stl": "3d/chonk.stl",
+    "printStl": "3d/chonk-print.stl",
+    "views": {
+     "front": "views/chonk-front.svg",
+     "side": "views/chonk-side.svg",
+     "top": "views/chonk-top.svg"
+    }
+   }
+  },
+  "bust": {
+   "group": "Poses",
+   "role": "Head only: avatars and small icons",
+   "tags": [],
+   "files": {
+    "svg": "svg/bust.svg",
+    "png": {
+     "16": "png/bust-16.png",
+     "32": "png/bust-32.png",
+     "180": "png/bust-180.png",
+     "512": "png/bust-512.png"
+    },
+    "ico": "ico/bust.ico",
+    "blueprint": "svg/blueprint/bust.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/bust.svg",
+    "scroll": "anim/bust-scroll.svg",
+    "scrollJson": "anim/bust-scroll.json",
+    "glb": "3d/bust.glb",
+    "obj": "3d/bust.obj",
+    "mtl": "3d/bust.mtl",
+    "stl": "3d/bust.stl",
+    "printStl": "3d/bust-print.stl",
+    "views": {
+     "front": "views/bust-front.svg",
+     "side": "views/bust-side.svg",
+     "top": "views/bust-top.svg"
+    }
+   }
+  },
+  "tall": {
+   "group": "Poses",
+   "role": "Stretched, for fun",
+   "tags": [],
+   "files": {
+    "svg": "svg/tall.svg",
+    "png": {
+     "16": "png/tall-16.png",
+     "32": "png/tall-32.png",
+     "180": "png/tall-180.png",
+     "512": "png/tall-512.png"
+    },
+    "ico": "ico/tall.ico",
+    "blueprint": "svg/blueprint/tall.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/tall.svg",
+    "scroll": "anim/tall-scroll.svg",
+    "scrollJson": "anim/tall-scroll.json",
+    "glb": "3d/tall.glb",
+    "obj": "3d/tall.obj",
+    "mtl": "3d/tall.mtl",
+    "stl": "3d/tall.stl",
+    "printStl": "3d/tall-print.stl",
+    "views": {
+     "front": "views/tall-front.svg",
+     "side": "views/tall-side.svg",
+     "top": "views/tall-top.svg"
+    }
+   }
+  },
+  "pancake": {
+   "group": "Poses",
+   "role": "Squashed, for fun",
+   "tags": [],
+   "files": {
+    "svg": "svg/pancake.svg",
+    "png": {
+     "16": "png/pancake-16.png",
+     "32": "png/pancake-32.png",
+     "180": "png/pancake-180.png",
+     "512": "png/pancake-512.png"
+    },
+    "ico": "ico/pancake.ico",
+    "blueprint": "svg/blueprint/pancake.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/pancake.svg",
+    "scroll": "anim/pancake-scroll.svg",
+    "scrollJson": "anim/pancake-scroll.json",
+    "glb": "3d/pancake.glb",
+    "obj": "3d/pancake.obj",
+    "mtl": "3d/pancake.mtl",
+    "stl": "3d/pancake.stl",
+    "printStl": "3d/pancake-print.stl",
+    "views": {
+     "front": "views/pancake-front.svg",
+     "side": "views/pancake-side.svg",
+     "top": "views/pancake-top.svg"
+    }
+   }
+  }
+ }
+}

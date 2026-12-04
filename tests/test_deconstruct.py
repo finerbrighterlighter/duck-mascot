@@ -124,9 +124,9 @@ def test_explode_mirror_prop_combo_sorts():
 
 def test_blueprint_has_no_fills():
     s = svg_of(var("blueprint"))
-    polys = re.findall(r"<polygon [^>]*/>", s)
-    assert polys and all('fill="none"' in p for p in polys)
-    assert all('stroke="#00205b"' in p for p in polys)
+    assert "<polygon" not in s and "<path" in s
+    head = s.split(">")[0]
+    assert 'fill="none"' in head and 'stroke="#00205b"' in head
 
 
 def test_parts_sheet_labels():
@@ -147,8 +147,8 @@ def test_parts_sheet_labels():
 ])
 def test_blueprint_colours(name, ink):
     s = svg_of(var(name))
-    polys = re.findall(r"<polygon [^>]*/>", s)
-    assert polys and all('fill="none"' in p and f'stroke="{ink}"' in p for p in polys)
+    head = s.split(">")[0]
+    assert "<path" in s and 'fill="none"' in head and f'stroke="{ink}"' in head
 
 
 def test_sheet_shows_blueprint_colours():

@@ -15,7 +15,8 @@ from .views import VIEWS, render_view
 from .ops import VariantError, apply_variant
 from .sort import CycleError
 from .raster import rasterize, write_ico
-from .render import render
+from .manifest import BLUEPRINT_INKS, build_manifest, is_filled
+from .render import blueprint_svg, render
 from .sheet import contact_sheet
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,6 +87,15 @@ def build(out: Path, variants_path: Path) -> None:
         tones = palette_tones(v.palette)
         for view in VIEWS:
             (out / "views" / f"{name}-{view}.svg").write_text(render_view(v.model, tones, view))
+    for folder, ink in BLUEPRINT_INKS.items():
+        (out / "svg" / folder).mkdir(parents=True, exist_ok=True)
+    for name, spec in variants.items():
+        if is_filled(spec):
+            model = apply_variant(name, spec, base, lib, pals).model  # same fit as svg/<name>.svg
+            for folder, ink in BLUEPRINT_INKS.items():
+                (out / "svg" / folder / f"{name}.svg").write_text(blueprint_svg(model, ink))
+    roles = json.loads((ROOT / "model/roles.json").read_text())
+    (out / "manifest.json").write_text(json.dumps(build_manifest(out, variants, roles), indent=1, ensure_ascii=False) + "\n")
     (out / "index.html").write_text(contact_sheet(list(svgs)))
 
 
