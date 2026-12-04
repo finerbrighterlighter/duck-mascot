@@ -87,6 +87,11 @@ def _scale(model: Model, part: str, axis: int, f: float) -> Model:
     return model
 
 
+def _is_hex(colour) -> bool:
+    return (isinstance(colour, str) and len(colour) == 7 and colour[0] == "#"
+            and all(c in "0123456789abcdefABCDEF" for c in colour[1:]))
+
+
 def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict, fit: bool = True) -> Variant:
     def fail(msg):
         raise VariantError(f"variant '{name}': {msg}")
@@ -109,8 +114,7 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
     for role, colour in spec.get("recolour", {}).items():
         if role not in palette:
             fail(f"recolour: unknown role '{role}'")
-        if not (isinstance(colour, str) and len(colour) == 7 and colour[0] == "#"
-                and all(c in "0123456789abcdefABCDEF" for c in colour[1:])):
+        if not _is_hex(colour):
             fail(f"recolour: colour for '{role}' must be '#rrggbb', got {colour!r}")
         palette[role]["base"] = colour
     for key in ("hide", "only"):
@@ -142,6 +146,19 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
             p = _move(parse_part(prop, lib["props"][prop]), model.parts[pname].anchors[anchor])
             if not any(p.explode):
                 p.explode = model.parts[pname].explode  # a prop flies with its anchor part
+            # "colours": this prop's own colours. Its boxes and flats get private roles
+            # ("<prop>:<role>"), so other props with the same role keep the palette colour.
+            own = item.get("colours", {})
+            for role, colour in own.items():
+                if not role.startswith("prop_") or role not in palette:
+                    fail(f"add: colours for '{prop}' may only set prop roles, got '{role}'")
+                if not _is_hex(colour):
+                    fail(f"add: colour for '{prop}' {role} must be '#rrggbb', got {colour!r}")
+                palette[f"{prop}:{role}"] = {"base": colour, "rule": palette[role]["rule"]}
+            if own:
+                rename = lambda r: f"{prop}:{r}" if r in own else r  # noqa: E731
+                p.boxes = [replace(b, role=rename(b.role)) for b in p.boxes]
+                p.flats = [replace(f, role=rename(f.role)) for f in p.flats]
             model.parts[prop] = p
     except ModelError as e:
         fail(str(e))

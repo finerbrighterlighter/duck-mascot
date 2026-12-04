@@ -118,3 +118,27 @@ def test_colour_variants_render(name):
     spec = json.loads((ROOT / "model" / "variants.json").read_text())[name]
     s = svg(apply_variant(name, spec, BASE, LIB, PALS))
     assert 'width="512" height="512" viewBox="0 0 512 512"' in s and len(s.encode()) < 4096
+
+
+def test_add_with_own_colours_does_not_touch_other_props():
+    lib = {"swaps": {}, "props": {
+        "a": {"boxes": [{"origin": [0, 0, 0], "size": [10, 10, 10], "role": "prop_accent",
+                         "diag": {"top": "a", "left": "a", "right": "a"}}]},
+        "b": {"boxes": [{"origin": [0, 0, 20], "size": [10, 10, 10], "role": "prop_accent",
+                         "diag": {"top": "a", "left": "a", "right": "a"}}]}}}
+    v = apply_variant("x", {"add": [{"prop": "a", "at": "head.top", "colours": {"prop_accent": "#f3b3c2"}},
+                                    {"prop": "b", "at": "head.top"}]}, BASE, lib, PALS)
+    ra, rb = v.model.parts["a"].boxes[0].role, v.model.parts["b"].boxes[0].role
+    assert ra != rb and rb == "prop_accent"
+    assert v.palette[ra] == {"base": "#f3b3c2", "rule": PALS["classic"]["prop_accent"]["rule"]}
+    assert v.palette["prop_accent"] == PALS["classic"]["prop_accent"]
+    svg(v)  # renders with the new role
+
+
+@pytest.mark.parametrize("colours, needle", [
+    ({"plumage": "#ffffff"}, "plumage"),
+    ({"prop_accent": "pink"}, "pink"),
+])
+def test_add_colours_are_checked(colours, needle):
+    with pytest.raises(VariantError, match=needle):
+        apply_variant("bad", {"add": [{"prop": "cube", "at": "head.top", "colours": colours}]}, BASE, LIB_T, PALS)
