@@ -416,7 +416,7 @@
    },
    {
     "prop": "toothbrush",
-    "at": "body.front"
+    "at": "foot_l.base"
    },
    {
     "prop": "molar",
