@@ -1,0 +1,97 @@
+# duck-mascot lunar-new-year
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_261615
+Kd 0.1490 0.0863 0.0824
+illum 1
+newmtl c_2e1a19
+Kd 0.1804 0.1020 0.0980
+illum 1
+newmtl c_333232
+Kd 0.2000 0.1961 0.1961
+illum 1
+newmtl c_35231d
+Kd 0.2078 0.1373 0.1137
+illum 1
+newmtl c_37261f
+Kd 0.2157 0.1490 0.1216
+illum 1
+newmtl c_3a2a20
+Kd 0.2275 0.1647 0.1255
+illum 1
+newmtl c_84013d
+Kd 0.5176 0.0039 0.2392
+illum 1
+newmtl c_960149
+Kd 0.5882 0.0039 0.2863
+illum 1
+newmtl c_b60232
+Kd 0.7137 0.0078 0.1961
+illum 1
+newmtl c_ba997c
+Kd 0.7294 0.6000 0.4863
+illum 1
+newmtl c_bf4c00
+Kd 0.7490 0.2980 0.0000
+illum 1
+newmtl c_c16500
+Kd 0.7569 0.3961 0.0000
+illum 1
+newmtl c_c30227
+Kd 0.7647 0.0078 0.1529
+illum 1
+newmtl c_cab09a
+Kd 0.7922 0.6902 0.6039
+illum 1
+newmtl c_d0021b
+Kd 0.8157 0.0078 0.1059
+illum 1
+newmtl c_d46409
+Kd 0.8314 0.3922 0.0353
+illum 1
+newmtl c_dfd5c2
+Kd 0.8745 0.8353 0.7608
+illum 1
+newmtl c_e86005
+Kd 0.9098 0.3765 0.0196
+illum 1
+newmtl c_e9e4d5
+Kd 0.9137 0.8941 0.8353
+illum 1
+newmtl c_ea7e05
+Kd 0.9176 0.4941 0.0196
+illum 1
+newmtl c_f46f0c
+Kd 0.9569 0.4353 0.0471
+illum 1
+newmtl c_f4f2ea
+Kd 0.9569 0.9490 0.9176
+illum 1
+newmtl c_f5a20f
+Kd 0.9608 0.6353 0.0588
+illum 1
+newmtl c_f5b413
+Kd 0.9608 0.7059 0.0745
+illum 1
+newmtl c_f5c518
+Kd 0.9608 0.7725 0.0941
+illum 1
+newmtl c_fcfcf9
+Kd 0.9882 0.9882 0.9765
+illum 1
+newmtl c_fdd200
+Kd 0.9922 0.8235 0.0000
+illum 1
+newmtl c_ff730d
+Kd 1.0000 0.4510 0.0510
+illum 1
+newmtl c_ff9000
+Kd 1.0000 0.5647 0.0000
+illum 1
+newmtl c_ff9414
+Kd 1.0000 0.5804 0.0784
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1

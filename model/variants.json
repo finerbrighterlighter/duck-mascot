@@ -21,12 +21,7 @@
   "palette": "pastel"
  },
  "white": {
-  "recolour": {
-   "plumage": "#f4f2ea",
-   "bill": "#ffb000",
-   "feet": "#ff9000",
-   "shadow": "#c9cdd2"
-  }
+  "palette": "white"
  },
  "mallard": {
   "swap": {
@@ -47,11 +42,19 @@
   }
  },
  "mint": {
-  "recolour": {
-   "plumage": "#8fe3c8",
-   "bill": "#ff8a5c",
-   "feet": "#ff8a5c"
-  }
+  "palette": "mint"
+ },
+ "green": {
+  "palette": "green"
+ },
+ "purple": {
+  "palette": "purple"
+ },
+ "pink": {
+  "palette": "pink"
+ },
+ "brown": {
+  "palette": "brown"
  },
  "invert": {
   "recolour": {
@@ -772,6 +775,7 @@
   }
  },
  "thingyan": {
+  "palette": "green",
   "add": [
    {
     "prop": "padauk",
@@ -789,6 +793,7 @@
   }
  },
  "songkran": {
+  "palette": "navy",
   "add": [
    {
     "prop": "water_gun",
@@ -796,7 +801,10 @@
    },
    {
     "prop": "sunglasses",
-    "at": "head.top"
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#00205b"
+    }
    }
   ],
   "recolour": {
@@ -805,6 +813,7 @@
   }
  },
  "syttende-mai": {
+  "palette": "white",
   "add": [
    {
     "prop": "norway_flag",
@@ -817,6 +826,7 @@
   ]
  },
  "santa": {
+  "palette": "green",
   "add": [
    {
     "prop": "santa_hat",
@@ -825,6 +835,7 @@
   ]
  },
  "halloween": {
+  "palette": "purple",
   "add": [
    {
     "prop": "witch_hat",
@@ -1138,6 +1149,382 @@
   "hide": [
    "foot_l",
    "foot_r"
+  ]
+ },
+ "thadingyut": {
+  "palette": "purple",
+  "add": [
+   {
+    "prop": "paper_lantern",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#5a3a22",
+     "prop_accent": "#c0392b",
+     "prop_light": "#ffd36b"
+    }
+   },
+   {
+    "prop": "oil_lamps",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#a0522d",
+     "prop_extra": "#ffcc00"
+    }
+   }
+  ]
+ },
+ "tazaungdaing": {
+  "palette": "navy",
+  "add": [
+   {
+    "prop": "fire_balloon",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#e3242b",
+     "prop_extra": "#ffb000"
+    }
+   }
+  ]
+ },
+ "htamane": {
+  "palette": "white",
+  "add": [
+   {
+    "prop": "htamane_pot",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#3a2a20",
+     "prop_light": "#f4f1ea",
+     "prop_extra": "#b07a3c"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  }
+ },
+ "mont-lone-yay-baw": {
+  "palette": "mint",
+  "add": [
+   {
+    "prop": "rice_ball_bowl",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#9fd3ff",
+     "prop_extra": "#fbfaf3"
+    }
+   }
+  ]
+ },
+ "nisse": {
+  "palette": "white",
+  "add": [
+   {
+    "prop": "nisse_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#c8102e",
+     "prop_light": "#ffffff"
+    }
+   },
+   {
+    "prop": "porridge",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#7a4a2a",
+     "prop_light": "#f6efe0",
+     "prop_extra": "#f2c14e"
+    }
+   }
+  ]
+ },
+ "paaske": {
+  "palette": "mint",
+  "add": [
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "orange",
+    "at": "body.front",
+    "colours": {
+     "prop_accent": "#ff8c1a",
+     "prop_dark": "#2f7d32"
+    }
+   },
+   {
+    "prop": "skis",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#c8102e",
+     "prop_dark": "#2b2b2b"
+    }
+   }
+  ]
+ },
+ "sankthans": {
+  "palette": "green",
+  "add": [
+   {
+    "prop": "bonfire",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#6b4226",
+     "prop_accent": "#ff6a00",
+     "prop_extra": "#ffd000"
+    }
+   }
+  ]
+ },
+ "russ": {
+  "palette": "navy",
+  "add": [
+   {
+    "prop": "russ_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#c8102e",
+     "prop_dark": "#1c1c1c"
+    }
+   }
+  ]
+ },
+ "aurora": {
+  "palette": "purple",
+  "add": [
+   {
+    "prop": "aurora",
+    "at": "head.top",
+    "colours": {
+     "prop_extra": "#3ee08f",
+     "prop_accent": "#36c2c2",
+     "prop_light": "#9b7bff"
+    }
+   }
+  ]
+ },
+ "new-year": {
+  "palette": "navy",
+  "add": [
+   {
+    "prop": "party_hat",
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_light": "#f2f2f2",
+     "prop_accent": "#ba0c2f"
+    }
+   },
+   {
+    "prop": "sparkler",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#555555",
+     "prop_extra": "#ffd000"
+    }
+   }
+  ]
+ },
+ "lunar-new-year": {
+  "palette": "white",
+  "add": [
+   {
+    "prop": "red_envelope",
+    "at": "body.front",
+    "colours": {
+     "prop_accent": "#d0021b",
+     "prop_extra": "#f5c518"
+    }
+   },
+   {
+    "prop": "red_lantern",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#3a2a20",
+     "prop_accent": "#d0021b",
+     "prop_extra": "#f5c518"
+    }
+   }
+  ]
+ },
+ "valentine": {
+  "palette": "pink",
+  "add": [
+   {
+    "prop": "heart_balloon",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#555555",
+     "prop_accent": "#e8334a"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_love",
+   "eye_r": "eye_r_love"
+  }
+ },
+ "womens-day": {
+  "palette": "purple",
+  "add": [
+   {
+    "prop": "mimosa",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#f2e6c9",
+     "prop_dark": "#4f8a3c",
+     "prop_extra": "#ffd21f"
+    }
+   }
+  ]
+ },
+ "earth-day": {
+  "palette": "green",
+  "add": [
+   {
+    "prop": "globe",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#2e86de",
+     "prop_extra": "#3fa34d"
+    }
+   }
+  ]
+ },
+ "mothers-day": {
+  "palette": "pink",
+  "add": [
+   {
+    "prop": "bouquet",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#f6d6e0",
+     "prop_dark": "#4f8a3c",
+     "prop_accent": "#e75480",
+     "prop_extra": "#ffffff"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  }
+ },
+ "fathers-day": {
+  "palette": "white",
+  "add": [
+   {
+    "prop": "necktie",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_light": "#ffdc00"
+    }
+   },
+   {
+    "prop": "mug",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#ffffff",
+     "prop_light": "#4a2c17"
+    }
+   }
+  ]
+ },
+ "easter": {
+  "palette": "green",
+  "add": [
+   {
+    "prop": "bunny_ears",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#fbfaf3",
+     "prop_accent": "#f6a5c0"
+    }
+   },
+   {
+    "prop": "egg_basket",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#a0703c",
+     "prop_accent": "#7cc4ff",
+     "prop_extra": "#f6a5c0",
+     "prop_light": "#c7f2a4"
+    }
+   }
+  ]
+ },
+ "thanksgiving": {
+  "palette": "brown",
+  "add": [
+   {
+    "prop": "pilgrim_hat",
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#1c1c1c",
+     "prop_light": "#d9d9d9",
+     "prop_extra": "#e6b800"
+    }
+   },
+   {
+    "prop": "pie",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#c98a4b",
+     "prop_extra": "#e07a1f"
+    }
+   }
+  ]
+ },
+ "birthday": {
+  "palette": "mint",
+  "add": [
+   {
+    "prop": "party_hat",
+    "at": "head.top"
+   },
+   {
+    "prop": "cake",
+    "at": "body.front",
+    "colours": {
+     "prop_accent": "#f6a5c0",
+     "prop_light": "#ffffff",
+     "prop_extra": "#7cc4ff",
+     "prop_dark": "#ffb000"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  }
+ },
+ "summer": {
+  "palette": "white",
+  "add": [
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "swim_ring",
+    "at": "body.front",
+    "colours": {
+     "prop_accent": "#e3242b",
+     "prop_light": "#ffffff"
+    }
+   },
+   {
+    "prop": "beach_ball",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#ffffff",
+     "prop_accent": "#2e86de",
+     "prop_extra": "#e3242b"
+    }
+   }
   ]
  }
 }

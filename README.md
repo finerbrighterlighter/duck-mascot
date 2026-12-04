@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 92 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 116 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -66,6 +66,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `mallard` | A mallard: green head, white neck ring, grey-brown body |
 | | `gold` | Awards, trophies |
 | | `mint`, `invert` | Playful colour swaps |
+| | `green`, `purple`, `pink`, `brown` | More colours for yellow backgrounds; the holiday ducks use them |
 | Deconstruction | `exploded` | "How it is made": colophon, credits |
 | | `blueprint`, `-white`, `-yellow`, `-red`, `-ink` | Line drawings: docs, plans, under-construction pages. Pick a line colour that contrasts with the background |
 | | `parts-sheet` | Labelled parts, for documentation |
@@ -115,10 +116,19 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `norway-winter` | Norway in winter: hat, scarf and flag |
 | | `viking` | Norway, for fun |
 | | `ghana-visit` | Ghana: the Ghana flag (study visit) |
-| Seasons | `thingyan` | Myanmar water festival (April): padauk flowers and water |
-| | `songkran` | Thai water festival (April): water gun and sunglasses |
-| | `syttende-mai` | Norway's Constitution Day (17 May): flag and rosette |
+| Seasons | `thingyan` | Myanmar water festival: padauk flowers and water |
+| | `songkran` | Thai water festival: water gun and sunglasses |
+| | `syttende-mai` | Norway's Constitution Day: flag and rosette |
 | | `santa`, `halloween` | Year-end holidays, Halloween |
+| | `thadingyut`, `tazaungdaing` | Myanmar festivals of light: paper lantern and oil lamps; fire balloon |
+| | `htamane`, `mont-lone-yay-baw` | Myanmar food festivals: sticky rice pot; sticky rice balls |
+| | `nisse`, `paaske`, `sankthans` | Norwegian Christmas (cap and porridge), Easter at the cabin (skis, orange), midsummer bonfire |
+| | `russ`, `aurora` | Norwegian school-leaver cap; northern lights |
+| | `new-year`, `lunar-new-year` | Party hat and sparkler; red envelope and red lantern |
+| | `valentine`, `womens-day`, `mothers-day`, `fathers-day` | Heart balloon; mimosa; flowers; necktie and mug |
+| | `earth-day`, `easter`, `thanksgiving`, `birthday`, `summer` | Globe; bunny ears and eggs; pilgrim hat and pie; cake; swim ring and beach ball |
+
+Every Seasons duck uses a non-yellow palette, so it stays visible on a yellow tile.
 | Poses | `left` | Faces left, for a placement at the right edge (the light stays on the right) |
 | | `sitting` | Resting on the ground, feet tucked under |
 | | `chonk` | Fun filler |

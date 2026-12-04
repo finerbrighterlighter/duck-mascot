@@ -1,0 +1,97 @@
+# duck-mascot womens-day
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_333232
+Kd 0.2000 0.1961 0.1961
+illum 1
+newmtl c_415625
+Kd 0.2549 0.3373 0.1451
+illum 1
+newmtl c_4538a8
+Kd 0.2706 0.2196 0.6588
+illum 1
+newmtl c_4c622b
+Kd 0.2980 0.3843 0.1686
+illum 1
+newmtl c_4d40c0
+Kd 0.3020 0.2510 0.7529
+illum 1
+newmtl c_4e7834
+Kd 0.3059 0.4706 0.2039
+illum 1
+newmtl c_4f8138
+Kd 0.3098 0.5059 0.2196
+illum 1
+newmtl c_4f8a3c
+Kd 0.3098 0.5412 0.2353
+illum 1
+newmtl c_744fc5
+Kd 0.4549 0.3098 0.7725
+illum 1
+newmtl c_8256c7
+Kd 0.5098 0.3373 0.7804
+illum 1
+newmtl c_8e5cc9
+Kd 0.5569 0.3608 0.7882
+illum 1
+newmtl c_9661cb
+Kd 0.5882 0.3804 0.7961
+illum 1
+newmtl c_c16700
+Kd 0.7569 0.4039 0.0000
+illum 1
+newmtl c_c28700
+Kd 0.7608 0.5294 0.0000
+illum 1
+newmtl c_d58353
+Kd 0.8353 0.5137 0.3255
+illum 1
+newmtl c_df9d7a
+Kd 0.8745 0.6157 0.4784
+illum 1
+newmtl c_e26900
+Kd 0.8863 0.4118 0.0000
+illum 1
+newmtl c_e8c79d
+Kd 0.9098 0.7804 0.6157
+illum 1
+newmtl c_eb8105
+Kd 0.9216 0.5059 0.0196
+illum 1
+newmtl c_eba605
+Kd 0.9216 0.6510 0.0196
+illum 1
+newmtl c_ecd7b1
+Kd 0.9255 0.8431 0.6941
+illum 1
+newmtl c_f2e6c9
+Kd 0.9490 0.9020 0.7882
+illum 1
+newmtl c_feff3b
+Kd 0.9961 1.0000 0.2314
+illum 1
+newmtl c_ff790e
+Kd 1.0000 0.4745 0.0549
+illum 1
+newmtl c_ff9714
+Kd 1.0000 0.5922 0.0784
+illum 1
+newmtl c_ffad12
+Kd 1.0000 0.6784 0.0706
+illum 1
+newmtl c_ffb300
+Kd 1.0000 0.7020 0.0000
+illum 1
+newmtl c_ffc016
+Kd 1.0000 0.7529 0.0863
+illum 1
+newmtl c_ffc01e
+Kd 1.0000 0.7529 0.1176
+illum 1
+newmtl c_ffd21f
+Kd 1.0000 0.8235 0.1216
+illum 1
+newmtl c_ffdc00
+Kd 1.0000 0.8627 0.0000
+illum 1

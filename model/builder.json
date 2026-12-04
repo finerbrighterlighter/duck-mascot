@@ -16,7 +16,11 @@
     "gaung_baung",
     "viking_helmet",
     "witch_hat",
-    "head_mirror"
+    "head_mirror",
+    "nisse_cap",
+    "russ_cap",
+    "bunny_ears",
+    "pilgrim_hat"
    ]
   },
   {
@@ -52,7 +56,9 @@
     "longyi",
     "badge_card",
     "rosette_side",
-    "bandage"
+    "bandage",
+    "necktie",
+    "swim_ring"
    ]
   },
   {
@@ -72,7 +78,20 @@
     "clipboard_bell",
     "flask",
     "red_pen",
-    "water_gun"
+    "water_gun",
+    "paper_lantern",
+    "rice_ball_bowl",
+    "porridge",
+    "orange",
+    "sparkler",
+    "red_envelope",
+    "heart_balloon",
+    "mimosa",
+    "globe",
+    "bouquet",
+    "egg_basket",
+    "pie",
+    "cake"
    ]
   },
   {
@@ -94,7 +113,14 @@
     "molar",
     "pumpkin",
     "house",
-    "water_ring"
+    "water_ring",
+    "oil_lamps",
+    "htamane_pot",
+    "skis",
+    "bonfire",
+    "red_lantern",
+    "beach_ball",
+    "mug"
    ]
   },
   {
@@ -118,7 +144,9 @@
     "padauk",
     "zzz",
     "water",
-    "blood_drop"
+    "blood_drop",
+    "fire_balloon",
+    "aurora"
    ]
   }
  ],
@@ -187,7 +215,35 @@
   "padauk": "Padauk flowers",
   "zzz": "Sleeping zzz",
   "water": "Water drops",
-  "blood_drop": "Blood drop"
+  "blood_drop": "Blood drop",
+  "nisse_cap": "Nisse cap",
+  "russ_cap": "Russ cap",
+  "bunny_ears": "Bunny ears",
+  "pilgrim_hat": "Pilgrim hat",
+  "paper_lantern": "Paper lantern",
+  "rice_ball_bowl": "Sticky rice balls",
+  "porridge": "Rice porridge",
+  "orange": "Orange",
+  "sparkler": "Sparkler",
+  "red_envelope": "Red envelope",
+  "heart_balloon": "Heart balloon",
+  "mimosa": "Mimosa",
+  "globe": "Globe",
+  "bouquet": "Bouquet",
+  "egg_basket": "Egg basket",
+  "pie": "Pie",
+  "cake": "Birthday cake",
+  "necktie": "Necktie",
+  "swim_ring": "Swim ring",
+  "oil_lamps": "Oil lamps",
+  "htamane_pot": "Htamane pot",
+  "skis": "Skis and poles",
+  "bonfire": "Bonfire",
+  "red_lantern": "Red lantern",
+  "beach_ball": "Beach ball",
+  "fire_balloon": "Fire balloon",
+  "aurora": "Northern lights",
+  "mug": "Mug"
  },
  "faces": {
   "open": "Plain",
@@ -214,6 +270,10 @@
   "mallard": "Mallard",
   "gold": "Gold",
   "mint": "Mint",
+  "green": "Green",
+  "purple": "Purple",
+  "pink": "Pink",
+  "brown": "Brown",
   "invert": "Invert"
  }
 }

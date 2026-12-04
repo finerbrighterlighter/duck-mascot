@@ -330,6 +330,122 @@
     }
    }
   },
+  "green": {
+   "group": "Colour",
+   "role": "A green duck for yellow backgrounds and spring",
+   "tags": [],
+   "files": {
+    "svg": "svg/green.svg",
+    "png": {
+     "16": "png/green-16.png",
+     "32": "png/green-32.png",
+     "180": "png/green-180.png",
+     "512": "png/green-512.png"
+    },
+    "ico": "ico/green.ico",
+    "blueprint": "svg/blueprint/green.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/green.svg",
+    "scroll": "anim/green-scroll.svg",
+    "scrollJson": "anim/green-scroll.json",
+    "glb": "3d/green.glb",
+    "obj": "3d/green.obj",
+    "mtl": "3d/green.mtl",
+    "stl": "3d/green.stl",
+    "printStl": "3d/green-print.stl",
+    "views": {
+     "front": "views/green-front.svg",
+     "side": "views/green-side.svg",
+     "top": "views/green-top.svg"
+    }
+   }
+  },
+  "purple": {
+   "group": "Colour",
+   "role": "A purple duck for yellow backgrounds",
+   "tags": [],
+   "files": {
+    "svg": "svg/purple.svg",
+    "png": {
+     "16": "png/purple-16.png",
+     "32": "png/purple-32.png",
+     "180": "png/purple-180.png",
+     "512": "png/purple-512.png"
+    },
+    "ico": "ico/purple.ico",
+    "blueprint": "svg/blueprint/purple.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/purple.svg",
+    "scroll": "anim/purple-scroll.svg",
+    "scrollJson": "anim/purple-scroll.json",
+    "glb": "3d/purple.glb",
+    "obj": "3d/purple.obj",
+    "mtl": "3d/purple.mtl",
+    "stl": "3d/purple.stl",
+    "printStl": "3d/purple-print.stl",
+    "views": {
+     "front": "views/purple-front.svg",
+     "side": "views/purple-side.svg",
+     "top": "views/purple-top.svg"
+    }
+   }
+  },
+  "pink": {
+   "group": "Colour",
+   "role": "A pink duck for yellow backgrounds",
+   "tags": [],
+   "files": {
+    "svg": "svg/pink.svg",
+    "png": {
+     "16": "png/pink-16.png",
+     "32": "png/pink-32.png",
+     "180": "png/pink-180.png",
+     "512": "png/pink-512.png"
+    },
+    "ico": "ico/pink.ico",
+    "blueprint": "svg/blueprint/pink.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/pink.svg",
+    "scroll": "anim/pink-scroll.svg",
+    "scrollJson": "anim/pink-scroll.json",
+    "glb": "3d/pink.glb",
+    "obj": "3d/pink.obj",
+    "mtl": "3d/pink.mtl",
+    "stl": "3d/pink.stl",
+    "printStl": "3d/pink-print.stl",
+    "views": {
+     "front": "views/pink-front.svg",
+     "side": "views/pink-side.svg",
+     "top": "views/pink-top.svg"
+    }
+   }
+  },
+  "brown": {
+   "group": "Colour",
+   "role": "A brown duck for yellow backgrounds and autumn",
+   "tags": [],
+   "files": {
+    "svg": "svg/brown.svg",
+    "png": {
+     "16": "png/brown-16.png",
+     "32": "png/brown-32.png",
+     "180": "png/brown-180.png",
+     "512": "png/brown-512.png"
+    },
+    "ico": "ico/brown.ico",
+    "blueprint": "svg/blueprint/brown.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/brown.svg",
+    "scroll": "anim/brown-scroll.svg",
+    "scrollJson": "anim/brown-scroll.json",
+    "glb": "3d/brown.glb",
+    "obj": "3d/brown.obj",
+    "mtl": "3d/brown.mtl",
+    "stl": "3d/brown.stl",
+    "printStl": "3d/brown-print.stl",
+    "views": {
+     "front": "views/brown-front.svg",
+     "side": "views/brown-side.svg",
+     "top": "views/brown-top.svg"
+    }
+   }
+  },
   "invert": {
    "group": "Colour",
    "role": "Playful colour swap",
@@ -2596,6 +2712,607 @@
      "front": "views/sitting-front.svg",
      "side": "views/sitting-side.svg",
      "top": "views/sitting-top.svg"
+    }
+   }
+  },
+  "thadingyut": {
+   "group": "Seasons",
+   "role": "Thadingyut, the Myanmar festival of lights: a paper lantern and oil lamps",
+   "tags": [
+    "country:mm",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/thadingyut.svg",
+    "png": {
+     "16": "png/thadingyut-16.png",
+     "32": "png/thadingyut-32.png",
+     "180": "png/thadingyut-180.png",
+     "512": "png/thadingyut-512.png"
+    },
+    "ico": "ico/thadingyut.ico",
+    "blueprint": "svg/blueprint/thadingyut.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/thadingyut.svg",
+    "glb": "3d/thadingyut.glb",
+    "obj": "3d/thadingyut.obj",
+    "mtl": "3d/thadingyut.mtl",
+    "stl": "3d/thadingyut.stl",
+    "printStl": "3d/thadingyut-print.stl",
+    "views": {
+     "front": "views/thadingyut-front.svg",
+     "side": "views/thadingyut-side.svg",
+     "top": "views/thadingyut-top.svg"
+    }
+   }
+  },
+  "tazaungdaing": {
+   "group": "Seasons",
+   "role": "Tazaungdaing, the Myanmar fire balloon festival",
+   "tags": [
+    "country:mm",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/tazaungdaing.svg",
+    "png": {
+     "16": "png/tazaungdaing-16.png",
+     "32": "png/tazaungdaing-32.png",
+     "180": "png/tazaungdaing-180.png",
+     "512": "png/tazaungdaing-512.png"
+    },
+    "ico": "ico/tazaungdaing.ico",
+    "blueprint": "svg/blueprint/tazaungdaing.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/tazaungdaing.svg",
+    "glb": "3d/tazaungdaing.glb",
+    "obj": "3d/tazaungdaing.obj",
+    "mtl": "3d/tazaungdaing.mtl",
+    "stl": "3d/tazaungdaing.stl",
+    "printStl": "3d/tazaungdaing-print.stl",
+    "views": {
+     "front": "views/tazaungdaing-front.svg",
+     "side": "views/tazaungdaing-side.svg",
+     "top": "views/tazaungdaing-top.svg"
+    }
+   }
+  },
+  "htamane": {
+   "group": "Seasons",
+   "role": "Htamane, the Myanmar sticky rice festival: a big pot and a paddle",
+   "tags": [
+    "country:mm",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/htamane.svg",
+    "png": {
+     "16": "png/htamane-16.png",
+     "32": "png/htamane-32.png",
+     "180": "png/htamane-180.png",
+     "512": "png/htamane-512.png"
+    },
+    "ico": "ico/htamane.ico",
+    "blueprint": "svg/blueprint/htamane.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/htamane.svg",
+    "glb": "3d/htamane.glb",
+    "obj": "3d/htamane.obj",
+    "mtl": "3d/htamane.mtl",
+    "stl": "3d/htamane.stl",
+    "printStl": "3d/htamane-print.stl",
+    "views": {
+     "front": "views/htamane-front.svg",
+     "side": "views/htamane-side.svg",
+     "top": "views/htamane-top.svg"
+    }
+   }
+  },
+  "mont-lone-yay-baw": {
+   "group": "Seasons",
+   "role": "Mont lone yay baw: a bowl of sticky rice balls",
+   "tags": [
+    "country:mm",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/mont-lone-yay-baw.svg",
+    "png": {
+     "16": "png/mont-lone-yay-baw-16.png",
+     "32": "png/mont-lone-yay-baw-32.png",
+     "180": "png/mont-lone-yay-baw-180.png",
+     "512": "png/mont-lone-yay-baw-512.png"
+    },
+    "ico": "ico/mont-lone-yay-baw.ico",
+    "blueprint": "svg/blueprint/mont-lone-yay-baw.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/mont-lone-yay-baw.svg",
+    "glb": "3d/mont-lone-yay-baw.glb",
+    "obj": "3d/mont-lone-yay-baw.obj",
+    "mtl": "3d/mont-lone-yay-baw.mtl",
+    "stl": "3d/mont-lone-yay-baw.stl",
+    "printStl": "3d/mont-lone-yay-baw-print.stl",
+    "views": {
+     "front": "views/mont-lone-yay-baw-front.svg",
+     "side": "views/mont-lone-yay-baw-side.svg",
+     "top": "views/mont-lone-yay-baw-top.svg"
+    }
+   }
+  },
+  "nisse": {
+   "group": "Seasons",
+   "role": "Norwegian Christmas: a julenisse cap and rice porridge",
+   "tags": [
+    "country:no",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/nisse.svg",
+    "png": {
+     "16": "png/nisse-16.png",
+     "32": "png/nisse-32.png",
+     "180": "png/nisse-180.png",
+     "512": "png/nisse-512.png"
+    },
+    "ico": "ico/nisse.ico",
+    "blueprint": "svg/blueprint/nisse.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/nisse.svg",
+    "glb": "3d/nisse.glb",
+    "obj": "3d/nisse.obj",
+    "mtl": "3d/nisse.mtl",
+    "stl": "3d/nisse.stl",
+    "printStl": "3d/nisse-print.stl",
+    "views": {
+     "front": "views/nisse-front.svg",
+     "side": "views/nisse-side.svg",
+     "top": "views/nisse-top.svg"
+    }
+   }
+  },
+  "paaske": {
+   "group": "Seasons",
+   "role": "Norwegian Easter at the cabin: skis, poles, an orange",
+   "tags": [
+    "country:no",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/paaske.svg",
+    "png": {
+     "16": "png/paaske-16.png",
+     "32": "png/paaske-32.png",
+     "180": "png/paaske-180.png",
+     "512": "png/paaske-512.png"
+    },
+    "ico": "ico/paaske.ico",
+    "blueprint": "svg/blueprint/paaske.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/paaske.svg",
+    "glb": "3d/paaske.glb",
+    "obj": "3d/paaske.obj",
+    "mtl": "3d/paaske.mtl",
+    "stl": "3d/paaske.stl",
+    "printStl": "3d/paaske-print.stl",
+    "views": {
+     "front": "views/paaske-front.svg",
+     "side": "views/paaske-side.svg",
+     "top": "views/paaske-top.svg"
+    }
+   }
+  },
+  "sankthans": {
+   "group": "Seasons",
+   "role": "Sankthans, Norwegian midsummer: a bonfire",
+   "tags": [
+    "country:no",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/sankthans.svg",
+    "png": {
+     "16": "png/sankthans-16.png",
+     "32": "png/sankthans-32.png",
+     "180": "png/sankthans-180.png",
+     "512": "png/sankthans-512.png"
+    },
+    "ico": "ico/sankthans.ico",
+    "blueprint": "svg/blueprint/sankthans.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sankthans.svg",
+    "glb": "3d/sankthans.glb",
+    "obj": "3d/sankthans.obj",
+    "mtl": "3d/sankthans.mtl",
+    "stl": "3d/sankthans.stl",
+    "printStl": "3d/sankthans-print.stl",
+    "views": {
+     "front": "views/sankthans-front.svg",
+     "side": "views/sankthans-side.svg",
+     "top": "views/sankthans-top.svg"
+    }
+   }
+  },
+  "russ": {
+   "group": "Seasons",
+   "role": "Russ, the Norwegian end-of-school celebration: the red russ cap",
+   "tags": [
+    "country:no",
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/russ.svg",
+    "png": {
+     "16": "png/russ-16.png",
+     "32": "png/russ-32.png",
+     "180": "png/russ-180.png",
+     "512": "png/russ-512.png"
+    },
+    "ico": "ico/russ.ico",
+    "blueprint": "svg/blueprint/russ.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/russ.svg",
+    "glb": "3d/russ.glb",
+    "obj": "3d/russ.obj",
+    "mtl": "3d/russ.mtl",
+    "stl": "3d/russ.stl",
+    "printStl": "3d/russ-print.stl",
+    "views": {
+     "front": "views/russ-front.svg",
+     "side": "views/russ-side.svg",
+     "top": "views/russ-top.svg"
+    }
+   }
+  },
+  "aurora": {
+   "group": "Seasons",
+   "role": "Polar night under the northern lights",
+   "tags": [
+    "country:no",
+    "season"
+   ],
+   "files": {
+    "svg": "svg/aurora.svg",
+    "png": {
+     "16": "png/aurora-16.png",
+     "32": "png/aurora-32.png",
+     "180": "png/aurora-180.png",
+     "512": "png/aurora-512.png"
+    },
+    "ico": "ico/aurora.ico",
+    "blueprint": "svg/blueprint/aurora.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/aurora.svg",
+    "glb": "3d/aurora.glb",
+    "obj": "3d/aurora.obj",
+    "mtl": "3d/aurora.mtl",
+    "stl": "3d/aurora.stl",
+    "printStl": "3d/aurora-print.stl",
+    "views": {
+     "front": "views/aurora-front.svg",
+     "side": "views/aurora-side.svg",
+     "top": "views/aurora-top.svg"
+    }
+   }
+  },
+  "new-year": {
+   "group": "Seasons",
+   "role": "New Year: a party hat and a sparkler",
+   "tags": [
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/new-year.svg",
+    "png": {
+     "16": "png/new-year-16.png",
+     "32": "png/new-year-32.png",
+     "180": "png/new-year-180.png",
+     "512": "png/new-year-512.png"
+    },
+    "ico": "ico/new-year.ico",
+    "blueprint": "svg/blueprint/new-year.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/new-year.svg",
+    "glb": "3d/new-year.glb",
+    "obj": "3d/new-year.obj",
+    "mtl": "3d/new-year.mtl",
+    "stl": "3d/new-year.stl",
+    "printStl": "3d/new-year-print.stl",
+    "views": {
+     "front": "views/new-year-front.svg",
+     "side": "views/new-year-side.svg",
+     "top": "views/new-year-top.svg"
+    }
+   }
+  },
+  "lunar-new-year": {
+   "group": "Seasons",
+   "role": "Lunar New Year: a red envelope and a red lantern",
+   "tags": [
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/lunar-new-year.svg",
+    "png": {
+     "16": "png/lunar-new-year-16.png",
+     "32": "png/lunar-new-year-32.png",
+     "180": "png/lunar-new-year-180.png",
+     "512": "png/lunar-new-year-512.png"
+    },
+    "ico": "ico/lunar-new-year.ico",
+    "blueprint": "svg/blueprint/lunar-new-year.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/lunar-new-year.svg",
+    "glb": "3d/lunar-new-year.glb",
+    "obj": "3d/lunar-new-year.obj",
+    "mtl": "3d/lunar-new-year.mtl",
+    "stl": "3d/lunar-new-year.stl",
+    "printStl": "3d/lunar-new-year-print.stl",
+    "views": {
+     "front": "views/lunar-new-year-front.svg",
+     "side": "views/lunar-new-year-side.svg",
+     "top": "views/lunar-new-year-top.svg"
+    }
+   }
+  },
+  "valentine": {
+   "group": "Seasons",
+   "role": "Valentine's Day: a heart balloon",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/valentine.svg",
+    "png": {
+     "16": "png/valentine-16.png",
+     "32": "png/valentine-32.png",
+     "180": "png/valentine-180.png",
+     "512": "png/valentine-512.png"
+    },
+    "ico": "ico/valentine.ico",
+    "blueprint": "svg/blueprint/valentine.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/valentine.svg",
+    "glb": "3d/valentine.glb",
+    "obj": "3d/valentine.obj",
+    "mtl": "3d/valentine.mtl",
+    "stl": "3d/valentine.stl",
+    "printStl": "3d/valentine-print.stl",
+    "views": {
+     "front": "views/valentine-front.svg",
+     "side": "views/valentine-side.svg",
+     "top": "views/valentine-top.svg"
+    }
+   }
+  },
+  "womens-day": {
+   "group": "Seasons",
+   "role": "International Women's Day: a mimosa bouquet",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/womens-day.svg",
+    "png": {
+     "16": "png/womens-day-16.png",
+     "32": "png/womens-day-32.png",
+     "180": "png/womens-day-180.png",
+     "512": "png/womens-day-512.png"
+    },
+    "ico": "ico/womens-day.ico",
+    "blueprint": "svg/blueprint/womens-day.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/womens-day.svg",
+    "glb": "3d/womens-day.glb",
+    "obj": "3d/womens-day.obj",
+    "mtl": "3d/womens-day.mtl",
+    "stl": "3d/womens-day.stl",
+    "printStl": "3d/womens-day-print.stl",
+    "views": {
+     "front": "views/womens-day-front.svg",
+     "side": "views/womens-day-side.svg",
+     "top": "views/womens-day-top.svg"
+    }
+   }
+  },
+  "earth-day": {
+   "group": "Seasons",
+   "role": "Earth Day: holding the Earth",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/earth-day.svg",
+    "png": {
+     "16": "png/earth-day-16.png",
+     "32": "png/earth-day-32.png",
+     "180": "png/earth-day-180.png",
+     "512": "png/earth-day-512.png"
+    },
+    "ico": "ico/earth-day.ico",
+    "blueprint": "svg/blueprint/earth-day.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/earth-day.svg",
+    "glb": "3d/earth-day.glb",
+    "obj": "3d/earth-day.obj",
+    "mtl": "3d/earth-day.mtl",
+    "stl": "3d/earth-day.stl",
+    "printStl": "3d/earth-day-print.stl",
+    "views": {
+     "front": "views/earth-day-front.svg",
+     "side": "views/earth-day-side.svg",
+     "top": "views/earth-day-top.svg"
+    }
+   }
+  },
+  "mothers-day": {
+   "group": "Seasons",
+   "role": "Mother's Day: flowers",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/mothers-day.svg",
+    "png": {
+     "16": "png/mothers-day-16.png",
+     "32": "png/mothers-day-32.png",
+     "180": "png/mothers-day-180.png",
+     "512": "png/mothers-day-512.png"
+    },
+    "ico": "ico/mothers-day.ico",
+    "blueprint": "svg/blueprint/mothers-day.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/mothers-day.svg",
+    "glb": "3d/mothers-day.glb",
+    "obj": "3d/mothers-day.obj",
+    "mtl": "3d/mothers-day.mtl",
+    "stl": "3d/mothers-day.stl",
+    "printStl": "3d/mothers-day-print.stl",
+    "views": {
+     "front": "views/mothers-day-front.svg",
+     "side": "views/mothers-day-side.svg",
+     "top": "views/mothers-day-top.svg"
+    }
+   }
+  },
+  "fathers-day": {
+   "group": "Seasons",
+   "role": "Father's Day: a necktie and a mug of coffee",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/fathers-day.svg",
+    "png": {
+     "16": "png/fathers-day-16.png",
+     "32": "png/fathers-day-32.png",
+     "180": "png/fathers-day-180.png",
+     "512": "png/fathers-day-512.png"
+    },
+    "ico": "ico/fathers-day.ico",
+    "blueprint": "svg/blueprint/fathers-day.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/fathers-day.svg",
+    "glb": "3d/fathers-day.glb",
+    "obj": "3d/fathers-day.obj",
+    "mtl": "3d/fathers-day.mtl",
+    "stl": "3d/fathers-day.stl",
+    "printStl": "3d/fathers-day-print.stl",
+    "views": {
+     "front": "views/fathers-day-front.svg",
+     "side": "views/fathers-day-side.svg",
+     "top": "views/fathers-day-top.svg"
+    }
+   }
+  },
+  "easter": {
+   "group": "Seasons",
+   "role": "Easter: bunny ears and an egg basket",
+   "tags": [
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/easter.svg",
+    "png": {
+     "16": "png/easter-16.png",
+     "32": "png/easter-32.png",
+     "180": "png/easter-180.png",
+     "512": "png/easter-512.png"
+    },
+    "ico": "ico/easter.ico",
+    "blueprint": "svg/blueprint/easter.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/easter.svg",
+    "glb": "3d/easter.glb",
+    "obj": "3d/easter.obj",
+    "mtl": "3d/easter.mtl",
+    "stl": "3d/easter.stl",
+    "printStl": "3d/easter-print.stl",
+    "views": {
+     "front": "views/easter-front.svg",
+     "side": "views/easter-side.svg",
+     "top": "views/easter-top.svg"
+    }
+   }
+  },
+  "thanksgiving": {
+   "group": "Seasons",
+   "role": "Thanksgiving: a pilgrim hat and a pie",
+   "tags": [
+    "season",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/thanksgiving.svg",
+    "png": {
+     "16": "png/thanksgiving-16.png",
+     "32": "png/thanksgiving-32.png",
+     "180": "png/thanksgiving-180.png",
+     "512": "png/thanksgiving-512.png"
+    },
+    "ico": "ico/thanksgiving.ico",
+    "blueprint": "svg/blueprint/thanksgiving.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/thanksgiving.svg",
+    "glb": "3d/thanksgiving.glb",
+    "obj": "3d/thanksgiving.obj",
+    "mtl": "3d/thanksgiving.mtl",
+    "stl": "3d/thanksgiving.stl",
+    "printStl": "3d/thanksgiving-print.stl",
+    "views": {
+     "front": "views/thanksgiving-front.svg",
+     "side": "views/thanksgiving-side.svg",
+     "top": "views/thanksgiving-top.svg"
+    }
+   }
+  },
+  "birthday": {
+   "group": "Seasons",
+   "role": "Birthday: a party hat and a cake",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/birthday.svg",
+    "png": {
+     "16": "png/birthday-16.png",
+     "32": "png/birthday-32.png",
+     "180": "png/birthday-180.png",
+     "512": "png/birthday-512.png"
+    },
+    "ico": "ico/birthday.ico",
+    "blueprint": "svg/blueprint/birthday.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/birthday.svg",
+    "glb": "3d/birthday.glb",
+    "obj": "3d/birthday.obj",
+    "mtl": "3d/birthday.mtl",
+    "stl": "3d/birthday.stl",
+    "printStl": "3d/birthday-print.stl",
+    "views": {
+     "front": "views/birthday-front.svg",
+     "side": "views/birthday-side.svg",
+     "top": "views/birthday-top.svg"
+    }
+   }
+  },
+  "summer": {
+   "group": "Seasons",
+   "role": "Summer: a swim ring, a beach ball and sunglasses",
+   "tags": [
+    "season"
+   ],
+   "files": {
+    "svg": "svg/summer.svg",
+    "png": {
+     "16": "png/summer-16.png",
+     "32": "png/summer-32.png",
+     "180": "png/summer-180.png",
+     "512": "png/summer-512.png"
+    },
+    "ico": "ico/summer.ico",
+    "blueprint": "svg/blueprint/summer.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/summer.svg",
+    "glb": "3d/summer.glb",
+    "obj": "3d/summer.obj",
+    "mtl": "3d/summer.mtl",
+    "stl": "3d/summer.stl",
+    "printStl": "3d/summer-print.stl",
+    "views": {
+     "front": "views/summer-front.svg",
+     "side": "views/summer-side.svg",
+     "top": "views/summer-top.svg"
     }
    }
   }

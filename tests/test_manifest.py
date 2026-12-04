@@ -26,9 +26,10 @@ def test_no_dates_in_roles():
 
 
 def test_country_tags():
-    want = {"mm": {"burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thingyan"},
+    want = {"mm": {"burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thingyan",
+                   "thadingyut", "tazaungdaing", "htamane", "mont-lone-yay-baw"},
             "th": {"thai", "thai-flag", "songkran"},
-            "no": {"norway", "norway-winter", "viking", "syttende-mai"}}
+            "no": {"norway", "norway-winter", "viking", "syttende-mai", "nisse", "paaske", "sankthans", "russ", "aurora"}}
     for iso, names in want.items():
         got = {n for n, r in ROLES.items() if f"country:{iso}" in r["tags"]}
         assert got == names, (iso, got ^ names)

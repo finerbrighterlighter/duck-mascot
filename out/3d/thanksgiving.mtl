@@ -1,0 +1,79 @@
+# duck-mascot thanksgiving
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_0e0e0e
+Kd 0.0549 0.0549 0.0549
+illum 1
+newmtl c_121212
+Kd 0.0706 0.0706 0.0706
+illum 1
+newmtl c_171717
+Kd 0.0902 0.0902 0.0902
+illum 1
+newmtl c_1a1a1a
+Kd 0.1020 0.1020 0.1020
+illum 1
+newmtl c_1c1c1c
+Kd 0.1098 0.1098 0.1098
+illum 1
+newmtl c_333232
+Kd 0.2000 0.1961 0.1961
+illum 1
+newmtl c_7a342c
+Kd 0.4784 0.2039 0.1725
+illum 1
+newmtl c_8d3b33
+Kd 0.5529 0.2314 0.2000
+illum 1
+newmtl c_985437
+Kd 0.5961 0.3294 0.2157
+illum 1
+newmtl c_9c5d39
+Kd 0.6118 0.3647 0.2235
+illum 1
+newmtl c_a0673a
+Kd 0.6275 0.4039 0.2275
+illum 1
+newmtl c_a34431
+Kd 0.6392 0.2667 0.1922
+illum 1
+newmtl c_a36e3b
+Kd 0.6392 0.4314 0.2314
+illum 1
+newmtl c_bc4b38
+Kd 0.7373 0.2941 0.2196
+illum 1
+newmtl c_c16500
+Kd 0.7569 0.3961 0.0000
+illum 1
+newmtl c_c56f3f
+Kd 0.7725 0.4353 0.2471
+illum 1
+newmtl c_c77d45
+Kd 0.7804 0.4902 0.2706
+illum 1
+newmtl c_c98a4b
+Kd 0.7882 0.5412 0.2941
+illum 1
+newmtl c_d9d9d9
+Kd 0.8510 0.8510 0.8510
+illum 1
+newmtl c_e07a1f
+Kd 0.8784 0.4784 0.1216
+illum 1
+newmtl c_e6b800
+Kd 0.9020 0.7216 0.0000
+illum 1
+newmtl c_ea7e05
+Kd 0.9176 0.4941 0.0196
+illum 1
+newmtl c_fdd200
+Kd 0.9922 0.8235 0.0000
+illum 1
+newmtl c_ff9414
+Kd 1.0000 0.5804 0.0784
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1

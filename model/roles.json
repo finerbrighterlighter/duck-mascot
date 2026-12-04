@@ -45,6 +45,22 @@
   "role": "Playful colour swap",
   "tags": []
  },
+ "green": {
+  "role": "A green duck for yellow backgrounds and spring",
+  "tags": []
+ },
+ "purple": {
+  "role": "A purple duck for yellow backgrounds",
+  "tags": []
+ },
+ "pink": {
+  "role": "A pink duck for yellow backgrounds",
+  "tags": []
+ },
+ "brown": {
+  "role": "A brown duck for yellow backgrounds and autumn",
+  "tags": []
+ },
  "invert": {
   "role": "Playful colour swap",
   "tags": []
@@ -479,5 +495,146 @@
  "sitting": {
   "role": "Resting: sitting on the ground, feet tucked under",
   "tags": []
+ },
+ "thadingyut": {
+  "role": "Thadingyut, the Myanmar festival of lights: a paper lantern and oil lamps",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ "tazaungdaing": {
+  "role": "Tazaungdaing, the Myanmar fire balloon festival",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ "htamane": {
+  "role": "Htamane, the Myanmar sticky rice festival: a big pot and a paddle",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ "mont-lone-yay-baw": {
+  "role": "Mont lone yay baw: a bowl of sticky rice balls",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ "nisse": {
+  "role": "Norwegian Christmas: a julenisse cap and rice porridge",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ "paaske": {
+  "role": "Norwegian Easter at the cabin: skis, poles, an orange",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ "sankthans": {
+  "role": "Sankthans, Norwegian midsummer: a bonfire",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ "russ": {
+  "role": "Russ, the Norwegian end-of-school celebration: the red russ cap",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ "aurora": {
+  "role": "Polar night under the northern lights",
+  "tags": [
+   "country:no",
+   "season"
+  ]
+ },
+ "new-year": {
+  "role": "New Year: a party hat and a sparkler",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ "lunar-new-year": {
+  "role": "Lunar New Year: a red envelope and a red lantern",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ "valentine": {
+  "role": "Valentine's Day: a heart balloon",
+  "tags": [
+   "event"
+  ]
+ },
+ "womens-day": {
+  "role": "International Women's Day: a mimosa bouquet",
+  "tags": [
+   "event"
+  ]
+ },
+ "earth-day": {
+  "role": "Earth Day: holding the Earth",
+  "tags": [
+   "event"
+  ]
+ },
+ "mothers-day": {
+  "role": "Mother's Day: flowers",
+  "tags": [
+   "event"
+  ]
+ },
+ "fathers-day": {
+  "role": "Father's Day: a necktie and a mug of coffee",
+  "tags": [
+   "event"
+  ]
+ },
+ "easter": {
+  "role": "Easter: bunny ears and an egg basket",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ "thanksgiving": {
+  "role": "Thanksgiving: a pilgrim hat and a pie",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ "birthday": {
+  "role": "Birthday: a party hat and a cake",
+  "tags": [
+   "event"
+  ]
+ },
+ "summer": {
+  "role": "Summer: a swim ring, a beach ball and sunglasses",
+  "tags": [
+   "season"
+  ]
  }
 }
