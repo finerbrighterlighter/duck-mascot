@@ -29,6 +29,8 @@ def to_glb(model: Model, tones: dict, name: str) -> bytes:
     pos, nrm, col = [], [], []
     for _, colour, abc, n in triangles(model, tones):
         length = sum(v * v for v in n) ** 0.5
+        if length < 1e-12:  # a degenerate flat triangle: nothing to draw
+            continue
         n = (-n[0] / length, n[1] / length, -n[2] / length)  # half turn about Y keeps the winding
         rgb = _linear(colour)
         for p in abc:
