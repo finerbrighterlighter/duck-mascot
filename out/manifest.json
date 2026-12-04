@@ -243,7 +243,7 @@
   },
   "mallard": {
    "group": "Colour",
-   "role": "A mallard: green head, grey-brown body",
+   "role": "A mallard: green head, white neck ring, grey-brown body",
    "tags": [],
    "files": {
     "svg": "svg/mallard.svg",
@@ -2569,6 +2569,33 @@
      "front": "views/home-front.svg",
      "side": "views/home-side.svg",
      "top": "views/home-top.svg"
+    }
+   }
+  },
+  "sitting": {
+   "group": "Poses",
+   "role": "Resting: sitting on the ground, feet tucked under",
+   "tags": [],
+   "files": {
+    "svg": "svg/sitting.svg",
+    "png": {
+     "16": "png/sitting-16.png",
+     "32": "png/sitting-32.png",
+     "180": "png/sitting-180.png",
+     "512": "png/sitting-512.png"
+    },
+    "ico": "ico/sitting.ico",
+    "blueprint": "svg/blueprint/sitting.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sitting.svg",
+    "glb": "3d/sitting.glb",
+    "obj": "3d/sitting.obj",
+    "mtl": "3d/sitting.mtl",
+    "stl": "3d/sitting.stl",
+    "printStl": "3d/sitting-print.stl",
+    "views": {
+     "front": "views/sitting-front.svg",
+     "side": "views/sitting-side.svg",
+     "top": "views/sitting-top.svg"
     }
    }
   }

@@ -26,6 +26,9 @@ illum 1
 newmtl c_a07065
 Kd 0.6275 0.4392 0.3961
 illum 1
+newmtl c_a8a8a8
+Kd 0.6588 0.6588 0.6588
+illum 1
 newmtl c_ac8d79
 Kd 0.6745 0.5529 0.4745
 illum 1
@@ -41,11 +44,20 @@ illum 1
 newmtl c_bcac93
 Kd 0.7373 0.6745 0.5765
 illum 1
+newmtl c_bebebe
+Kd 0.7451 0.7451 0.7451
+illum 1
 newmtl c_cd7200
 Kd 0.8039 0.4471 0.0000
 illum 1
 newmtl c_e23a05
 Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e2e2e2
+Kd 0.8863 0.8863 0.8863
+illum 1
+newmtl c_f0f0f0
+Kd 0.9412 0.9412 0.9412
 illum 1
 newmtl c_f98d06
 Kd 0.9765 0.5529 0.0235
@@ -64,4 +76,7 @@ Kd 1.0000 0.7882 0.2353
 illum 1
 newmtl c_ffea67
 Kd 1.0000 0.9176 0.4039
+illum 1
+newmtl c_ffffff
+Kd 1.0000 1.0000 1.0000
 illum 1

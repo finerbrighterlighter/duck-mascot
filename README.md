@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 91 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 92 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -63,7 +63,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `night` | Dark backgrounds |
 | | `pastel` | Soft, personal pages |
 | | `white` | A white farm duck |
-| | `mallard` | A mallard: green head, grey-brown body |
+| | `mallard` | A mallard: green head, white neck ring, grey-brown body |
 | | `gold` | Awards, trophies |
 | | `mint`, `invert` | Playful colour swaps |
 | Deconstruction | `exploded` | "How it is made": colophon, credits |
@@ -120,6 +120,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `syttende-mai` | Norway's Constitution Day (17 May): flag and rosette |
 | | `santa`, `halloween` | Year-end holidays, Halloween |
 | Poses | `left` | Faces left, for a placement at the right edge (the light stays on the right) |
+| | `sitting` | Resting on the ground, feet tucked under |
 | | `chonk` | Fun filler |
 | | `bust` | Head only: avatars and 16 px icons, where the full duck is too small |
 | | `tall`, `pancake` | Stretched and squashed, for fun |
@@ -188,6 +189,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `add` | Attach a prop at an anchor: `[{"prop": "party_hat", "at": "head.top"}]`. A prop moves with its anchor part when the duck explodes |
 | `scale` | Stretch one part or the whole duck (`"*"`) along `x`, `y` or `z`. The factor must be > 0. A factor above 1 also makes the explode distances longer by the same factor, so the parts of a bigger duck still clear each other |
 | `copies` | Add copies of the whole duck: `[{"offset": [x, y, z], "scale": 0.5, "palette": "ink"}]`. Each copy clones the duck as it is after `swap` and `add`, never an earlier copy. Its part ids end in `~1`, `~2` |
+| `move` | Move parts: `[{"parts": ["body", "head"], "by": [x, y, z]}]` |
 | `lines` | Draw the listed parts as blueprint lines inside the filled duck: `["tail", "beak"]` |
 | `mirror` | Face left. The light stays on the right |
 | `explode` | Move each part along its explode vector, times this number |

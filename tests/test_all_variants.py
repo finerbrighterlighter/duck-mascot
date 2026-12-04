@@ -17,7 +17,7 @@ PALS = load_palettes(ROOT / "model" / "palettes.json")
 LIB = json.loads((ROOT / "model" / "parts_lib.json").read_text())
 VARIANTS = json.loads((ROOT / "model" / "variants.json").read_text())
 FLOATING = {"zzz", "water"}  # props that float near the duck on purpose
-NEW_SHAPE = {"bust", "tall", "pancake", "chonk", "left"}  # change the silhouette on purpose
+NEW_SHAPE = {"bust", "tall", "pancake", "chonk", "left", "sitting"}  # change the silhouette on purpose
 
 
 def var(name):
@@ -46,6 +46,9 @@ PROP_CASES = [(n, a["prop"], a["at"].split(".")[0]) for n, s in VARIANTS.items()
 @pytest.mark.parametrize("name, prop, anchor", PROP_CASES)
 def test_prop_touches_its_anchor_part(name, prop, anchor):
     m = var(name).model
+    if anchor not in m.parts:  # the anchor part is hidden (sitting tucks the feet away): check the ground only
+        assert abs(_bbox(m.parts[prop])[0][2] - _bbox(BASE.parts[anchor])[0][2]) <= 1
+        return
     (plo, phi), (alo, ahi) = _bbox(m.parts[prop]), _bbox(m.parts[anchor])
     if anchor.startswith("foot"):  # ground props stand on the ground in front of the feet
         assert abs(plo[2] - alo[2]) <= 1, f"{prop} does not stand on the ground"

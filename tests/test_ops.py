@@ -200,3 +200,19 @@ def test_lines_survive_mirror_and_fit():
 def test_lines_unknown_part():
     with pytest.raises(VariantError, match="wing"):
         ap({"lines": ["wing"]}, name="bad")
+
+
+def test_move_shifts_listed_parts_only():
+    v = apply_variant("x", {"move": [{"parts": ["body", "head"], "by": [0, 0, -50]}]}, BASE, LIB_T, PALS, fit=False)
+    assert v.model.parts["body"].boxes[0].lo[2] == pytest.approx(BASE.parts["body"].boxes[0].lo[2] - 50)
+    assert v.model.parts["head"].anchors["top"][2] == pytest.approx(BASE.parts["head"].anchors["top"][2] - 50)
+    assert v.model.parts["tail"].boxes[0].lo == BASE.parts["tail"].boxes[0].lo
+
+
+@pytest.mark.parametrize("spec, needle", [
+    ({"move": [{"parts": ["wing"], "by": [0, 0, 1]}]}, "wing"),
+    ({"move": [{"parts": ["body"], "by": [0, 1]}]}, "by"),
+])
+def test_move_is_checked(spec, needle):
+    with pytest.raises(VariantError, match=needle):
+        apply_variant("bad", spec, BASE, LIB_T, PALS)

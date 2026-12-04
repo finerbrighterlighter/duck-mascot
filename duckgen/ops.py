@@ -8,7 +8,7 @@ from .geometry import COS30
 from .render import screen_bounds
 from .model import Box, Flat, Model, ModelError, Part, parse_part
 
-OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "lines", "mirror", "scale", "style")
+OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "move", "lines", "mirror", "scale", "style")
 STYLES = ("fill", "outline", "labels")
 
 
@@ -203,6 +203,15 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
         if pal is not None and pal not in palettes:
             fail(f"copies[{i - 1}]: unknown palette '{pal}'")
         model = _copy_duck(model, palette, i, off, k, palettes.get(pal) if pal else None, originals)
+    for m in spec.get("move", []):
+        if not isinstance(m, dict) or not isinstance(m.get("parts"), list):
+            fail('move must be a list of {"parts": [...], "by": [x, y, z]} objects')
+        by = m.get("by")
+        if not (isinstance(by, list) and len(by) == 3 and all(isinstance(v, (int, float)) for v in by)):
+            fail(f"move: by must be [x, y, z], got {by!r}")
+        for p in m["parts"]:
+            need_part(p, "move")
+            model.parts[p] = _move(model.parts[p], tuple(by))
     scales = spec.get("scale", [])
     for s in ([scales] if isinstance(scales, dict) else scales):
         if not isinstance(s, dict):

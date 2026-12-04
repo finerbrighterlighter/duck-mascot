@@ -32,7 +32,7 @@
   "tags": []
  },
  "mallard": {
-  "role": "A mallard: green head, grey-brown body",
+  "role": "A mallard: green head, white neck ring, grey-brown body",
   "tags": []
  },
  "gold": {
@@ -474,6 +474,10 @@
  },
  "home": {
   "role": "Home, family house",
+  "tags": []
+ },
+ "sitting": {
+  "role": "Resting: sitting on the ground, feet tucked under",
   "tags": []
  }
 }

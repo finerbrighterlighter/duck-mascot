@@ -556,12 +556,12 @@
      "origin": [
       132.9,
       38.7,
-      188
+      202
      ],
      "size": [
       137.8,
       137.3,
-      146
+      132
      ],
      "role": "prop_dark",
      "diag": {
@@ -579,6 +579,36 @@
        "a",
        "right1",
        "right1"
+      ]
+     }
+    },
+    {
+     "origin": [
+      130.9,
+      36.7,
+      188
+     ],
+     "size": [
+      141.8,
+      141.3,
+      14
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
       ]
      }
     }
@@ -14510,6 +14540,70 @@
      ],
      "role": "eye",
      "tone": "top0"
+    }
+   ]
+  },
+  "tucked_feet": {
+   "boxes": [
+    {
+     "origin": [
+      -12,
+      -14,
+      0
+     ],
+     "size": [
+      34,
+      28,
+      12
+     ],
+     "role": "feet",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      -12,
+      -113,
+      0
+     ],
+     "size": [
+      34,
+      28,
+      12
+     ],
+     "role": "feet",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
     }
    ]
   }

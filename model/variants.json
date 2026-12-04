@@ -35,7 +35,8 @@
   "recolour": {
    "plumage": "#b8a48c",
    "prop_dark": "#1f7a45",
-   "bill": "#ffc93c"
+   "bill": "#ffc93c",
+   "prop_light": "#ffffff"
   }
  },
  "gold": {
@@ -1108,6 +1109,35 @@
      "prop_extra": "#9fd3ff"
     }
    }
+  ]
+ },
+ "sitting": {
+  "add": [
+   {
+    "prop": "tucked_feet",
+    "at": "foot_l.base"
+   }
+  ],
+  "move": [
+   {
+    "parts": [
+     "body",
+     "head",
+     "beak",
+     "eye_l",
+     "eye_r",
+     "tail"
+    ],
+    "by": [
+     0,
+     0,
+     -79
+    ]
+   }
+  ],
+  "hide": [
+   "foot_l",
+   "foot_r"
   ]
  }
 }
