@@ -173,3 +173,12 @@ duck-mascot/
 ├── tools/        fidelity.py, fit_tones.py, preview.py (model work)
 └── out/          built files
 ```
+
+## Licence
+
+| Part | Licence |
+|---|---|
+| Code: `duckgen/`, `tests/`, `tools/` | MIT, see `LICENSE` |
+| Artwork: `model/`, `reference/`, `out/` | CC BY 4.0, see `LICENSE-ART` |
+
+You can reuse the duck and make new variants. For the artwork, give credit: "Duck mascot by Htun Teza, CC BY 4.0", with a link to this repository.

@@ -1,0 +1,18 @@
+Duck mascot artwork
+Copyright (c) 2026 Htun Teza
+
+The duck artwork is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The artwork is:
+- model/ (the duck model, palettes, parts library and variants)
+- reference/ (the reference image)
+- out/ (every built SVG, PNG, ICO, favicon and animation file)
+
+You may share and adapt the artwork for any purpose, also commercially,
+including making new variants. Give appropriate credit, link to the licence,
+and say if you made changes. Suggested credit:
+
+  Duck mascot by Htun Teza, CC BY 4.0
+  https://github.com/finerbrighterlighter/duck-mascot
