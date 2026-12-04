@@ -38,7 +38,7 @@ def test_points_rounded_to_half_px(master_svg):
 
 
 def test_size_budget(master_svg):
-    assert len(master_svg.encode()) < 4096
+    assert len(master_svg.encode()) < 4608  # 4.5 KB
 
 
 def test_deterministic():

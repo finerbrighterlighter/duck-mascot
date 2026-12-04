@@ -34,7 +34,7 @@ flowchart LR
 3. The renderer projects the boxes and splits each visible face along one diagonal into two triangles with two tones. This gives the low-poly look.
 4. A depth sort by projected overlap draws the boxes back to front. Same-colour 0.75 px strokes close the seams between triangles.
 
-The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent background. It matches the reference PNG in `reference/`: silhouette IoU 0.98, colour match 97 %.
+The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox` and a transparent background. It matches the reference PNG in `reference/`: silhouette IoU 0.98, colour match 97 %.
 
 ## Outputs
 

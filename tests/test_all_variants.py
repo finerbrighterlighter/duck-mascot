@@ -30,7 +30,8 @@ def test_variant_renders_in_canvas_and_budget(name):
     s = render(v.model, palette_tones(v.palette), v.style)
     x1, y1, x2, y2 = screen_bounds(v.model)
     assert 0 <= x1 and 0 <= y1 and x2 <= 512 and y2 <= 512
-    assert len(s.encode()) < 12 * 1024, len(s.encode())
+    limit = 16 * 1024 if VARIANTS[name].get("copies") else 12 * 1024  # scenes with several ducks
+    assert len(s.encode()) < limit, len(s.encode())
 
 
 def _bbox(part):

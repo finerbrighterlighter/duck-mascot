@@ -344,9 +344,9 @@
      "role": "plumage",
      "diag": {
       "top": [
-       "a",
-       "top0",
-       "right0"
+       "b",
+       "right0",
+       "top0"
       ],
       "left": [
        "a",
@@ -354,8 +354,8 @@
        "left0"
       ],
       "right": [
-       "a",
-       "right1",
+       "b",
+       "right0",
        "right1"
       ]
      }

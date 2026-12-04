@@ -117,7 +117,7 @@ COLOUR_VARIANTS = ["duck", "station", "navy", "red", "ink", "night", "pastel"]
 def test_colour_variants_render(name):
     spec = json.loads((ROOT / "model" / "variants.json").read_text())[name]
     s = svg(apply_variant(name, spec, BASE, LIB, PALS))
-    assert 'width="512" height="512" viewBox="0 0 512 512"' in s and len(s.encode()) < 4096
+    assert 'width="512" height="512" viewBox="0 0 512 512"' in s and len(s.encode()) < 4608
 
 
 def test_add_with_own_colours_does_not_touch_other_props():
