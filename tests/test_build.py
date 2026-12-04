@@ -151,7 +151,7 @@ def test_build_writes_blueprints_and_manifest(built):
 
 def test_build_writes_the_builder(built):
     b = built / "builder"
-    for f in ("index.html", "builder.js", "builder.css", "_headers", "catalog.json", "favicon.ico", "favicon-32x32.png"):
+    for f in ("index.html", "builder.js", "builder.css", "_headers", "catalog.json", "favicon.ico", "favicon-32x32.png", "fonts/AtkinsonHyperlegibleNext.woff2"):
         assert (b / f).is_file(), f
     cat = json.loads((b / "catalog.json").read_text())
-    assert cat["head"].startswith("<svg") and cat["slots"]["head"]
+    assert cat["head"].startswith("<svg") and cat["groups"] and cat["starts"]

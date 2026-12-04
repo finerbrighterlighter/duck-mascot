@@ -100,12 +100,15 @@ def build(out: Path, variants_path: Path) -> None:
     if all(p in variants for p in ("duck", "navy")):  # the builder needs the base colours
         bdir = out / "builder"
         bdir.mkdir(parents=True, exist_ok=True)
-        for f in (ROOT / "duckgen" / "builder_web").iterdir():
-            (bdir / f.name).write_bytes(f.read_bytes())
+        for f in (ROOT / "duckgen" / "builder_web").rglob("*"):
+            if f.is_file():
+                dest = bdir / f.relative_to(ROOT / "duckgen" / "builder_web")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(f.read_bytes())
         for f in ("favicon.ico", "favicon-32x32.png"):
             if (out / "favicon" / f).is_file():
                 (bdir / f).write_bytes((out / "favicon" / f).read_bytes())
-        cat = build_catalog(base, lib, pals, variants)
+        cat = build_catalog(base, lib, pals, variants, json.loads((ROOT / "model/builder.json").read_text()))
         (bdir / "catalog.json").write_text(json.dumps(cat, separators=(",", ":")) + "\n")
     (out / "index.html").write_text(contact_sheet(list(svgs)))
 

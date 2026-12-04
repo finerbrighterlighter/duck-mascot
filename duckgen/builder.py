@@ -1,9 +1,12 @@
-"""Duck builder export: pre-rendered layers on one shared canvas, plus a catalog.
+"""Duck builder export: pre-rendered layers on one shared canvas, curated groups, Start ducks.
 
-A builder page stacks layers by their z value: one palette (the duck's parts), one face
-(the eyes), one beak, and at most one option per slot (head, body, ground). Every layer
-is drawn with the same unit and origin, so the layers line up. compose() does here what
-the page does in JavaScript, and returns the variant spec that the kit renders the same.
+The page stacks layers by (z, r): one palette (the duck's parts), one face (the eyes), one
+beak, and options from curated groups (model/builder.json). z places a layer between the
+duck's parts; r breaks ties by group rank and option order, so the stack never depends on
+the order of taps. Every layer is drawn with the same unit and origin, carries its box (for
+cropping and thumbnails) and its 2D explode offset (for the assemble animation).
+compose() does here what the page does in JavaScript, and returns the variant spec that the
+kit renders the same way.
 """
 from __future__ import annotations
 
@@ -12,22 +15,22 @@ import json
 import re
 
 from .colour import palette_tones
+from .geometry import COS30
 from .model import Model
 from .ops import _fit, apply_variant
 from .render import HEAD, render
 
-PALETTES = ["duck", "station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "invert"]
 FACES = {
     "open": {}, "blink": {"eye_l": "eye_l_closed", "eye_r": "eye_r_closed"}, "wink": {"eye_l": "eye_l_closed"},
     "happy": "happy", "wide": "wide", "tired": "tired", "love": "love", "thinking": "up",
     "sad": "sad", "angry": "angry", "dizzy": "dizzy",
 }
 BEAKS = {"closed": {}, "open": {"beak": "beak_open"}}
-SLOT_OF = {"head": "head", "beak": "head", "body": "body", "foot_l": "ground"}
-SLOTS = ["head", "body", "ground"]
 SKIP_PROPS = {"tucked_feet", "wings"}  # pose parts, or parts coloured by the duck's palette
+START_OPS = {"palette", "recolour", "swap", "add"}
 DUCK = ["shadow", "foot_r", "foot_l", "body", "tail", "head", "beak", "eye_l", "eye_r"]
 Z = {p: 10 * i for i, p in enumerate(DUCK)}
+FACE_PARTS = ("eye_l", "eye_r", "beak")
 
 
 def _face_swap(face: str) -> dict:
@@ -36,14 +39,25 @@ def _face_swap(face: str) -> dict:
 
 
 def _groups(svg: str) -> list[tuple[str, str]]:
-    """(group id, inner markup) in draw order."""
     return re.findall(r'<g id="([^"]+)">(.*?)</g>', svg)
 
 
-def _layers(svg: str, keep) -> list[dict]:
-    """Layers for the groups keep(id) selects. A duck part keeps its own z. Another group
-    (a prop, or a split piece) goes between the duck parts drawn right before and right
-    after it; when those two are out of order in this render, just below the next one."""
+def _box(markup: str) -> list[float]:
+    nums = [float(v) for pts in re.findall(r'points="([^"]+)"', markup) for v in re.split(r"[ ,]", pts)]
+    xs, ys = nums[0::2], nums[1::2]
+    return [min(xs), min(ys), max(xs), max(ys)]
+
+
+def _offset(model: Model, part: str, factor: float) -> list[float]:
+    ex, ey, ez = (factor * e for e in model.parts[part].explode)
+    u = model.unit
+    return [round((ex - ey) * u * COS30, 1), round((ex + ey) * u * 0.5 - ez * u, 1)]
+
+
+def _layers(svg: str, model: Model, keep, factor: float, r: int = 0) -> list[dict]:
+    """Layers for the groups keep(id, part) selects. A duck part keeps its own z. Another group
+    (a prop, or a split piece) goes between the duck parts drawn right before and right after
+    it; when those two are out of order in this render, just below the next one."""
     seq = _groups(svg)
     zs = []
     for i, (gid, _) in enumerate(seq):
@@ -53,65 +67,58 @@ def _layers(svg: str, keep) -> list[dict]:
         prev = next((Z[g] for g, _ in reversed(seq[:i]) if g in Z), -10)
         nxt = next((Z[g] for g, _ in seq[i + 1:] if g in Z), 100)
         zs.append((prev + nxt) / 2 if prev < nxt else nxt - 2)
-    for i in range(1, len(zs)):  # keep the pieces that are not duck parts in draw order
-        if seq[i][0] not in Z and zs[i] <= max([z for (g, _), z in zip(seq[:i], zs[:i]) if g not in Z], default=-99):
-            zs[i] = max(z for (g, _), z in zip(seq[:i], zs[:i]) if g not in Z) + 0.01
+    for i in range(1, len(zs)):  # the pieces that are not duck parts keep their draw order
+        before = [z for (g, _), z in zip(seq[:i], zs[:i]) if g not in Z]
+        if seq[i][0] not in Z and before and zs[i] <= max(before):
+            zs[i] = max(before) + 0.01
     out = []
     for (gid, inner), z in zip(seq, zs):
-        base = gid.split("-")[0]
-        if keep(gid, base):
-            out.append({"id": gid, "z": round(z, 3), "svg": inner})
+        part = gid.rsplit("-", 1)[0] if gid not in model.parts and "-" in gid else gid
+        if keep(gid, part):
+            out.append({"id": gid, "z": round(z, 3), "r": r, "box": _box(inner),
+                        "o": _offset(model, part, factor), "svg": inner})
     return out
 
 
-def _render_on(canvas: dict, name: str, spec: dict, base, lib, pals) -> str:
+def _render_on(canvas: dict, name: str, spec: dict, base, lib, pals):
     v = apply_variant(name, spec, base, lib, pals, fit=False)
     m = v.model
     m.unit, m.origin_px = canvas["unit"], tuple(canvas["origin"])
-    return render(m, palette_tones(v.palette))
+    return render(m, palette_tones(v.palette)), m
 
 
 def _resolved_add(item: dict, variant: str, spec: dict, base, lib, pals) -> dict:
     """The add item with every prop colour spelled out, as the variant draws it."""
     v = apply_variant(variant, spec, base, lib, pals, fit=False)
     part = v.model.parts[item["prop"]]
-    roles = {r for r in [b.role for b in part.boxes] + [f.role for f in part.flats]}
-    colours = {}
-    for r in roles:
-        base_role = r.split(":")[-1]
-        if base_role.startswith("prop_"):
-            colours[base_role] = v.palette[r]["base"]
+    roles = {b.role for b in part.boxes} | {f.role for f in part.flats}
+    colours = {r.split(":")[-1]: v.palette[r]["base"] for r in roles if r.split(":")[-1].startswith("prop_")}
     return {"prop": item["prop"], "at": item["at"], "colours": dict(sorted(colours.items()))}
 
 
-def _options(base, lib, pals, variants) -> list[dict]:
-    seen, out = {}, []
+def _key(add: dict) -> str:
+    return json.dumps(add, sort_keys=True)
+
+
+def _options(base, lib, pals, variants) -> tuple[list[dict], dict]:
+    """Every distinct (prop, colours) that a variant adds, and a map from add key to option id."""
+    keys, out = {}, []
     for vname, spec in variants.items():
         for item in spec.get("add", []):
             if item["prop"] in SKIP_PROPS:
                 continue
-            slot = SLOT_OF.get(item["at"].split(".")[0])
-            if slot is None:
-                continue
             add = _resolved_add(item, vname, spec, base, lib, pals)
-            key = json.dumps(add, sort_keys=True)
-            if key in seen:
+            k = _key(add)
+            if k in keys:
                 continue
             pid = add["prop"] if add["prop"] not in {o["add"]["prop"] for o in out} else f'{add["prop"]}-{vname}'
-            seen[key] = pid
-            out.append({"id": pid, "label": add["prop"].replace("_", " "), "from": vname, "slot": slot, "add": add})
-    names = [o["add"]["prop"] for o in out]
-    for o in out:  # name the source duck only when one prop comes in several colourings
-        if names.count(o["add"]["prop"]) > 1:
-            o["label"] += f' ({o["from"]})'
-        del o["from"]
-    return out
+            keys[k] = pid
+            out.append({"id": pid, "add": add})
+    return out, keys
 
 
 def _canvas(base, lib, pals, options) -> dict:
     """One unit and origin for every layer: the fit of the duck with every option at once."""
-    spec = {"add": [o["add"] for o in options]}
-    # several options share a prop name: give each its own copy through a renamed library entry
     lib2 = copy.deepcopy(lib)
     adds = []
     for i, o in enumerate(options):
@@ -123,54 +130,109 @@ def _canvas(base, lib, pals, options) -> dict:
     return {"viewBox": "0 0 512 512", "unit": m.unit, "origin": list(m.origin_px)}
 
 
-def build_catalog(base, lib, pals, variants) -> dict:
-    options = _options(base, lib, pals, variants)
+def _norm_base(spec: dict) -> dict:
+    """The duck itself (palette, duck-role colours, head swaps), without props, eyes or beak."""
+    return {"palette": spec.get("palette", "classic"),
+            "recolour": {k: v for k, v in spec.get("recolour", {}).items() if not k.startswith("prop_")},
+            "swap": {k: v for k, v in spec.get("swap", {}).items() if k not in FACE_PARTS}}
+
+
+def _starts(variants, palettes, faces, beaks, keys, group_of, singles, base, lib, pals):
+    starts, excluded = [], []
+    pal_by_norm = {json.dumps(_norm_base(p["spec"]), sort_keys=True): pid for pid, p in palettes.items()}
+    for vname, spec in variants.items():
+        if set(spec) - START_OPS:
+            excluded.append(vname)
+            continue
+        pal = pal_by_norm.get(json.dumps(_norm_base(spec), sort_keys=True))
+        swap = spec.get("swap", {})
+        eyes = {k: v for k, v in swap.items() if k in ("eye_l", "eye_r")}
+        face = next((f for f, d in faces.items() if d["swap"] == eyes), None)
+        beak = next((b for b, d in beaks.items() if d["swap"] == ({"beak": swap["beak"]} if "beak" in swap else {})), None)
+        picks, ok = {}, pal is not None and face is not None and beak is not None
+        for item in spec.get("add", []) if ok else []:
+            oid = None if item["prop"] in SKIP_PROPS else keys.get(_key(_resolved_add(item, vname, spec, base, lib, pals)))
+            if oid is None:
+                ok = False
+                break
+            g = group_of[oid]
+            if g in singles and picks.get(g):
+                raise ValueError(f"builder: variant '{vname}' needs two items from the single-choice group '{g}' "
+                                 f"({picks[g][0]}, {oid}); move one of them to another group in model/builder.json")
+            picks.setdefault(g, []).append(oid)
+        if ok:
+            starts.append({"variant": vname, "sel": {"palette": pal, "face": face, "beak": beak, "picks": picks}})
+        else:
+            excluded.append(vname)
+    return starts, excluded
+
+
+def build_catalog(base, lib, pals, variants, curated) -> dict:
+    factor = float(variants.get("exploded", {}).get("explode", 1.0))
+    options, keys = _options(base, lib, pals, variants)
+    by_id = {o["id"]: o for o in options}
+    listed = [oid for g in curated["groups"] for oid in g["options"]]
+    missing, unknown = set(by_id) - set(listed), set(listed) - set(by_id)
+    if missing or unknown:
+        raise ValueError(f"builder: model/builder.json is out of date: not grouped {sorted(missing)}, "
+                         f"gone {sorted(unknown)}")
     canvas = _canvas(base, lib, pals, options)
-    cat = {"canvas": canvas, "head": HEAD, "palettes": {}, "faces": {}, "beaks": {}, "slots": {s: [] for s in SLOTS},
+    cat = {"canvas": canvas, "head": HEAD, "palettes": {}, "faces": {}, "beaks": {}, "groups": [],
            "credit": "Duck mascot by Htun Teza, CC BY 4.0, https://github.com/finerbrighterlighter/duck-mascot"}
-    for p in PALETTES:
-        spec = variants[p]
-        svg = _render_on(canvas, p, spec, base, lib, pals)
-        cat["palettes"][p] = {"spec": spec, "layers": _layers(svg, lambda g, b: g in Z and g not in ("beak", "eye_l", "eye_r"))}
-    for face in FACES:
-        cat["faces"][face] = {"swap": _face_swap(face), "layers": {}}
-        for p in PALETTES:
+    for p, label in curated["palettes"].items():
+        svg, m = _render_on(canvas, p, variants[p], base, lib, pals)
+        cat["palettes"][p] = {"label": label, "spec": variants[p],
+                              "layers": _layers(svg, m, lambda g, part: g in Z and g not in FACE_PARTS, factor)}
+    for face, label in curated["faces"].items():
+        cat["faces"][face] = {"label": label, "swap": _face_swap(face), "layers": {}}
+        for p in curated["palettes"]:
             spec = copy.deepcopy(variants[p])
             spec["swap"] = {**spec.get("swap", {}), **_face_swap(face)}
-            svg = _render_on(canvas, p, spec, base, lib, pals)
-            cat["faces"][face]["layers"][p] = _layers(svg, lambda g, b: b in ("eye_l", "eye_r"))
+            svg, m = _render_on(canvas, p, spec, base, lib, pals)
+            cat["faces"][face]["layers"][p] = _layers(svg, m, lambda g, part: part in ("eye_l", "eye_r"), factor)
     for beak, swap in BEAKS.items():
-        cat["beaks"][beak] = {"swap": swap, "layers": {}}
-        for p in PALETTES:
+        cat["beaks"][beak] = {"label": beak.capitalize(), "swap": swap, "layers": {}}
+        for p in curated["palettes"]:
             spec = copy.deepcopy(variants[p])
             spec["swap"] = {**spec.get("swap", {}), **swap}
-            svg = _render_on(canvas, p, spec, base, lib, pals)
-            cat["beaks"][beak]["layers"][p] = _layers(svg, lambda g, b: b == "beak")
-    for o in options:
-        svg = _render_on(canvas, o["id"], {"add": [o["add"]]}, base, lib, pals)
-        prop = o["add"]["prop"]
-        o["layers"] = _layers(svg, lambda g, b, prop=prop: g == prop or g.startswith(prop + "-"))
-        cat["slots"][o.pop("slot")].append(o)
+            svg, m = _render_on(canvas, p, spec, base, lib, pals)
+            cat["beaks"][beak]["layers"][p] = _layers(svg, m, lambda g, part: part == "beak", factor)
+    group_of, singles = {}, set()
+    for gi, g in enumerate(curated["groups"]):
+        group = {"id": g["id"], "label": g["label"], "multi": g["multi"], "options": []}
+        if not g["multi"]:
+            singles.add(g["id"])
+        for oi, oid in enumerate(g["options"]):
+            o = by_id[oid]
+            group_of[oid] = g["id"]
+            svg, m = _render_on(canvas, oid, {"add": [o["add"]]}, base, lib, pals)
+            prop = o["add"]["prop"]
+            layers = _layers(svg, m, lambda gid, part, prop=prop: part == prop, factor, r=(gi + 1) * 100 + oi)
+            group["options"].append({"id": oid, "label": curated["labels"][oid], "add": o["add"], "layers": layers})
+        cat["groups"].append(group)
+    cat["starts"], cat["excluded"] = _starts(variants, cat["palettes"], cat["faces"], cat["beaks"], keys,
+                                             group_of, singles, base, lib, pals)
     return cat
 
 
-def compose(cat: dict, palette: str, face: str, beak: str, picks: dict) -> tuple[str, dict]:
-    """The stacked SVG and the variant spec for one set of choices (what the page does)."""
-    layers = list(cat["palettes"][palette]["layers"])
-    layers += cat["faces"][face]["layers"][palette] + cat["beaks"][beak]["layers"][palette]
-    spec = copy.deepcopy(cat["palettes"][palette]["spec"])
-    swap = {**spec.get("swap", {}), **cat["faces"][face]["swap"], **cat["beaks"][beak]["swap"]}
+def compose(cat: dict, sel: dict) -> tuple[str, dict]:
+    """The stacked SVG and the variant spec for one set of choices (what the page does).
+    sel: {palette, face, beak, picks: {group id: [option ids]}}. Order of picks does not matter."""
+    p = sel["palette"]
+    layers = list(cat["palettes"][p]["layers"]) + cat["faces"][sel["face"]]["layers"][p] + cat["beaks"][sel["beak"]]["layers"][p]
+    spec = copy.deepcopy(cat["palettes"][p]["spec"])
+    swap = {**spec.get("swap", {}), **cat["faces"][sel["face"]]["swap"], **cat["beaks"][sel["beak"]]["swap"]}
     if swap:
         spec["swap"] = swap
     adds = []
-    for rank, slot in enumerate(SLOTS):
-        oid = picks.get(slot)
-        if not oid:
-            continue
-        o = next(o for o in cat["slots"][slot] if o["id"] == oid)
-        layers += [dict(l, z=l["z"] + 0.1 * rank) for l in o["layers"]]
-        adds.append(copy.deepcopy(o["add"]))
+    for g in cat["groups"]:
+        chosen = set(sel.get("picks", {}).get(g["id"], []))
+        for o in g["options"]:
+            if o["id"] in chosen:
+                layers += o["layers"]
+                adds.append(copy.deepcopy(o["add"]))
     if adds:
         spec["add"] = adds
-    body = "".join(f'<g id="{l["id"]}">{l["svg"]}</g>' for l in sorted(layers, key=lambda l: l["z"]))
-    return HEAD + body + "</svg>\n", spec
+    order = sorted(range(len(layers)), key=lambda i: (layers[i]["z"], layers[i]["r"], i))
+    body = "".join(f'<g id="{layers[i]["id"]}">{layers[i]["svg"]}</g>' for i in order)
+    return cat["head"] + body + "</svg>\n", spec

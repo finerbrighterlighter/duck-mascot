@@ -1,6 +1,8 @@
-"""Duck builder export: layers on one shared canvas, a catalog, and specs the kit can render."""
+"""Duck builder export: layers on one shared canvas, curated groups, Start ducks, page parity."""
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -17,37 +19,52 @@ BASE = load_model(ROOT / "model" / "duck.json")
 PALS = load_palettes(ROOT / "model" / "palettes.json")
 LIB = json.loads((ROOT / "model" / "parts_lib.json").read_text())
 VARIANTS = json.loads((ROOT / "model" / "variants.json").read_text())
+CURATED = json.loads((ROOT / "model" / "builder.json").read_text())
 
 
 @pytest.fixture(scope="module")
 def cat():
-    return build_catalog(BASE, LIB, PALS, VARIANTS)
+    return build_catalog(BASE, LIB, PALS, VARIANTS, CURATED)
+
+
+def _all_layers(cat):
+    for p in cat["palettes"].values():
+        yield from p["layers"]
+    for f in list(cat["faces"].values()) + list(cat["beaks"].values()):
+        for ls in f["layers"].values():
+            yield from ls
+    for g in cat["groups"]:
+        for o in g["options"]:
+            yield from o["layers"]
 
 
 def test_catalog_shape(cat):
-    assert cat["canvas"]["viewBox"] == "0 0 512 512"
-    assert {"duck", "navy", "mallard", "white"} <= set(cat["palettes"])
-    assert {"open", "blink", "happy", "wink", "love"} <= set(cat["faces"])
-    assert set(cat["beaks"]) == {"closed", "open"}
-    assert set(cat["slots"]) == {"head", "body", "ground"}
-    heads = {o["id"] for o in cat["slots"]["head"]}
-    grounds = {o["id"] for o in cat["slots"]["ground"]}
-    assert "santa_hat" in heads and "gaung_baung" in heads and "myanmar_flag" in grounds
-    for slot in cat["slots"].values():
-        for o in slot:
-            assert o["layers"] and all("z" in l and l["svg"].startswith("<") for l in o["layers"]), o["id"]
+    assert cat["canvas"]["viewBox"] == "0 0 512 512" and cat["head"].startswith("<svg")
+    assert [g["id"] for g in cat["groups"]] == [g["id"] for g in CURATED["groups"]]
+    assert cat["palettes"]["duck"]["label"] == "Classic" and cat["faces"]["happy"]["label"] == "Happy"
 
 
-def _spec_and_svg(cat, palette, face, beak, picks):
-    svg, spec = compose(cat, palette, face, beak, picks)
-    return svg, spec
+def test_every_option_is_curated(cat):
+    listed = {o for g in CURATED["groups"] for o in g["options"]}
+    built = {o["id"] for g in cat["groups"] for o in g["options"]}
+    assert built == listed, ("not curated", built - listed, "curated but gone", listed - built)
+    for g in cat["groups"]:
+        for o in g["options"]:
+            assert o["label"] == CURATED["labels"][o["id"]] and o["layers"], o["id"]
+
+
+def test_every_layer_has_a_box_and_an_offset(cat):
+    for l in _all_layers(cat):
+        x0, y0, x1, y1 = l["box"]
+        assert 0 <= x0 <= x1 <= 512 and 0 <= y0 <= y1 <= 512, l["id"]
+        assert len(l["o"]) == 2
+        assert ' id="' not in l["svg"]  # tiles reuse the markup: no ids inside a layer
 
 
 def _kit_render(cat, spec):
     v = apply_variant("x", spec, BASE, LIB, PALS, fit=False)
-    m = v.model
-    m.unit, m.origin_px = cat["canvas"]["unit"], tuple(cat["canvas"]["origin"])
-    return render(m, palette_tones(v.palette))
+    v.model.unit, v.model.origin_px = cat["canvas"]["unit"], tuple(cat["canvas"]["origin"])
+    return render(v.model, palette_tones(v.palette))
 
 
 def _compare(a, b):
@@ -59,62 +76,62 @@ def _compare(a, b):
     return iou, col
 
 
-@pytest.mark.parametrize("palette, face, beak, picks", [
-    ("duck", "open", "closed", {}),
-    ("navy", "happy", "closed", {"head": "santa_hat"}),
-    ("mallard", "wink", "open", {"ground": "norway_flag"}),
-    ("white", "love", "closed", {"head": "headphones", "body": "book"}),
-    ("duck", "open", "closed", {"head": "gaung_baung", "ground": "myanmar_flag"}),
-])
-def test_layered_duck_matches_the_kit(cat, palette, face, beak, picks):
-    svg, spec = _spec_and_svg(cat, palette, face, beak, picks)
-    iou, col = _compare(raster(svg, 384), raster(_kit_render(cat, spec), 384))
-    assert iou >= 0.97 and col >= 0.97, (palette, face, picks, iou, col)
+def test_start_ducks_rebuild_their_variant(cat):
+    assert len(cat["starts"]) >= 60
+    bad = []
+    for s in cat["starts"]:
+        svg, _ = compose(cat, s["sel"])
+        iou, col = _compare(raster(svg, 256), raster(_kit_render(cat, VARIANTS[s["variant"]]), 256))
+        if iou < 0.97 or col < 0.97:
+            bad.append((s["variant"], round(iou, 3), round(col, 3)))
+    assert not bad, bad
 
 
-def test_spec_is_a_valid_variant(cat):
-    _, spec = compose(cat, "gold", "blink", "open", {"head": "grad_cap", "body": "coffee", "ground": "suitcase"})
-    json.dumps(spec)
-    apply_variant("x", spec, BASE, LIB, PALS)  # raises on a bad spec
+def test_left_out_variants_are_listed(cat):
+    named = {s["variant"] for s in cat["starts"]} | set(cat["excluded"])
+    assert named == set(VARIANTS)
+    for v in ("family", "sitting", "imputation", "exploded", "blueprint"):
+        assert v in cat["excluded"]
+    for v in ("burmese", "thai", "halloween", "data-engineer", "dentist", "thingyan", "lab"):
+        assert v not in cat["excluded"], v
 
 
-def test_every_option_composes(cat):
-    for slot, opts in cat["slots"].items():
-        for o in opts:
-            svg, spec = compose(cat, "duck", "open", "closed", {slot: o["id"]})
-            assert svg.startswith("<svg") and re.search(r"<polygon", svg), o["id"]
+def test_spec_from_choices_is_a_valid_variant(cat):
+    sel = {"palette": "gold", "face": "blink", "beak": "open",
+           "picks": {"hat": ["grad_cap"], "holding": ["coffee"], "ground": ["suitcase", "laptop"]}}
+    svg, spec = compose(cat, sel)
+    apply_variant("x", spec, BASE, LIB, PALS)
+    iou, col = _compare(raster(svg, 256), raster(_kit_render(cat, spec), 256))
+    assert iou >= 0.97 and col >= 0.97
 
 
-def test_catalog_size(cat):
-    assert len(json.dumps(cat).encode()) < 600 * 1024
+def test_two_ground_items_stack_the_same_in_any_tap_order(cat):
+    a, _ = compose(cat, {"palette": "duck", "face": "open", "beak": "closed", "picks": {"ground": ["database", "book_stack"]}})
+    b, _ = compose(cat, {"palette": "duck", "face": "open", "beak": "closed", "picks": {"ground": ["book_stack", "database"]}})
+    assert a == b
 
 
 def test_option_layers_keep_their_draw_order(cat):
-    # the pieces of one prop must stack in the order the kit draws them
-    for slot in cat["slots"].values():
-        for o in slot:
+    for g in cat["groups"]:
+        for o in g["options"]:
             zs = [l["z"] for l in o["layers"]]
-            assert zs == sorted(zs), (o["id"], [(l["id"], l["z"]) for l in o["layers"]])
+            assert zs == sorted(zs), o["id"]
 
 
 def test_page_compose_matches_python(cat, tmp_path):
-    import shutil
-    import subprocess
     node = shutil.which("node") or str(Path.home() / ".config/nvm/versions/node/v25.9.0/bin/node")
     if not Path(node).exists():
         pytest.skip("node not installed")
-    sel = {"palette": "mallard", "face": "happy", "beak": "open", "head": "santa_hat", "body": "book", "ground": "norway_flag"}
+    sel = {"palette": "mallard", "face": "happy", "beak": "open",
+           "picks": {"hat": ["santa_hat"], "holding": ["book"], "ground": ["house", "can"], "flag": ["norway_flag"]}}
     (tmp_path / "cat.json").write_text(json.dumps(cat))
     js = (f'const {{compose}} = require({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))});'
           f'const cat = require({json.dumps(str(tmp_path / "cat.json"))});'
           f'process.stdout.write(JSON.stringify(compose(cat, {json.dumps(sel)})));')
     out = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
-    svg, spec = compose(cat, sel["palette"], sel["face"], sel["beak"], {k: sel[k] for k in ("head", "body", "ground")})
+    svg, spec = compose(cat, sel)
     assert out["svg"] == svg and out["spec"] == spec
 
 
-def test_labels_are_unique_and_short(cat):
-    for slot, opts in cat["slots"].items():
-        labels = [o["label"] for o in opts]
-        assert len(labels) == len(set(labels)), slot
-        assert "book (book)" not in labels and "santa hat" in labels + [o["label"] for o in cat["slots"]["head"]]
+def test_catalog_size(cat):
+    assert len(json.dumps(cat, separators=(",", ":")).encode()) < 600 * 1024

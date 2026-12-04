@@ -311,12 +311,14 @@ Paths are relative to `out/`. `scroll` and `scrollJson` appear for the base duck
 
 ## Duck builder
 
-`out/builder/` is a static page that builds a duck from parts: colour, face, beak, and one option each for head, body and ground. It shows the duck live, downloads SVG and PNG, and copies a share link and the variant spec. Paste the spec into `model/variants.json` to make the duck a real variant.
+`out/builder/` is a static page that builds a duck from parts. The duck stays on screen; the parts sit in tabs: Start (every kit duck the builder can express), Colour, Face (expression, open beak, face left), Hat, Eyes, Neck, Outfit, Holding, Ground, Flag and Extras. Each tile shows the option on your current duck. Undo and redo (Ctrl+Z, Ctrl+Shift+Z), Random and Remove items help you try things. Downloads give SVG or PNG (transparent, or with the stage background). More gives a share link and "Save as a kit variant", a line for `model/variants.json`.
 
 | File | Content |
 |---|---|
-| `catalog.json` | Every layer, pre-rendered on one shared canvas, with its draw order (`z`) |
-| `index.html`, `builder.js`, `builder.css` | The page (no framework). `compose()` in `builder.js` matches `duckgen/builder.py` |
+| `catalog.json` | Every layer on one shared canvas, with its draw order (`z`, `r`), box and explode offset; the groups; the Start ducks and the variants left out |
+| `index.html`, `builder.js`, `builder.css`, `fonts/` | The page (no framework; Atkinson Hyperlegible Next, OFL). `compose()` in `builder.js` matches `duckgen/builder.py` |
 | `_headers` | Strict content security policy for static hosting |
 
-The options come from the variants: every prop that a variant adds becomes an option, with that variant's colours. Wings and the tucked feet are not options, because the duck's own palette colours them. Tests check that a layered duck matches the kit's own render of the same spec, and that the page and the kit compose the same SVG.
+`model/builder.json` holds the groups, their order and the option labels. A new prop needs a label and a group there, or the build stops and names it. Hat, Eyes, Neck, Holding and Flag take one item; Outfit, Ground and Extras take several. The stack never depends on the order of taps.
+
+Tests check that every Start duck rebuilds its own variant, that a layered duck matches the kit's render of its spec, and that the page and the kit compose the same SVG.

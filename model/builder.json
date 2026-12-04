@@ -1,0 +1,219 @@
+{
+ "groups": [
+  {
+   "id": "hat",
+   "label": "Hat",
+   "multi": false,
+   "options": [
+    "santa_hat",
+    "party_hat",
+    "beanie",
+    "crown",
+    "grad_cap",
+    "hard_hat",
+    "cap",
+    "headband",
+    "gaung_baung",
+    "viking_helmet",
+    "witch_hat",
+    "head_mirror"
+   ]
+  },
+  {
+   "id": "eyes",
+   "label": "Eyes",
+   "multi": false,
+   "options": [
+    "sunglasses",
+    "glasses",
+    "goggles",
+    "face_mask",
+    "magnifier"
+   ]
+  },
+  {
+   "id": "neck",
+   "label": "Neck",
+   "multi": false,
+   "options": [
+    "headphones",
+    "scarf",
+    "stethoscope",
+    "badge",
+    "garland"
+   ]
+  },
+  {
+   "id": "outfit",
+   "label": "Outfit",
+   "multi": true,
+   "options": [
+    "lab_coat",
+    "longyi",
+    "badge_card",
+    "rosette_side",
+    "bandage"
+   ]
+  },
+  {
+   "id": "holding",
+   "label": "Holding",
+   "multi": false,
+   "options": [
+    "book",
+    "journal",
+    "notebook",
+    "coffee",
+    "coffee_big",
+    "camera",
+    "popcorn",
+    "diploma",
+    "clipboard_epi",
+    "clipboard_bell",
+    "flask",
+    "red_pen",
+    "water_gun"
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "multi": true,
+   "options": [
+    "laptop",
+    "laptop_code",
+    "can",
+    "suitcase",
+    "database",
+    "book_stack",
+    "book_cart",
+    "phd_pile",
+    "mop_bucket",
+    "lectern",
+    "toothbrush",
+    "molar",
+    "pumpkin",
+    "house",
+    "water_ring"
+   ]
+  },
+  {
+   "id": "flag",
+   "label": "Flag",
+   "multi": false,
+   "options": [
+    "myanmar_flag",
+    "myanmar_flag_old",
+    "thai_flag",
+    "norway_flag",
+    "ghana_flag"
+   ]
+  },
+  {
+   "id": "extras",
+   "label": "Extras",
+   "multi": true,
+   "options": [
+    "thanaka",
+    "padauk",
+    "zzz",
+    "water",
+    "blood_drop"
+   ]
+  }
+ ],
+ "labels": {
+  "santa_hat": "Santa hat",
+  "party_hat": "Party hat",
+  "beanie": "Beanie",
+  "crown": "Crown",
+  "grad_cap": "Graduation cap",
+  "hard_hat": "Hard hat",
+  "cap": "Cap",
+  "headband": "Headband",
+  "gaung_baung": "Gaung baung",
+  "viking_helmet": "Viking helmet",
+  "witch_hat": "Witch hat",
+  "head_mirror": "Head mirror",
+  "sunglasses": "Sunglasses",
+  "glasses": "Glasses",
+  "goggles": "Lab goggles",
+  "face_mask": "Face mask",
+  "magnifier": "Magnifying glass",
+  "headphones": "Headphones",
+  "scarf": "Scarf",
+  "stethoscope": "Stethoscope",
+  "badge": "Lanyard",
+  "garland": "Jasmine garland",
+  "lab_coat": "Lab coat",
+  "longyi": "Longyi",
+  "badge_card": "Name badge",
+  "rosette_side": "Rosette",
+  "bandage": "Plaster",
+  "book": "Book",
+  "journal": "Journal",
+  "notebook": "Notebook and pencil",
+  "coffee": "Coffee",
+  "coffee_big": "Big coffee",
+  "camera": "Camera",
+  "popcorn": "Popcorn",
+  "diploma": "Diploma",
+  "clipboard_epi": "Epidemic curve",
+  "clipboard_bell": "Bell curve",
+  "flask": "Flask",
+  "red_pen": "Red pen",
+  "water_gun": "Water gun",
+  "laptop": "Laptop",
+  "laptop_code": "Laptop with code",
+  "can": "Energy drink",
+  "suitcase": "Suitcase",
+  "database": "Database",
+  "book_stack": "Stack of books",
+  "book_cart": "Book cart",
+  "phd_pile": "Papers and coffee",
+  "mop_bucket": "Mop and bucket",
+  "lectern": "Lectern",
+  "toothbrush": "Toothbrush",
+  "molar": "Molar",
+  "pumpkin": "Pumpkin",
+  "house": "House",
+  "water_ring": "Pond",
+  "myanmar_flag": "Myanmar flag",
+  "myanmar_flag_old": "Myanmar flag (former)",
+  "thai_flag": "Thai flag",
+  "norway_flag": "Norway flag",
+  "ghana_flag": "Ghana flag",
+  "thanaka": "Thanaka",
+  "padauk": "Padauk flowers",
+  "zzz": "Sleeping zzz",
+  "water": "Water drops",
+  "blood_drop": "Blood drop"
+ },
+ "faces": {
+  "open": "Plain",
+  "blink": "Blink",
+  "wink": "Wink",
+  "happy": "Happy",
+  "wide": "Wide",
+  "tired": "Tired",
+  "love": "Love",
+  "thinking": "Thinking",
+  "sad": "Sad",
+  "angry": "Angry",
+  "dizzy": "Dizzy"
+ },
+ "palettes": {
+  "duck": "Classic",
+  "station": "Station",
+  "navy": "Navy",
+  "red": "Red",
+  "ink": "Ink",
+  "night": "Night",
+  "pastel": "Pastel",
+  "white": "White",
+  "mallard": "Mallard",
+  "gold": "Gold",
+  "mint": "Mint",
+  "invert": "Invert"
+ }
+}
