@@ -1,0 +1,40 @@
+# duck-mascot invert
+newmtl c_003c67
+Kd 0.0000 0.2353 0.4039
+illum 1
+newmtl c_0040ff
+Kd 0.0000 0.2510 1.0000
+illum 1
+newmtl c_004673
+Kd 0.0000 0.2745 0.4510
+illum 1
+newmtl c_0046db
+Kd 0.0000 0.2745 0.8588
+illum 1
+newmtl c_0049b8
+Kd 0.0000 0.2863 0.7216
+illum 1
+newmtl c_006888
+Kd 0.0000 0.4078 0.5333
+illum 1
+newmtl c_0091c3
+Kd 0.0000 0.5686 0.7647
+illum 1
+newmtl c_0098ff
+Kd 0.0000 0.5961 1.0000
+illum 1
+newmtl c_0480a8
+Kd 0.0157 0.5020 0.6588
+illum 1
+newmtl c_1847ff
+Kd 0.0941 0.2784 1.0000
+illum 1
+newmtl c_61a9ff
+Kd 0.3804 0.6627 1.0000
+illum 1
+newmtl c_cccccc
+Kd 0.8000 0.8000 0.8000
+illum 1
+newmtl c_f9f9f9
+Kd 0.9765 0.9765 0.9765
+illum 1

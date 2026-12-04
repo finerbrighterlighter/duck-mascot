@@ -1,0 +1,53 @@
+{
+ "viewBox": [
+  -183.1,
+  -269.8,
+  980.6,
+  980.6
+ ],
+ "parts": {
+  "shadow": {
+   "dx": 0.0,
+   "dy": 277.7
+  },
+  "foot_r": {
+   "dx": 57.3,
+   "dy": 112.4
+  },
+  "foot_l": {
+   "dx": -57.3,
+   "dy": 178.5
+  },
+  "body": {
+   "dx": 0.0,
+   "dy": 0.0
+  },
+  "tail": {
+   "dx": -126.0,
+   "dy": -324.0
+  },
+  "head": {
+   "dx": 80.2,
+   "dy": -178.5
+  },
+  "beak": {
+   "dx": 229.1,
+   "dy": -92.6
+  },
+  "eye_l": {
+   "dx": 171.8,
+   "dy": -125.6
+  },
+  "eye_r": {
+   "dx": 171.8,
+   "dy": -125.6
+  }
+ },
+ "lineColours": {
+  "blueprint": "#00205b",
+  "blueprint-white": "#ffffff",
+  "blueprint-yellow": "#ffdc00",
+  "blueprint-red": "#ba0c2f",
+  "blueprint-ink": "#6e6e6e"
+ }
+}

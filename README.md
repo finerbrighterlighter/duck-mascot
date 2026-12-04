@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and every variant: SVG, PNG, ICO, a favicon set, scroll-animation SVGs and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 58 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -45,6 +45,8 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | `out/ico/<variant>.ico` | One ICO per variant: 16, 32, 48 and 256 px |
 | `out/favicon/` | `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, all from the master |
 | `out/anim/<variant>-scroll.svg` + `.json` | Scroll-animation SVG per animatable variant (see below) |
+| `out/3d/<variant>.obj` + `.mtl`, `.stl` | 3D model per animatable variant: coloured OBJ, solid STL for printing. Y up, 1 unit = 1 mm (the master is about 41 mm tall) |
+| `out/views/<variant>-{front,side,top}.svg` | Orthographic views per animatable variant, at one shared scale |
 | `out/index.html` | Contact sheet: every variant on white, grey, navy and black |
 
 ## Variants and use cases
@@ -58,25 +60,47 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | | `ink` | Greyscale: print, e-ink screens, disabled states |
 | | `night` | Dark backgrounds |
 | | `pastel` | Soft, personal pages |
+| | `white` | A white farm duck |
+| | `mallard` | A mallard: green head, grey-brown body |
+| | `gold` | Awards, trophies |
+| | `mint`, `invert` | Playful colour swaps |
 | Deconstruction | `exploded` | "How it is made": colophon, credits |
 | | `blueprint`, `-white`, `-yellow`, `-red`, `-ink` | Line drawings: docs, plans, under-construction pages. Pick a line colour that contrasts with the background |
 | | `parts-sheet` | Labelled parts, for documentation |
 | Expressions | `blink` | Idle frame |
 | | `quack` | 404 pages, easter eggs |
 | | `sleep` | Offline, maintenance, empty states |
+| | `wink`, `happy`, `love` | Thanks, success, favourites |
+| | `surprised`, `thinking` | New things, loading, questions |
+| | `dizzy`, `sad`, `angry` | Errors, failed actions, warnings |
 | Props | `headphones` | Music, "now playing" |
 | | `book` | Reading |
 | | `suitcase` | Travel, "next stop" |
 | | `grad-cap` | Papers, academic work |
 | | `party-hat` | Celebrations, launches |
+| | `sunglasses`, `coffee`, `laptop` | Holidays, breaks, work |
+| | `beanie`, `scarf`, `winter`, `crown` | Cold weather, winners |
+| Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
+| | `burmese-longyi` | Myanmar, full outfit with a longyi |
+| | `thai` | Thailand: jasmine garland (phuang malai) |
+| | `thai-flag` | Thailand: the Thai flag |
+| | `norway` | Norway: the Norwegian flag |
+| | `norway-winter` | Norway in winter: hat, scarf and flag |
+| | `viking` | Norway, for fun |
+| Seasons | `thingyan` | Myanmar water festival (April): padauk flowers and water |
+| | `songkran` | Thai water festival (April): water gun and sunglasses |
+| | `syttende-mai` | Norway's Constitution Day (17 May): flag and rosette |
+| | `santa`, `halloween` | Year-end holidays, Halloween |
 | Poses | `left` | Faces left, for a placement at the right edge (the light stays on the right) |
 | | `chonk` | Fun filler |
+| | `bust` | Head only: avatars and 16 px icons, where the full duck is too small |
+| | `tall`, `pancake` | Stretched and squashed, for fun |
 
 As a 16 px browser-tab icon, the master and the colour variants read well. Props and expressions need 32 px or more. The deconstruction variants suit large sizes only.
 
 ## Scroll duck
 
-`out/anim/<variant>-scroll.svg` exists for every filled variant that is not itself a deconstruction (17 files). Each one is made to be inlined in a page.
+`out/anim/<variant>-scroll.svg` exists for every filled variant that is not itself a deconstruction (52 files). Each one is made to be inlined in a page.
 
 ![Scroll frames: assembled, half, exploded, then blueprint lines](out/anim-frames.png)
 
@@ -153,20 +177,22 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 
 ## Tests
 
-`pytest -q` runs about 160 tests, among them:
+`pytest -q` runs about 350 tests, among them:
 
 - The master matches the reference PNG (silhouette and colour).
 - No seams on dark backgrounds, no hairline gaps between parts.
 - Depth order, mirror, explode and prop combinations sort without a cycle.
 - Every palette keeps the light on the right.
 - Every scroll SVG matches its assembled and its exploded variant, and never clips.
+- Every variant renders inside the canvas; every prop touches its anchor part or stands on the ground.
+- The OBJ and STL files are closed solids with outward normals, Y up.
 - The build is deterministic: the same model gives byte-identical SVG files.
 
 ## Layout
 
 ```
 duck-mascot/
-├── duckgen/      generator: model, geometry, colour, sort, render, ops, anim, raster, sheet
+├── duckgen/      generator: model, geometry, colour, sort, render, ops, anim, views, export3d, raster, sheet
 ├── model/        duck, palettes, parts library, variants (JSON)
 ├── reference/    the reference PNG the master is fitted to
 ├── tests/        pytest
@@ -182,3 +208,9 @@ duck-mascot/
 | Artwork: `model/`, `reference/`, `out/` | CC BY 4.0, see `LICENSE-ART` |
 
 You can reuse the duck and make new variants. For the artwork, give credit: "Duck mascot by Htun Teza, CC BY 4.0", with a link to this repository.
+
+## 3D and views
+
+`out/3d/` holds each animatable variant as a 3D model. The OBJ keeps the low-poly colours (one material per tone). The STL holds closed boxes for a 3D printer. Thin painted details (eyes, flags, thanaka) are in the OBJ only. Some parts float on purpose (the tail, the water drops, the "zzz"), so a print needs supports or a small bridge for them.
+
+`out/views/` shows each animatable variant from the front (the beak side), the side and the top, at one scale per variant. Put the three next to the isometric duck for a character sheet.

@@ -1,0 +1,33 @@
+{
+ "viewBox": [
+  144.7,
+  -174.9,
+  512.0,
+  512.0
+ ],
+ "parts": {
+  "head": {
+   "dx": 60.6,
+   "dy": -135.0
+  },
+  "beak": {
+   "dx": 173.2,
+   "dy": -70.0
+  },
+  "eye_l": {
+   "dx": 129.9,
+   "dy": -95.0
+  },
+  "eye_r": {
+   "dx": 129.9,
+   "dy": -95.0
+  }
+ },
+ "lineColours": {
+  "blueprint": "#00205b",
+  "blueprint-white": "#ffffff",
+  "blueprint-yellow": "#ffdc00",
+  "blueprint-red": "#ba0c2f",
+  "blueprint-ink": "#6e6e6e"
+ }
+}

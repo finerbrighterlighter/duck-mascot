@@ -1,0 +1,52 @@
+# duck-mascot red
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_333232
+Kd 0.2000 0.1961 0.1961
+illum 1
+newmtl c_9a1150
+Kd 0.6039 0.0667 0.3137
+illum 1
+newmtl c_ae145f
+Kd 0.6824 0.0784 0.3725
+illum 1
+newmtl c_c16700
+Kd 0.7569 0.4039 0.0000
+illum 1
+newmtl c_c28700
+Kd 0.7608 0.5294 0.0000
+illum 1
+newmtl c_d4184b
+Kd 0.8314 0.0941 0.2941
+illum 1
+newmtl c_e31a42
+Kd 0.8902 0.1020 0.2588
+illum 1
+newmtl c_e8334a
+Kd 0.9098 0.2000 0.2902
+illum 1
+newmtl c_ea424f
+Kd 0.9176 0.2588 0.3098
+illum 1
+newmtl c_eb8105
+Kd 0.9216 0.5059 0.0196
+illum 1
+newmtl c_eba605
+Kd 0.9216 0.6510 0.0196
+illum 1
+newmtl c_feff3b
+Kd 0.9961 1.0000 0.2314
+illum 1
+newmtl c_ff9714
+Kd 1.0000 0.5922 0.0784
+illum 1
+newmtl c_ffb300
+Kd 1.0000 0.7020 0.0000
+illum 1
+newmtl c_ffc01e
+Kd 1.0000 0.7529 0.1176
+illum 1
+newmtl c_ffdc00
+Kd 1.0000 0.8627 0.0000
+illum 1

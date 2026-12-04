@@ -116,3 +116,13 @@ def test_build_writes_scroll_duck(built):
     meta = json.loads((built / "anim" / "duck-scroll.json").read_text())
     assert svg.startswith("<svg ") and 'id="dk-head"' in svg
     assert set(meta) == {"viewBox", "parts", "lineColours"}
+
+
+def test_build_writes_3d_and_views(built):
+    from duckgen.anim import animatable
+    names = animatable(json.loads((ROOT / "model" / "variants.json").read_text()))
+    for v in names:
+        for ext in ("obj", "mtl", "stl"):
+            assert (built / "3d" / f"{v}.{ext}").stat().st_size > 0, (v, ext)
+        for view in ("front", "side", "top"):
+            assert (built / "views" / f"{v}-{view}.svg").read_text().startswith("<svg "), (v, view)

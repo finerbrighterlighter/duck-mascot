@@ -9,7 +9,9 @@ from pathlib import Path
 
 from .anim import animatable, scroll_svg
 from .colour import load_palettes, palette_tones
+from .export3d import to_obj, to_stl
 from .model import load_model
+from .views import VIEWS, render_view
 from .ops import VariantError, apply_variant
 from .sort import CycleError
 from .raster import rasterize, write_ico
@@ -78,6 +80,17 @@ def build(out: Path, variants_path: Path) -> None:
             anim_svg, anim_meta = scroll_svg(name, base, lib, pals, variants)
             (out / "anim" / f"{name}-scroll.svg").write_text(anim_svg)
             (out / "anim" / f"{name}-scroll.json").write_text(json.dumps(anim_meta, indent=1) + "\n")
+    (out / "3d").mkdir(parents=True, exist_ok=True)
+    (out / "views").mkdir(parents=True, exist_ok=True)
+    for name in animatable(variants):
+        v = apply_variant(name, variants[name], base, lib, pals, fit=False)
+        tones = palette_tones(v.palette)
+        obj, mtl = to_obj(v.model, tones, name)
+        (out / "3d" / f"{name}.obj").write_text(obj)
+        (out / "3d" / f"{name}.mtl").write_text(mtl)
+        (out / "3d" / f"{name}.stl").write_bytes(to_stl(v.model))
+        for view in VIEWS:
+            (out / "views" / f"{name}-{view}.svg").write_text(render_view(v.model, tones, view))
     (out / "index.html").write_text(contact_sheet(list(svgs)))
 
 

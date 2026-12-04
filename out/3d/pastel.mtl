@@ -1,0 +1,52 @@
+# duck-mascot pastel
+newmtl c_4a4a4a
+Kd 0.2902 0.2902 0.2902
+illum 1
+newmtl c_7a7a7a
+Kd 0.4784 0.4784 0.4784
+illum 1
+newmtl c_ef1200
+Kd 0.9373 0.0706 0.0000
+illum 1
+newmtl c_fb6053
+Kd 0.9843 0.3765 0.3255
+illum 1
+newmtl c_fc7c61
+Kd 0.9882 0.4863 0.3804
+illum 1
+newmtl c_fe2b00
+Kd 0.9961 0.1686 0.0000
+illum 1
+newmtl c_ff6b03
+Kd 1.0000 0.4196 0.0118
+illum 1
+newmtl c_ff8375
+Kd 1.0000 0.5137 0.4588
+illum 1
+newmtl c_ff924b
+Kd 1.0000 0.5725 0.2941
+illum 1
+newmtl c_ff9c85
+Kd 1.0000 0.6118 0.5216
+illum 1
+newmtl c_ff9f80
+Kd 1.0000 0.6235 0.5020
+illum 1
+newmtl c_ffb894
+Kd 1.0000 0.7216 0.5804
+illum 1
+newmtl c_ffc46a
+Kd 1.0000 0.7686 0.4157
+illum 1
+newmtl c_ffd782
+Kd 1.0000 0.8431 0.5098
+illum 1
+newmtl c_ffd9b5
+Kd 1.0000 0.8510 0.7098
+illum 1
+newmtl c_ffe8a3
+Kd 1.0000 0.9098 0.6392
+illum 1
+newmtl c_fff3c3
+Kd 1.0000 0.9529 0.7647
+illum 1
