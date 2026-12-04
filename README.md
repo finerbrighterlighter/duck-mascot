@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 77 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 82 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -114,12 +114,17 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | | `chonk` | Fun filler |
 | | `bust` | Head only: avatars and 16 px icons, where the full duck is too small |
 | | `tall`, `pancake` | Stretched and squashed, for fun |
+| | `swimming` | Water: the duck on the pond |
+| | `flying` | Sky: wings spread, feet tucked |
+| | `sceptic` | Sceptical questions: magnifying glass, one eye narrowed |
+| | `counterfactual` | Causality: the duck and its grey counterfactual twin |
+| | `family` | A duck with two ducklings: family, teams, groups |
 
 As a 16 px browser-tab icon, the master and the colour variants read well. Props and expressions need 32 px or more. The deconstruction variants suit large sizes only.
 
 ## Scroll duck
 
-`out/anim/<variant>-scroll.svg` exists for the base ducks only: filled variants with no props and no explode (27 files: the master, the colours, the expressions and the poses). Each one is made to be inlined in a page.
+`out/anim/<variant>-scroll.svg` exists for the base ducks only: filled variants with no props and no explode (one duck, no props, no copies; the master, the colours, the expressions and the single-duck poses). Each one is made to be inlined in a page.
 
 ![Scroll frames: assembled, half, exploded, then blueprint lines](out/anim-frames.png)
 
@@ -173,6 +178,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `swap` | Replace a part with a swap part from `parts_lib.json` |
 | `add` | Attach a prop at an anchor: `[{"prop": "party_hat", "at": "head.top"}]`. A prop moves with its anchor part when the duck explodes |
 | `scale` | Stretch one part or the whole duck (`"*"`) along `x`, `y` or `z`. The factor must be > 0. A factor above 1 also makes the explode distances longer by the same factor, so the parts of a bigger duck still clear each other |
+| `copies` | Add copies of the whole duck: `[{"offset": [x, y, z], "scale": 0.5, "palette": "ink"}]`. Each copy clones the duck as it is after `swap` and `add`, never an earlier copy. Its part ids end in `~1`, `~2` |
 | `mirror` | Face left. The light stays on the right |
 | `explode` | Move each part along its explode vector, times this number |
 | `hide`, `only` | Remove parts, or keep only the listed parts |
@@ -276,7 +282,7 @@ Every filled variant also comes as a blueprint line drawing, props included. The
 | `out/svg/blueprint/` | navy `#00205b` | yellow, white and grey backgrounds |
 | `out/svg/blueprint-yellow/` | site yellow `#ffdc00` | navy backgrounds |
 
-The lines follow the blueprint variants: 2 px face outlines, 1 px dashed face diagonals (faces under 600 px² get none), 1.5 px outlines for flat details. The background is transparent. Each file is at most about 5.5 KB. The master touches the top and bottom of the canvas, so half a line width falls outside there.
+The lines follow the blueprint variants: 2 px face outlines, 1 px dashed face diagonals (faces under 900 px² get none), 1.5 px outlines for flat details. The background is transparent. Each file is at most about 5.5 KB (6 KB for scenes with several ducks: `family`, `counterfactual`). The master touches the top and bottom of the canvas, so half a line width falls outside there.
 
 `out/manifest.json` lists every variant:
 

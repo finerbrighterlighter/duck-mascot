@@ -17,7 +17,7 @@ GROUPS = {
     "Places": ["burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
                "norway-winter", "viking"],
     "Seasons": ["thingyan", "songkran", "syttende-mai", "santa", "halloween"],
-    "Poses": ["left", "chonk", "bust", "tall", "pancake"],
+    "Poses": ["left", "chonk", "bust", "tall", "pancake", "swimming", "flying", "sceptic", "counterfactual", "family"],
 }
 BACKGROUNDS = ["#ffffff", "#f2f2f2", "#00205b", "#000000"]
 

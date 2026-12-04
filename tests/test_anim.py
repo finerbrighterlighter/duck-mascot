@@ -139,8 +139,9 @@ def test_animatable_list():
     # base ducks only: filled, not exploded, no accessories (props)
     got = animatable(VARIANTS)
     assert set(got) == {n for n, v in VARIANTS.items()
-                        if v.get("style", "fill") == "fill" and not v.get("explode") and not v.get("add")}
-    assert "duck" in got and "headphones" not in got and "burmese" not in got
+                        if v.get("style", "fill") == "fill" and not v.get("explode") and not v.get("add")
+                        and not v.get("copies")}
+    assert "duck" in got and "headphones" not in got and "burmese" not in got and "family" not in got
 
 
 def _states(name):

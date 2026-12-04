@@ -395,5 +395,29 @@
  "pancake": {
   "role": "Squashed, for fun",
   "tags": []
+ },
+ "swimming": {
+  "role": "Water: the duck on the pond",
+  "tags": []
+ },
+ "flying": {
+  "role": "Sky: the duck in flight",
+  "tags": []
+ },
+ "sceptic": {
+  "role": "Sceptical questions: magnifying glass, one eye narrowed",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "counterfactual": {
+  "role": "Causality: the duck and its counterfactual twin",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "family": {
+  "role": "A duck with two ducklings: family, teams, groups",
+  "tags": []
  }
 }

@@ -8,7 +8,7 @@ from .geometry import COS30
 from .render import screen_bounds
 from .model import Box, Flat, Model, ModelError, Part, parse_part
 
-OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "mirror", "scale", "style")
+OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "mirror", "scale", "style")
 STYLES = ("fill", "outline", "labels")
 
 
@@ -84,6 +84,32 @@ def _scale(model: Model, part: str, axis: int, f: float) -> Model:
         model.parts[n] = Part(n, boxes, [replace(fl, points=tuple(sc(q) for q in fl.points)) for fl in p.flats],
                               # a duck made bigger explodes further, so its parts still clear each other
                               tuple(e * max(f, 1.0) for e in p.explode), {k: sc(v) for k, v in p.anchors.items()})
+    return model
+
+
+def _copy_duck(model: Model, palette: dict, i: int, offset, k: float, pal: dict | None, names: list) -> Model:
+    """Add copy i of every part: scaled by k about the duck's foot point (centre x, y; lowest z),
+    then moved by offset. With a palette, the copy's roles become 'c<i>:<role>' in that palette."""
+    src = {n: model.parts[n] for n in names}
+    pts = [c for p in src.values() for b in p.boxes for c in (b.lo, b.hi)]
+    pts += [q for p in src.values() for f in p.flats for q in f.points]
+    pivot = ((min(p[0] for p in pts) + max(p[0] for p in pts)) / 2,
+             (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2, min(p[2] for p in pts))
+    move = lambda p: tuple(pv + (c - pv) * k + o for c, pv, o in zip(p, pivot, offset))  # noqa: E731
+
+    def role(r):
+        if pal is None:
+            return r
+        new = f"c{i}:{r}"
+        base = r.split(":")[-1]
+        palette[new] = copy.deepcopy(pal[base]) if base in pal else copy.deepcopy(palette[r])
+        return new
+
+    for name, p in src.items():
+        boxes = [Box(move(b.lo), tuple(s * k for s in b.size), role(b.role), b.diag) for b in p.boxes]
+        flats = [Flat(tuple(move(q) for q in f.points), role(f.role), f.tone) for f in p.flats]
+        model.parts[f"{name}~{i}"] = Part(f"{name}~{i}", boxes, flats, p.explode,
+                                          {a: move(v) for a, v in p.anchors.items()})
     return model
 
 
@@ -163,6 +189,20 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
     except ModelError as e:
         fail(str(e))
 
+    originals = list(model.parts)  # copies clone the duck as it is now, never an earlier copy
+    for i, c in enumerate(spec.get("copies", []), start=1):
+        if not isinstance(c, dict):
+            fail("copies must be a list of objects")
+        off = c.get("offset")
+        if not (isinstance(off, list) and len(off) == 3 and all(isinstance(v, (int, float)) for v in off)):
+            fail(f"copies[{i - 1}]: offset must be [x, y, z], got {off!r}")
+        k = c.get("scale", 1)
+        if isinstance(k, bool) or not isinstance(k, (int, float)) or k <= 0:
+            fail(f"copies[{i - 1}]: scale must be a number > 0, got {k!r}")
+        pal = c.get("palette")
+        if pal is not None and pal not in palettes:
+            fail(f"copies[{i - 1}]: unknown palette '{pal}'")
+        model = _copy_duck(model, palette, i, off, k, palettes.get(pal) if pal else None, originals)
     scales = spec.get("scale", [])
     for s in ([scales] if isinstance(scales, dict) else scales):
         if not isinstance(s, dict):

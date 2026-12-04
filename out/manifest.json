@@ -2169,6 +2169,145 @@
      "top": "views/pancake-top.svg"
     }
    }
+  },
+  "swimming": {
+   "group": "Poses",
+   "role": "Water: the duck on the pond",
+   "tags": [],
+   "files": {
+    "svg": "svg/swimming.svg",
+    "png": {
+     "16": "png/swimming-16.png",
+     "32": "png/swimming-32.png",
+     "180": "png/swimming-180.png",
+     "512": "png/swimming-512.png"
+    },
+    "ico": "ico/swimming.ico",
+    "blueprint": "svg/blueprint/swimming.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/swimming.svg",
+    "glb": "3d/swimming.glb",
+    "obj": "3d/swimming.obj",
+    "mtl": "3d/swimming.mtl",
+    "stl": "3d/swimming.stl",
+    "printStl": "3d/swimming-print.stl",
+    "views": {
+     "front": "views/swimming-front.svg",
+     "side": "views/swimming-side.svg",
+     "top": "views/swimming-top.svg"
+    }
+   }
+  },
+  "flying": {
+   "group": "Poses",
+   "role": "Sky: the duck in flight",
+   "tags": [],
+   "files": {
+    "svg": "svg/flying.svg",
+    "png": {
+     "16": "png/flying-16.png",
+     "32": "png/flying-32.png",
+     "180": "png/flying-180.png",
+     "512": "png/flying-512.png"
+    },
+    "ico": "ico/flying.ico",
+    "blueprint": "svg/blueprint/flying.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/flying.svg",
+    "glb": "3d/flying.glb",
+    "obj": "3d/flying.obj",
+    "mtl": "3d/flying.mtl",
+    "stl": "3d/flying.stl",
+    "printStl": "3d/flying-print.stl",
+    "views": {
+     "front": "views/flying-front.svg",
+     "side": "views/flying-side.svg",
+     "top": "views/flying-top.svg"
+    }
+   }
+  },
+  "sceptic": {
+   "group": "Poses",
+   "role": "Sceptical questions: magnifying glass, one eye narrowed",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/sceptic.svg",
+    "png": {
+     "16": "png/sceptic-16.png",
+     "32": "png/sceptic-32.png",
+     "180": "png/sceptic-180.png",
+     "512": "png/sceptic-512.png"
+    },
+    "ico": "ico/sceptic.ico",
+    "blueprint": "svg/blueprint/sceptic.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sceptic.svg",
+    "glb": "3d/sceptic.glb",
+    "obj": "3d/sceptic.obj",
+    "mtl": "3d/sceptic.mtl",
+    "stl": "3d/sceptic.stl",
+    "printStl": "3d/sceptic-print.stl",
+    "views": {
+     "front": "views/sceptic-front.svg",
+     "side": "views/sceptic-side.svg",
+     "top": "views/sceptic-top.svg"
+    }
+   }
+  },
+  "counterfactual": {
+   "group": "Poses",
+   "role": "Causality: the duck and its counterfactual twin",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/counterfactual.svg",
+    "png": {
+     "16": "png/counterfactual-16.png",
+     "32": "png/counterfactual-32.png",
+     "180": "png/counterfactual-180.png",
+     "512": "png/counterfactual-512.png"
+    },
+    "ico": "ico/counterfactual.ico",
+    "blueprint": "svg/blueprint/counterfactual.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/counterfactual.svg",
+    "glb": "3d/counterfactual.glb",
+    "obj": "3d/counterfactual.obj",
+    "mtl": "3d/counterfactual.mtl",
+    "stl": "3d/counterfactual.stl",
+    "printStl": "3d/counterfactual-print.stl",
+    "views": {
+     "front": "views/counterfactual-front.svg",
+     "side": "views/counterfactual-side.svg",
+     "top": "views/counterfactual-top.svg"
+    }
+   }
+  },
+  "family": {
+   "group": "Poses",
+   "role": "A duck with two ducklings: family, teams, groups",
+   "tags": [],
+   "files": {
+    "svg": "svg/family.svg",
+    "png": {
+     "16": "png/family-16.png",
+     "32": "png/family-32.png",
+     "180": "png/family-180.png",
+     "512": "png/family-512.png"
+    },
+    "ico": "ico/family.ico",
+    "blueprint": "svg/blueprint/family.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/family.svg",
+    "glb": "3d/family.glb",
+    "obj": "3d/family.obj",
+    "mtl": "3d/family.mtl",
+    "stl": "3d/family.stl",
+    "printStl": "3d/family-print.stl",
+    "views": {
+     "front": "views/family-front.svg",
+     "side": "views/family-side.svg",
+     "top": "views/family-top.svg"
+    }
+   }
   }
  }
 }

@@ -880,5 +880,82 @@
     "factor": 1.15
    }
   ]
+ },
+ "swimming": {
+  "add": [
+   {
+    "prop": "water_ring",
+    "at": "body.top",
+    "colours": {
+     "prop_extra": "#3fa7e0",
+     "prop_light": "#dff3fc"
+    }
+   }
+  ],
+  "hide": [
+   "foot_l",
+   "foot_r",
+   "shadow"
+  ]
+ },
+ "flying": {
+  "add": [
+   {
+    "prop": "wings",
+    "at": "body.top"
+   }
+  ],
+  "hide": [
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ "sceptic": {
+  "add": [
+   {
+    "prop": "magnifier",
+    "at": "beak.tip",
+    "colours": {
+     "prop_dark": "#3a3a3a",
+     "prop_light": "#cfe9f7"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_tired"
+  }
+ },
+ "counterfactual": {
+  "copies": [
+   {
+    "offset": [
+     230,
+     -230,
+     0
+    ],
+    "palette": "ink"
+   }
+  ]
+ },
+ "family": {
+  "copies": [
+   {
+    "offset": [
+     250,
+     40,
+     0
+    ],
+    "scale": 0.45
+   },
+   {
+    "offset": [
+     300,
+     -150,
+     0
+    ],
+    "scale": 0.45
+   }
+  ]
  }
 }

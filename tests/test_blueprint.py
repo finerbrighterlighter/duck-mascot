@@ -49,8 +49,9 @@ def test_blueprint_keeps_the_variant_silhouette_and_size(name):
     border = [(i, j) for i in range(256) for j in (0, 255)] + [(i, j) for j in range(256) for i in (0, 255)]
     grown_edge = solid.point(lambda a: 255 if a > 20 else 0).filter(ImageFilter.MaxFilter(7))
     assert all(lines.getpixel(p) == 0 or grown_edge.getpixel(p) for p in border), name
+    limit = LIMIT if not VARIANTS[name].get("copies") else 6144  # scenes with several ducks
     for ink in (NAVY, YELLOW):
-        assert len(blueprint_svg(v.model, ink).encode()) <= LIMIT, (name, ink)
+        assert len(blueprint_svg(v.model, ink).encode()) <= limit, (name, ink)
 
 
 def test_blueprint_variants_use_the_same_renderer():

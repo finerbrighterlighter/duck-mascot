@@ -63,7 +63,7 @@ def _area(points, model: Model) -> float:
     return abs(sum(xy[i][0] * xy[i - 1][1] - xy[i - 1][0] * xy[i][1] for i in range(len(xy)))) / 2
 
 
-DIAGONAL_MIN_AREA = 600  # px²: smaller faces get no dashed diagonal (noise at that size)
+DIAGONAL_MIN_AREA = 900  # px²: smaller faces get no dashed diagonal (noise at that size)
 
 
 def blueprint_svg(model: Model, ink: str) -> str:

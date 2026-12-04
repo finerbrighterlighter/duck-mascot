@@ -142,3 +142,41 @@ def test_add_with_own_colours_does_not_touch_other_props():
 def test_add_colours_are_checked(colours, needle):
     with pytest.raises(VariantError, match=needle):
         apply_variant("bad", {"add": [{"prop": "cube", "at": "head.top", "colours": colours}]}, BASE, LIB_T, PALS)
+
+
+def test_copies_duplicate_the_duck_with_own_palette_and_offset():
+    v = ap({"copies": [{"offset": [260, -260, 0], "palette": "ink"}]})
+    names = list(v.model.parts)
+    assert "head" in names and "head~1" in names and len(names) == 2 * len(BASE.parts)
+    h, h1 = v.model.parts["head"].boxes[0], v.model.parts["head~1"].boxes[0]
+    assert h1.size == h.size
+    assert tuple(b - a for a, b in zip(h.lo, h1.lo)) == pytest.approx((260, -260, 0))
+    assert h1.role.startswith("c1:") and v.palette[h1.role]["base"] == PALS["ink"][h.role]["base"]
+    assert v.palette[h.role] == PALS["classic"][h.role]
+    svg(v)
+
+
+def test_copies_scale_makes_ducklings():
+    v = apply_variant("x", {"copies": [{"offset": [300, 0, 0], "scale": 0.5}]}, BASE, LIB_T, PALS, fit=False)
+    big = v.model.parts["body"].boxes[0].size
+    small = v.model.parts["body~1"].boxes[0].size
+    assert small == pytest.approx(tuple(s * 0.5 for s in big))
+    assert v.model.parts["foot_l~1"].boxes[0].lo[2] == pytest.approx(v.model.parts["foot_l"].boxes[0].lo[2])  # stands on the ground
+
+
+@pytest.mark.parametrize("spec, needle", [
+    ({"copies": [{"offset": [1, 2]}]}, "offset"),
+    ({"copies": [{"offset": [1, 2, 3], "scale": 0}]}, "scale"),
+    ({"copies": [{"offset": [1, 2, 3], "palette": "plaid"}]}, "plaid"),
+])
+def test_copies_are_checked(spec, needle):
+    with pytest.raises(VariantError, match=needle):
+        apply_variant("bad", spec, BASE, LIB_T, PALS)
+
+
+def test_two_copies_clone_only_the_original_duck():
+    v = apply_variant("x", {"copies": [{"offset": [250, 0, 0], "scale": 0.5}, {"offset": [0, -250, 0], "scale": 0.5}]},
+                      BASE, LIB_T, PALS, fit=False)
+    assert len(v.model.parts) == 3 * len(BASE.parts)
+    assert not any("~1~" in n or n.count("~") > 1 for n in v.model.parts)
+    assert v.model.parts["body~2"].boxes[0].size == pytest.approx(v.model.parts["body~1"].boxes[0].size)
