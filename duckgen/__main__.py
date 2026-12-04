@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .anim import animatable, scroll_svg
+from .builder import build_catalog
 from .colour import load_palettes, palette_tones
 from .build3d import write_3d
 from .model import load_model
@@ -96,6 +97,16 @@ def build(out: Path, variants_path: Path) -> None:
                 (out / "svg" / folder / f"{name}.svg").write_text(blueprint_svg(model, ink))
     roles = json.loads((ROOT / "model/roles.json").read_text())
     (out / "manifest.json").write_text(json.dumps(build_manifest(out, variants, roles), indent=1, ensure_ascii=False) + "\n")
+    if all(p in variants for p in ("duck", "navy")):  # the builder needs the base colours
+        bdir = out / "builder"
+        bdir.mkdir(parents=True, exist_ok=True)
+        for f in (ROOT / "duckgen" / "builder_web").iterdir():
+            (bdir / f.name).write_bytes(f.read_bytes())
+        for f in ("favicon.ico", "favicon-32x32.png"):
+            if (out / "favicon" / f).is_file():
+                (bdir / f).write_bytes((out / "favicon" / f).read_bytes())
+        cat = build_catalog(base, lib, pals, variants)
+        (bdir / "catalog.json").write_text(json.dumps(cat, separators=(",", ":")) + "\n")
     (out / "index.html").write_text(contact_sheet(list(svgs)))
 
 

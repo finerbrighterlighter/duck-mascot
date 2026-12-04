@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duck builder</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="stylesheet" href="builder.css">
+</head>
+<body>
+<header><img src="favicon-32x32.png" alt="" width="32" height="32"><h1>Duck builder</h1></header>
+<main>
+  <section class="preview" aria-label="Preview">
+    <div id="stage" data-bg="white"></div>
+    <div class="actions">
+      <button type="button" id="dl-svg">Download SVG</button>
+      <button type="button" id="dl-png">Download PNG</button>
+      <button type="button" id="copy-link">Copy link</button>
+      <button type="button" id="random">Random</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+    <fieldset><legend>Background</legend><div class="chips" id="c-bg"></div></fieldset>
+  </section>
+  <section class="controls" aria-label="Choices">
+    <fieldset><legend>Colour</legend><div class="chips" id="c-palette"></div></fieldset>
+    <fieldset><legend>Face</legend><div class="chips" id="c-face"></div>
+      <button type="button" id="left" aria-pressed="false" class="toggle">Face left</button></fieldset>
+    <fieldset><legend>Beak</legend><div class="chips" id="c-beak"></div></fieldset>
+    <fieldset><legend>Head</legend><div class="chips" id="c-head"></div></fieldset>
+    <fieldset><legend>Body</legend><div class="chips" id="c-body"></div></fieldset>
+    <fieldset><legend>Ground</legend><div class="chips" id="c-ground"></div></fieldset>
+    <details><summary>Variant spec (for the kit)</summary>
+      <button type="button" id="copy-spec">Copy spec</button>
+      <pre id="spec"></pre></details>
+  </section>
+</main>
+<footer><p id="credit"></p></footer>
+<script src="builder.js"></script>
+</body>
+</html>

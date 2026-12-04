@@ -308,3 +308,15 @@ The lines follow the blueprint variants: 2 px face outlines, 1 px dashed face di
 ```
 
 Paths are relative to `out/`. `scroll` and `scrollJson` appear for the base ducks only. The kit holds no dates: the site decides which duck shows when.
+
+## Duck builder
+
+`out/builder/` is a static page that builds a duck from parts: colour, face, beak, and one option each for head, body and ground. It shows the duck live, downloads SVG and PNG, and copies a share link and the variant spec. Paste the spec into `model/variants.json` to make the duck a real variant.
+
+| File | Content |
+|---|---|
+| `catalog.json` | Every layer, pre-rendered on one shared canvas, with its draw order (`z`) |
+| `index.html`, `builder.js`, `builder.css` | The page (no framework). `compose()` in `builder.js` matches `duckgen/builder.py` |
+| `_headers` | Strict content security policy for static hosting |
+
+The options come from the variants: every prop that a variant adds becomes an option, with that variant's colours. Wings and the tucked feet are not options, because the duck's own palette colours them. Tests check that a layered duck matches the kit's own render of the same spec, and that the page and the kit compose the same SVG.
