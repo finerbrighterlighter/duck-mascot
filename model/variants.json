@@ -292,18 +292,29 @@
   "add": [
    {
     "prop": "hard_hat",
-    "at": "head.top"
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#f4f4f4"
+    }
    },
    {
-    "prop": "db_stack",
-    "at": "foot_l.base"
+    "prop": "database",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#3a7bd5"
+    }
+   },
+   {
+    "prop": "book_stack",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#2f5d50",
+     "prop_accent": "#c0392b",
+     "prop_extra": "#e6a800",
+     "prop_light": "#fbfaf3"
+    }
    }
-  ],
-  "recolour": {
-   "prop_light": "#f4f4f4",
-   "prop_dark": "#2c4f9e",
-   "prop_extra": "#9fd3ff"
-  }
+  ]
  },
  "data-janitor": {
   "add": [

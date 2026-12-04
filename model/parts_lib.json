@@ -6560,14 +6560,14 @@
    "boxes": [
     {
      "origin": [
-      -70,
-      -70,
-      -6
+      -58,
+      -58,
+      0
      ],
      "size": [
-      140,
-      140,
-      30
+      116,
+      116,
+      12
      ],
      "role": "prop_accent",
      "diag": {
@@ -6590,13 +6590,13 @@
     },
     {
      "origin": [
-      70,
-      -50,
-      -6
+      -44,
+      -44,
+      12
      ],
      "size": [
-      52,
-      100,
+      88,
+      88,
       8
      ],
      "role": "prop_accent",
@@ -6620,16 +6620,46 @@
     },
     {
      "origin": [
-      -8,
-      -8,
-      24
+      58,
+      -40,
+      0
      ],
      "size": [
-      16,
-      16,
-      6
+      66,
+      80,
+      4
      ],
      "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      -5,
+      -5,
+      20
+     ],
+     "size": [
+      10,
+      10,
+      5
+     ],
+     "role": "prop_light",
      "diag": {
       "top": [
        "a",
@@ -8816,6 +8846,690 @@
        "right0"
       ]
      }
+    }
+   ]
+  },
+  "database": {
+   "boxes": [
+    {
+     "origin": [
+      24.4,
+      -127.6,
+      0
+     ],
+     "size": [
+      55.2,
+      55.2,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      79.6,
+      -120.7,
+      0
+     ],
+     "size": [
+      18.4,
+      41.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      6,
+      -120.7,
+      0
+     ],
+     "size": [
+      18.4,
+      41.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      31.3,
+      -72.4,
+      0
+     ],
+     "size": [
+      41.4,
+      18.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      31.3,
+      -146,
+      0
+     ],
+     "size": [
+      41.4,
+      18.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      24.4,
+      -127.6,
+      34
+     ],
+     "size": [
+      55.2,
+      55.2,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      79.6,
+      -120.7,
+      34
+     ],
+     "size": [
+      18.4,
+      41.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      6,
+      -120.7,
+      34
+     ],
+     "size": [
+      18.4,
+      41.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      31.3,
+      -72.4,
+      34
+     ],
+     "size": [
+      41.4,
+      18.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      31.3,
+      -146,
+      34
+     ],
+     "size": [
+      41.4,
+      18.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      24.4,
+      -127.6,
+      68
+     ],
+     "size": [
+      55.2,
+      55.2,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      79.6,
+      -120.7,
+      68
+     ],
+     "size": [
+      18.4,
+      41.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      6,
+      -120.7,
+      68
+     ],
+     "size": [
+      18.4,
+      41.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      31.3,
+      -72.4,
+      68
+     ],
+     "size": [
+      41.4,
+      18.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      31.3,
+      -146,
+      68
+     ],
+     "size": [
+      41.4,
+      18.4,
+      24
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ]
+  },
+  "book_stack": {
+   "boxes": [
+    {
+     "origin": [
+      92,
+      -112,
+      0
+     ],
+     "size": [
+      58,
+      72,
+      14
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      96,
+      -108,
+      14
+     ],
+     "size": [
+      56,
+      64,
+      14
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      90,
+      -110,
+      28
+     ],
+     "size": [
+      56,
+      68,
+      14
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      94,
+      -104,
+      42
+     ],
+     "size": [
+      56,
+      56,
+      14
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       150.01,
+       -109,
+       3
+      ],
+      [
+       150.01,
+       -43,
+       3
+      ],
+      [
+       150.01,
+       -43,
+       11
+      ],
+      [
+       150.01,
+       -109,
+       11
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       152.01,
+       -105,
+       17
+      ],
+      [
+       152.01,
+       -47,
+       17
+      ],
+      [
+       152.01,
+       -47,
+       25
+      ],
+      [
+       152.01,
+       -105,
+       25
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       146.01,
+       -107,
+       31
+      ],
+      [
+       146.01,
+       -45,
+       31
+      ],
+      [
+       146.01,
+       -45,
+       39
+      ],
+      [
+       146.01,
+       -107,
+       39
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       150.01,
+       -101,
+       45
+      ],
+      [
+       150.01,
+       -51,
+       45
+      ],
+      [
+       150.01,
+       -51,
+       53
+      ],
+      [
+       150.01,
+       -101,
+       53
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
     }
    ]
   }
