@@ -2308,6 +2308,269 @@
      "top": "views/family-top.svg"
     }
    }
+  },
+  "imputation": {
+   "group": "Work",
+   "role": "Imputation: missing parts filled in as blueprint lines",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/imputation.svg",
+    "png": {
+     "16": "png/imputation-16.png",
+     "32": "png/imputation-32.png",
+     "180": "png/imputation-180.png",
+     "512": "png/imputation-512.png"
+    },
+    "ico": "ico/imputation.ico",
+    "blueprint": "svg/blueprint/imputation.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/imputation.svg",
+    "glb": "3d/imputation.glb",
+    "obj": "3d/imputation.obj",
+    "mtl": "3d/imputation.mtl",
+    "stl": "3d/imputation.stl",
+    "printStl": "3d/imputation-print.stl",
+    "views": {
+     "front": "views/imputation-front.svg",
+     "side": "views/imputation-side.svg",
+     "top": "views/imputation-top.svg"
+    }
+   }
+  },
+  "speaker": {
+   "group": "Work",
+   "role": "Talks, journal clubs, conferences",
+   "tags": [
+    "job:speaker",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/speaker.svg",
+    "png": {
+     "16": "png/speaker-16.png",
+     "32": "png/speaker-32.png",
+     "180": "png/speaker-180.png",
+     "512": "png/speaker-512.png"
+    },
+    "ico": "ico/speaker.ico",
+    "blueprint": "svg/blueprint/speaker.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/speaker.svg",
+    "glb": "3d/speaker.glb",
+    "obj": "3d/speaker.obj",
+    "mtl": "3d/speaker.mtl",
+    "stl": "3d/speaker.stl",
+    "printStl": "3d/speaker-print.stl",
+    "views": {
+     "front": "views/speaker-front.svg",
+     "side": "views/speaker-side.svg",
+     "top": "views/speaker-top.svg"
+    }
+   }
+  },
+  "conference": {
+   "group": "Work",
+   "role": "Conferences and study visits: lanyard and name badge",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/conference.svg",
+    "png": {
+     "16": "png/conference-16.png",
+     "32": "png/conference-32.png",
+     "180": "png/conference-180.png",
+     "512": "png/conference-512.png"
+    },
+    "ico": "ico/conference.ico",
+    "blueprint": "svg/blueprint/conference.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/conference.svg",
+    "glb": "3d/conference.glb",
+    "obj": "3d/conference.obj",
+    "mtl": "3d/conference.mtl",
+    "stl": "3d/conference.stl",
+    "printStl": "3d/conference-print.stl",
+    "views": {
+     "front": "views/conference-front.svg",
+     "side": "views/conference-side.svg",
+     "top": "views/conference-top.svg"
+    }
+   }
+  },
+  "datathon": {
+   "group": "Work",
+   "role": "Datathons and hackathons: headband, laptop, energy drink",
+   "tags": [
+    "job:data-scientist",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/datathon.svg",
+    "png": {
+     "16": "png/datathon-16.png",
+     "32": "png/datathon-32.png",
+     "180": "png/datathon-180.png",
+     "512": "png/datathon-512.png"
+    },
+    "ico": "ico/datathon.ico",
+    "blueprint": "svg/blueprint/datathon.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/datathon.svg",
+    "glb": "3d/datathon.glb",
+    "obj": "3d/datathon.obj",
+    "mtl": "3d/datathon.mtl",
+    "stl": "3d/datathon.stl",
+    "printStl": "3d/datathon-print.stl",
+    "views": {
+     "front": "views/datathon-front.svg",
+     "side": "views/datathon-side.svg",
+     "top": "views/datathon-top.svg"
+    }
+   }
+  },
+  "published": {
+   "group": "Work",
+   "role": "A paper is out: holding the journal",
+   "tags": [
+    "job:researcher",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/published.svg",
+    "png": {
+     "16": "png/published-16.png",
+     "32": "png/published-32.png",
+     "180": "png/published-180.png",
+     "512": "png/published-512.png"
+    },
+    "ico": "ico/published.ico",
+    "blueprint": "svg/blueprint/published.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/published.svg",
+    "glb": "3d/published.glb",
+    "obj": "3d/published.obj",
+    "mtl": "3d/published.mtl",
+    "stl": "3d/published.stl",
+    "printStl": "3d/published-print.stl",
+    "views": {
+     "front": "views/published-front.svg",
+     "side": "views/published-side.svg",
+     "top": "views/published-top.svg"
+    }
+   }
+  },
+  "librarian": {
+   "group": "Work",
+   "role": "Knowledge keeper: glasses and a book cart",
+   "tags": [
+    "job:librarian"
+   ],
+   "files": {
+    "svg": "svg/librarian.svg",
+    "png": {
+     "16": "png/librarian-16.png",
+     "32": "png/librarian-32.png",
+     "180": "png/librarian-180.png",
+     "512": "png/librarian-512.png"
+    },
+    "ico": "ico/librarian.ico",
+    "blueprint": "svg/blueprint/librarian.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/librarian.svg",
+    "glb": "3d/librarian.glb",
+    "obj": "3d/librarian.obj",
+    "mtl": "3d/librarian.mtl",
+    "stl": "3d/librarian.stl",
+    "printStl": "3d/librarian-print.stl",
+    "views": {
+     "front": "views/librarian-front.svg",
+     "side": "views/librarian-side.svg",
+     "top": "views/librarian-top.svg"
+    }
+   }
+  },
+  "web-builder": {
+   "group": "Work",
+   "role": "Building websites: a laptop with </> on the screen",
+   "tags": [
+    "job:developer"
+   ],
+   "files": {
+    "svg": "svg/web-builder.svg",
+    "png": {
+     "16": "png/web-builder-16.png",
+     "32": "png/web-builder-32.png",
+     "180": "png/web-builder-180.png",
+     "512": "png/web-builder-512.png"
+    },
+    "ico": "ico/web-builder.ico",
+    "blueprint": "svg/blueprint/web-builder.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/web-builder.svg",
+    "glb": "3d/web-builder.glb",
+    "obj": "3d/web-builder.obj",
+    "mtl": "3d/web-builder.mtl",
+    "stl": "3d/web-builder.stl",
+    "printStl": "3d/web-builder-print.stl",
+    "views": {
+     "front": "views/web-builder-front.svg",
+     "side": "views/web-builder-side.svg",
+     "top": "views/web-builder-top.svg"
+    }
+   }
+  },
+  "ghana-visit": {
+   "group": "Places",
+   "role": "Ghana: study visit",
+   "tags": [
+    "country:gh",
+    "event"
+   ],
+   "files": {
+    "svg": "svg/ghana-visit.svg",
+    "png": {
+     "16": "png/ghana-visit-16.png",
+     "32": "png/ghana-visit-32.png",
+     "180": "png/ghana-visit-180.png",
+     "512": "png/ghana-visit-512.png"
+    },
+    "ico": "ico/ghana-visit.ico",
+    "blueprint": "svg/blueprint/ghana-visit.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/ghana-visit.svg",
+    "glb": "3d/ghana-visit.glb",
+    "obj": "3d/ghana-visit.obj",
+    "mtl": "3d/ghana-visit.mtl",
+    "stl": "3d/ghana-visit.stl",
+    "printStl": "3d/ghana-visit-print.stl",
+    "views": {
+     "front": "views/ghana-visit-front.svg",
+     "side": "views/ghana-visit-side.svg",
+     "top": "views/ghana-visit-top.svg"
+    }
+   }
+  },
+  "home": {
+   "group": "Props",
+   "role": "Home, family house",
+   "tags": [],
+   "files": {
+    "svg": "svg/home.svg",
+    "png": {
+     "16": "png/home-16.png",
+     "32": "png/home-32.png",
+     "180": "png/home-180.png",
+     "512": "png/home-512.png"
+    },
+    "ico": "ico/home.ico",
+    "blueprint": "svg/blueprint/home.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/home.svg",
+    "glb": "3d/home.glb",
+    "obj": "3d/home.obj",
+    "mtl": "3d/home.mtl",
+    "stl": "3d/home.stl",
+    "printStl": "3d/home-print.stl",
+    "views": {
+     "front": "views/home-front.svg",
+     "side": "views/home-side.svg",
+     "top": "views/home-top.svg"
+    }
+   }
   }
  }
 }

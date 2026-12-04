@@ -94,6 +94,22 @@ def blueprint_svg(model: Model, ink: str) -> str:
     return head + "".join(body) + "</svg>\n"
 
 
+def _line_shapes(item: PlacedBox, flat: Flat | None, model: Model, ink: str) -> list[str]:
+    """One part drawn in the blueprint line style inside a filled render (e.g. imputed parts)."""
+    if flat is not None:
+        return [f'<path fill="none" stroke="{ink}" stroke-width="1.5" d="{_d(flat.points, model)}"/>']
+    faces, diags = [], []
+    for face in box_faces(item.box):
+        faces.append(_d(face.corners, model))
+        if _area(face.corners, model) >= DIAGONAL_MIN_AREA:
+            tri = split_face(face, item.box.face_spec(face.kind)[0])[0]
+            diags.append(_d((tri[0], tri[2]), model, close=False))
+    out = [f'<path fill="none" stroke="{ink}" stroke-width="2" d="{"".join(faces)}"/>']
+    if diags:
+        out.append(f'<path fill="none" stroke="{ink}" stroke-width="1" stroke-dasharray="4 4" d="{"".join(diags)}"/>')
+    return out
+
+
 def _shapes(item: PlacedBox, flat: Flat | None, model: Model, tones, style: str = "fill") -> list[str]:
     if flat is not None:
         return [_poly(_pts(flat.points, model), tones[flat.role][flat.tone])]
@@ -117,7 +133,10 @@ def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") 
     ordered = depth_order(items)
     runs: list[tuple[str, list[str]]] = []
     for it in ordered:
-        shapes = _shapes(it, flats.get(index[id(it)]), model, tones, style)
+        if it.part in model.lines:
+            shapes = _line_shapes(it, flats.get(index[id(it)]), model, tones["prop_dark"]["top0"])
+        else:
+            shapes = _shapes(it, flats.get(index[id(it)]), model, tones, style)
         if runs and runs[-1][0] == it.part:
             runs[-1][1].extend(shapes)
         else:

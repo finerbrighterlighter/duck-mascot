@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 82 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 91 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -82,6 +82,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `party-hat` | Celebrations, launches |
 | | `sunglasses`, `coffee`, `laptop` | Holidays, breaks, work |
 | | `beanie`, `scarf`, `winter`, `crown` | Cold weather, winners |
+| | `home` | A small house beside the duck |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and bucket, tired eyes: data cleaning |
 | | `phd-student` | Tired eyes, a pile of papers with a coffee on top |
@@ -97,6 +98,13 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `photographer` | Camera: photos |
 | | `popcorn` | Popcorn bucket, wide eyes: watching films and series |
 | | `writer` | Notebook and pencil: writing, posts |
+| | `imputation` | Missing parts (tail, beak, a foot) filled in as blueprint lines |
+| | `speaker` | Lectern with a microphone: talks, journal clubs |
+| | `conference` | Lanyard and name badge |
+| | `datathon` | Headband, laptop, energy drink |
+| | `published` | Holding the journal, happy eyes |
+| | `librarian` | Glasses and a book cart |
+| | `web-builder` | Laptop with `</>` on the screen |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
 | | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |
@@ -106,6 +114,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `norway` | Norway: the Norwegian flag |
 | | `norway-winter` | Norway in winter: hat, scarf and flag |
 | | `viking` | Norway, for fun |
+| | `ghana-visit` | Ghana: the Ghana flag (study visit) |
 | Seasons | `thingyan` | Myanmar water festival (April): padauk flowers and water |
 | | `songkran` | Thai water festival (April): water gun and sunglasses |
 | | `syttende-mai` | Norway's Constitution Day (17 May): flag and rosette |
@@ -179,6 +188,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `add` | Attach a prop at an anchor: `[{"prop": "party_hat", "at": "head.top"}]`. A prop moves with its anchor part when the duck explodes |
 | `scale` | Stretch one part or the whole duck (`"*"`) along `x`, `y` or `z`. The factor must be > 0. A factor above 1 also makes the explode distances longer by the same factor, so the parts of a bigger duck still clear each other |
 | `copies` | Add copies of the whole duck: `[{"offset": [x, y, z], "scale": 0.5, "palette": "ink"}]`. Each copy clones the duck as it is after `swap` and `add`, never an earlier copy. Its part ids end in `~1`, `~2` |
+| `lines` | Draw the listed parts as blueprint lines inside the filled duck: `["tail", "beak"]` |
 | `mirror` | Face left. The light stays on the right |
 | `explode` | Move each part along its explode vector, times this number |
 | `hide`, `only` | Remove parts, or keep only the listed parts |

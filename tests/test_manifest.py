@@ -37,6 +37,6 @@ def test_country_tags():
 def test_job_tags_on_work_ducks():
     from duckgen.sheet import GROUPS
     for n in GROUPS["Work"]:
-        if n in ("deadline", "popcorn", "blood-donor"):
+        if n in ("deadline", "popcorn", "blood-donor", "conference"):  # events, not jobs
             continue
         assert any(t.startswith("job:") for t in ROLES[n]["tags"]), n

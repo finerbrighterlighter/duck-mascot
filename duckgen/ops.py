@@ -8,7 +8,7 @@ from .geometry import COS30
 from .render import screen_bounds
 from .model import Box, Flat, Model, ModelError, Part, parse_part
 
-OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "mirror", "scale", "style")
+OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "lines", "mirror", "scale", "style")
 STYLES = ("fill", "outline", "labels")
 
 
@@ -63,7 +63,7 @@ def _mirror(model: Model) -> Model:
         parts[name] = Part(name, [_mirror_box(b) for b in p.boxes],
                            [replace(f, points=tuple(_swap_xy(q) for q in f.points)) for f in p.flats],
                            _swap_xy(p.explode), {k: _swap_xy(v) for k, v in p.anchors.items()})
-    out = Model(model.unit, model.origin_px, parts)
+    out = Model(model.unit, model.origin_px, parts, model.lines)
     d = (centre(model) - centre(out)) / (2 * model.unit * COS30)  # move along (+x, -y): screen x only
     out.parts = {n: _move(p, (d, -d, 0)) for n, p in out.parts.items()}
     return out
@@ -231,6 +231,12 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
         model.parts = {n: p for n, p in model.parts.items() if n in spec["only"]}
     if not model.parts:
         fail("no parts left to draw")
+    if "lines" in spec:
+        if not (isinstance(spec["lines"], list) and all(isinstance(p, str) for p in spec["lines"])):
+            fail("lines must be a list of part names")
+        for p in spec["lines"]:
+            need_part(p, "lines")
+        model.lines = frozenset(spec["lines"])
     return Variant(name, _fit(model) if fit else model, palette, style)
 
 

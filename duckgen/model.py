@@ -62,6 +62,7 @@ class Model:
     unit: float
     origin_px: tuple[float, float]
     parts: dict[str, Part]
+    lines: frozenset = frozenset()  # parts drawn as blueprint lines inside a filled render
 
 
 def _vec(v, where: str, n: int = 3) -> tuple:

@@ -180,3 +180,23 @@ def test_two_copies_clone_only_the_original_duck():
     assert len(v.model.parts) == 3 * len(BASE.parts)
     assert not any("~1~" in n or n.count("~") > 1 for n in v.model.parts)
     assert v.model.parts["body~2"].boxes[0].size == pytest.approx(v.model.parts["body~1"].boxes[0].size)
+
+
+def test_lines_draw_listed_parts_as_blueprint_lines():
+    v = ap({"lines": ["tail", "beak"]})
+    s = svg(v)
+    tail = re.search(r'<g id="tail">(.*?)</g>', s).group(1)
+    head = re.search(r'<g id="head">(.*?)</g>', s).group(1)
+    assert "<path" in tail and "<polygon" not in tail and 'fill="none"' in tail
+    assert "<polygon" in head  # other parts stay filled
+    assert v.model.lines == {"tail", "beak"}
+
+
+def test_lines_survive_mirror_and_fit():
+    v = ap({"lines": ["tail"], "mirror": True, "add": [{"prop": "cube", "at": "head.top"}]})
+    assert v.model.lines == {"tail"}
+
+
+def test_lines_unknown_part():
+    with pytest.raises(VariantError, match="wing"):
+        ap({"lines": ["wing"]}, name="bad")

@@ -971,5 +971,143 @@
     "scale": 0.45
    }
   ]
+ },
+ "imputation": {
+  "lines": [
+   "tail",
+   "beak",
+   "foot_r"
+  ]
+ },
+ "speaker": {
+  "add": [
+   {
+    "prop": "lectern",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_light": "#d9dde3",
+     "prop_extra": "#2b2b2b",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ]
+ },
+ "conference": {
+  "add": [
+   {
+    "prop": "badge",
+    "at": "head.top"
+   },
+   {
+    "prop": "badge_card",
+    "at": "body.front"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#02a8ab",
+   "prop_light": "#ffffff",
+   "prop_dark": "#00205b"
+  }
+ },
+ "datathon": {
+  "add": [
+   {
+    "prop": "headband",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#e3242b"
+    }
+   },
+   {
+    "prop": "laptop",
+    "at": "foot_l.base"
+   },
+   {
+    "prop": "can",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#36c26b",
+     "prop_light": "#d9dde3"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  }
+ },
+ "published": {
+  "add": [
+   {
+    "prop": "journal",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_light": "#ffffff",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  }
+ },
+ "librarian": {
+  "add": [
+   {
+    "prop": "glasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "book_cart",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#5a3a22",
+     "prop_accent": "#c0392b",
+     "prop_extra": "#2f5d50",
+     "prop_light": "#e6a800"
+    }
+   }
+  ]
+ },
+ "web-builder": {
+  "add": [
+   {
+    "prop": "laptop_code",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#02a8ab"
+    }
+   }
+  ]
+ },
+ "ghana-visit": {
+  "add": [
+   {
+    "prop": "ghana_flag",
+    "at": "foot_l.base"
+   }
+  ],
+  "recolour": {
+   "prop_accent": "#ce1126",
+   "prop_extra": "#fcd116",
+   "prop_dark": "#006b3f"
+  }
+ },
+ "home": {
+  "add": [
+   {
+    "prop": "house",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#f4f1ea",
+     "prop_accent": "#c0392b",
+     "prop_dark": "#5a3a22",
+     "prop_extra": "#9fd3ff"
+    }
+   }
+  ]
  }
 }

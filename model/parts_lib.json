@@ -12764,6 +12764,1754 @@
      "tone": "top0"
     }
    ]
+  },
+  "lectern": {
+   "boxes": [
+    {
+     "origin": [
+      30,
+      -120,
+      0
+     ],
+     "size": [
+      66,
+      80,
+      128
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      24,
+      -126,
+      128
+     ],
+     "size": [
+      78,
+      92,
+      10
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      52,
+      -84,
+      138
+     ],
+     "size": [
+      4,
+      4,
+      38
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      49,
+      -87,
+      176
+     ],
+     "size": [
+      10,
+      10,
+      14
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       96.01,
+       -96,
+       70
+      ],
+      [
+       96.01,
+       -64,
+       70
+      ],
+      [
+       96.01,
+       -64,
+       102
+      ],
+      [
+       96.01,
+       -96,
+       102
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    }
+   ]
+  },
+  "can": {
+   "boxes": [
+    {
+     "origin": [
+      96,
+      -36,
+      0
+     ],
+     "size": [
+      22,
+      22,
+      40
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      99,
+      -33,
+      40
+     ],
+     "size": [
+      16,
+      16,
+      2
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ]
+  },
+  "journal": {
+   "boxes": [
+    {
+     "origin": [
+      0,
+      -52,
+      -14
+     ],
+     "size": [
+      10,
+      104,
+      110
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       10.01,
+       -42,
+       62
+      ],
+      [
+       10.01,
+       42,
+       62
+      ],
+      [
+       10.01,
+       42,
+       80
+      ],
+      [
+       10.01,
+       -42,
+       80
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       10.01,
+       -42,
+       48
+      ],
+      [
+       10.01,
+       20,
+       48
+      ],
+      [
+       10.01,
+       20,
+       54
+      ],
+      [
+       10.01,
+       -42,
+       54
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       10.01,
+       -42,
+       38
+      ],
+      [
+       10.01,
+       30,
+       38
+      ],
+      [
+       10.01,
+       30,
+       44
+      ],
+      [
+       10.01,
+       -42,
+       44
+      ]
+     ],
+     "role": "prop_light",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       10.02,
+       26.0,
+       24.0
+      ],
+      [
+       10.02,
+       29.59,
+       12.94
+      ],
+      [
+       10.02,
+       41.22,
+       12.94
+      ],
+      [
+       10.02,
+       31.81,
+       6.11
+      ],
+      [
+       10.02,
+       35.4,
+       -4.94
+      ],
+      [
+       10.02,
+       26.0,
+       1.89
+      ],
+      [
+       10.02,
+       16.6,
+       -4.94
+      ],
+      [
+       10.02,
+       20.19,
+       6.11
+      ],
+      [
+       10.02,
+       10.78,
+       12.94
+      ],
+      [
+       10.02,
+       22.41,
+       12.94
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    }
+   ]
+  },
+  "badge": {
+   "boxes": [
+    {
+     "origin": [
+      68.9,
+      -73,
+      -150
+     ],
+     "size": [
+      3.1,
+      146,
+      6
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      -73,
+      68.65,
+      -150
+     ],
+     "size": [
+      141.9,
+      3.35,
+      6
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ]
+  },
+  "badge_card": {
+   "boxes": [
+    {
+     "origin": [
+      0,
+      -32,
+      -34
+     ],
+     "size": [
+      5,
+      64,
+      78
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      0,
+      -26,
+      44
+     ],
+     "size": [
+      3,
+      5,
+      84
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      0,
+      21,
+      44
+     ],
+     "size": [
+      3,
+      5,
+      84
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       5.01,
+       -32,
+       26
+      ],
+      [
+       5.01,
+       32,
+       26
+      ],
+      [
+       5.01,
+       32,
+       44
+      ],
+      [
+       5.01,
+       -32,
+       44
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       5.01,
+       -22,
+       4
+      ],
+      [
+       5.01,
+       22,
+       4
+      ],
+      [
+       5.01,
+       22,
+       12
+      ],
+      [
+       5.01,
+       -22,
+       12
+      ]
+     ],
+     "role": "prop_dark",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       5.01,
+       -22,
+       -10
+      ],
+      [
+       5.01,
+       10,
+       -10
+      ],
+      [
+       5.01,
+       10,
+       -4
+      ],
+      [
+       5.01,
+       -22,
+       -4
+      ]
+     ],
+     "role": "prop_dark",
+     "tone": "top0"
+    }
+   ]
+  },
+  "headband": {
+   "boxes": [
+    {
+     "origin": [
+      68.9,
+      -70,
+      -46
+     ],
+     "size": [
+      3.1,
+      140,
+      10
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      -70,
+      68.65,
+      -46
+     ],
+     "size": [
+      138.9,
+      3.35,
+      10
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      -40,
+      72,
+      -50
+     ],
+     "size": [
+      16,
+      8,
+      22
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ]
+  },
+  "book_cart": {
+   "boxes": [
+    {
+     "origin": [
+      20,
+      -170,
+      6
+     ],
+     "size": [
+      80,
+      130,
+      6
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      20,
+      -170,
+      60
+     ],
+     "size": [
+      80,
+      130,
+      6
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      24,
+      -166,
+      0
+     ],
+     "size": [
+      6,
+      6,
+      66
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      90,
+      -166,
+      0
+     ],
+     "size": [
+      6,
+      6,
+      66
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      24,
+      -50,
+      0
+     ],
+     "size": [
+      6,
+      6,
+      66
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      90,
+      -50,
+      0
+     ],
+     "size": [
+      6,
+      6,
+      66
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -160,
+      12
+     ],
+     "size": [
+      40,
+      18,
+      32
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      42,
+      -138,
+      12
+     ],
+     "size": [
+      38,
+      18,
+      38
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -116,
+      12
+     ],
+     "size": [
+      40,
+      18,
+      44
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      42,
+      -94,
+      12
+     ],
+     "size": [
+      38,
+      18,
+      32
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -72,
+      12
+     ],
+     "size": [
+      40,
+      18,
+      38
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -160,
+      66
+     ],
+     "size": [
+      40,
+      18,
+      30
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -136,
+      66
+     ],
+     "size": [
+      40,
+      18,
+      35
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -112,
+      66
+     ],
+     "size": [
+      40,
+      18,
+      30
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -88,
+      66
+     ],
+     "size": [
+      40,
+      18,
+      35
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      40,
+      -64,
+      66
+     ],
+     "size": [
+      40,
+      18,
+      30
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ]
+  },
+  "house": {
+   "boxes": [
+    {
+     "origin": [
+      20,
+      -190,
+      0
+     ],
+     "size": [
+      90,
+      110,
+      74
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      14,
+      -196,
+      74
+     ],
+     "size": [
+      102,
+      122,
+      16
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      30,
+      -180,
+      90
+     ],
+     "size": [
+      70,
+      90,
+      14
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      46,
+      -164,
+      104
+     ],
+     "size": [
+      38,
+      58,
+      12
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       110.01,
+       -170,
+       0
+      ],
+      [
+       110.01,
+       -146,
+       0
+      ],
+      [
+       110.01,
+       -146,
+       44
+      ],
+      [
+       110.01,
+       -170,
+       44
+      ]
+     ],
+     "role": "prop_dark",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       110.01,
+       -126,
+       30
+      ],
+      [
+       110.01,
+       -96,
+       30
+      ],
+      [
+       110.01,
+       -96,
+       56
+      ],
+      [
+       110.01,
+       -126,
+       56
+      ]
+     ],
+     "role": "prop_extra",
+     "tone": "top0"
+    }
+   ]
+  },
+  "laptop_code": {
+   "boxes": [
+    {
+     "origin": [
+      6,
+      -120,
+      0
+     ],
+     "size": [
+      70,
+      90,
+      5
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      6,
+      -120,
+      5
+     ],
+     "size": [
+      5,
+      90,
+      59
+     ],
+     "role": "prop_dark",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      11,
+      -112,
+      5.5
+     ],
+     "size": [
+      1,
+      74,
+      52.5
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       12.01,
+       -56,
+       36
+      ],
+      [
+       12.01,
+       -50,
+       30
+      ],
+      [
+       12.01,
+       -50,
+       33
+      ],
+      [
+       12.01,
+       -54,
+       36
+      ],
+      [
+       12.01,
+       -50,
+       39
+      ],
+      [
+       12.01,
+       -50,
+       42
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       12.01,
+       -80,
+       26
+      ],
+      [
+       12.01,
+       -77,
+       26
+      ],
+      [
+       12.01,
+       -70,
+       46
+      ],
+      [
+       12.01,
+       -73,
+       46
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       12.01,
+       -94,
+       36
+      ],
+      [
+       12.01,
+       -100,
+       30
+      ],
+      [
+       12.01,
+       -100,
+       33
+      ],
+      [
+       12.01,
+       -96,
+       36
+      ],
+      [
+       12.01,
+       -100,
+       39
+      ],
+      [
+       12.01,
+       -100,
+       42
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    }
+   ]
+  },
+  "ghana_flag": {
+   "boxes": [
+    {
+     "origin": [
+      100,
+      -24,
+      0
+     ],
+     "size": [
+      4,
+      4,
+      230
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      100,
+      -194,
+      120
+     ],
+     "size": [
+      2,
+      170,
+      110
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ],
+   "flats": [
+    {
+     "points": [
+      [
+       102.01,
+       -24,
+       193.3
+      ],
+      [
+       102.01,
+       -194,
+       193.3
+      ],
+      [
+       102.01,
+       -194,
+       230
+      ],
+      [
+       102.01,
+       -24,
+       230
+      ]
+     ],
+     "role": "prop_accent",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       102.01,
+       -24,
+       120
+      ],
+      [
+       102.01,
+       -194,
+       120
+      ],
+      [
+       102.01,
+       -194,
+       156.7
+      ],
+      [
+       102.01,
+       -24,
+       156.7
+      ]
+     ],
+     "role": "prop_dark",
+     "tone": "top0"
+    },
+    {
+     "points": [
+      [
+       102.02000000000001,
+       -109.0,
+       192.0
+      ],
+      [
+       102.02000000000001,
+       -105.18,
+       180.25
+      ],
+      [
+       102.02000000000001,
+       -92.83,
+       180.25
+      ],
+      [
+       102.02000000000001,
+       -102.82,
+       172.99
+      ],
+      [
+       102.02000000000001,
+       -99.01,
+       161.25
+      ],
+      [
+       102.02000000000001,
+       -109.0,
+       168.51
+      ],
+      [
+       102.02000000000001,
+       -118.99,
+       161.25
+      ],
+      [
+       102.02000000000001,
+       -115.18,
+       172.99
+      ],
+      [
+       102.02000000000001,
+       -125.17,
+       180.25
+      ],
+      [
+       102.02000000000001,
+       -112.82,
+       180.25
+      ]
+     ],
+     "role": "eye",
+     "tone": "top0"
+    }
+   ]
   }
  }
 }

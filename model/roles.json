@@ -419,5 +419,61 @@
  "family": {
   "role": "A duck with two ducklings: family, teams, groups",
   "tags": []
+ },
+ "imputation": {
+  "role": "Imputation: missing parts filled in as blueprint lines",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "speaker": {
+  "role": "Talks, journal clubs, conferences",
+  "tags": [
+   "job:speaker",
+   "event"
+  ]
+ },
+ "conference": {
+  "role": "Conferences and study visits: lanyard and name badge",
+  "tags": [
+   "event"
+  ]
+ },
+ "datathon": {
+  "role": "Datathons and hackathons: headband, laptop, energy drink",
+  "tags": [
+   "job:data-scientist",
+   "event"
+  ]
+ },
+ "published": {
+  "role": "A paper is out: holding the journal",
+  "tags": [
+   "job:researcher",
+   "event"
+  ]
+ },
+ "librarian": {
+  "role": "Knowledge keeper: glasses and a book cart",
+  "tags": [
+   "job:librarian"
+  ]
+ },
+ "web-builder": {
+  "role": "Building websites: a laptop with </> on the screen",
+  "tags": [
+   "job:developer"
+  ]
+ },
+ "ghana-visit": {
+  "role": "Ghana: study visit",
+  "tags": [
+   "country:gh",
+   "event"
+  ]
+ },
+ "home": {
+  "role": "Home, family house",
+  "tags": []
  }
 }
