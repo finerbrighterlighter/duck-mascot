@@ -1,0 +1,94 @@
+# duck-mascot data-janitor
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_15374a
+Kd 0.0824 0.2157 0.2902
+illum 1
+newmtl c_174054
+Kd 0.0902 0.2510 0.3294
+illum 1
+newmtl c_17556a
+Kd 0.0902 0.3333 0.4157
+illum 1
+newmtl c_196277
+Kd 0.0980 0.3843 0.4667
+illum 1
+newmtl c_224979
+Kd 0.1333 0.2863 0.4745
+illum 1
+newmtl c_2571ab
+Kd 0.1451 0.4431 0.6706
+illum 1
+newmtl c_274c8b
+Kd 0.1529 0.2980 0.5451
+illum 1
+newmtl c_2a76c4
+Kd 0.1647 0.4627 0.7686
+illum 1
+newmtl c_2c4f9e
+Kd 0.1725 0.3098 0.6196
+illum 1
+newmtl c_3a7bd5
+Kd 0.2275 0.4824 0.8353
+illum 1
+newmtl c_88402e
+Kd 0.5333 0.2510 0.1804
+illum 1
+newmtl c_979797
+Kd 0.5922 0.5922 0.5922
+illum 1
+newmtl c_9e4836
+Kd 0.6196 0.2824 0.2118
+illum 1
+newmtl c_a86439
+Kd 0.6588 0.3922 0.2235
+illum 1
+newmtl c_ababab
+Kd 0.6706 0.6706 0.6706
+illum 1
+newmtl c_ac6f3b
+Kd 0.6745 0.4353 0.2314
+illum 1
+newmtl c_b07a3c
+Kd 0.6902 0.4784 0.2353
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_cbcbcb
+Kd 0.7961 0.7961 0.7961
+illum 1
+newmtl c_d9d9d9
+Kd 0.8510 0.8510 0.8510
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e6e6e6
+Kd 0.9020 0.9020 0.9020
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1

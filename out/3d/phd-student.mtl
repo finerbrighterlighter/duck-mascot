@@ -1,0 +1,64 @@
+# duck-mascot phd-student
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_3e2825
+Kd 0.2431 0.1569 0.1451
+illum 1
+newmtl c_482e2b
+Kd 0.2824 0.1804 0.1686
+illum 1
+newmtl c_523b31
+Kd 0.3216 0.2314 0.1922
+illum 1
+newmtl c_564134
+Kd 0.3373 0.2549 0.2039
+illum 1
+newmtl c_5a4636
+Kd 0.3529 0.2745 0.2118
+illum 1
+newmtl c_9f9f9f
+Kd 0.6235 0.6235 0.6235
+illum 1
+newmtl c_b5b5b5
+Kd 0.7098 0.7098 0.7098
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_d6d6d6
+Kd 0.8392 0.8392 0.8392
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e4e4e4
+Kd 0.8941 0.8941 0.8941
+illum 1
+newmtl c_f2f2f2
+Kd 0.9490 0.9490 0.9490
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1

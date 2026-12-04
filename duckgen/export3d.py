@@ -76,33 +76,33 @@ def _flat_triangles(points):
         yield tri, tuple(-v for v in e)
 
 
-def to_obj(model: Model, tones: dict, name: str) -> tuple[str, str]:
-    """OBJ and MTL text. One material per colour; the MTL file is named <name>.mtl."""
-    verts: list[str] = []
-    faces: list[str] = []
-    colours: dict[str, str] = {}
-    n = 0
-
-    def emit(tri, normal_model, colour, part):
-        nonlocal n
-        (a, b, c), _ = _outward(tri, normal_model)
-        mat = "c_" + colour.lstrip("#")
-        colours[mat] = colour
-        for p in (a, b, c):
-            verts.append("v {:.4f} {:.4f} {:.4f}".format(*p))
-        faces.append((part, mat, f"f {n + 1} {n + 2} {n + 3}"))
-        n += 3
-
+def triangles(model: Model, tones: dict):
+    """Yield (part, colour, (a, b, c), normal) in export space (mm), wound outward. No shadow."""
     for pname, part in model.parts.items():
         if pname in SKIP:
             continue
         for box in part.boxes:
             t = tones[box.role]
             for tri, normal, key in _box_triangles(box):
-                emit(tri, normal, t[key], pname)
+                abc, n = _outward(tri, normal)
+                yield pname, t[key], abc, n
         for fl in part.flats:
             for tri, normal in _flat_triangles(fl.points):
-                emit(tri, normal, tones[fl.role][fl.tone], pname)
+                abc, n = _outward(tri, normal)
+                yield pname, tones[fl.role][fl.tone], abc, n
+
+
+def to_obj(model: Model, tones: dict, name: str) -> tuple[str, str]:
+    """OBJ and MTL text. One material per colour; the MTL file is named <name>.mtl."""
+    verts: list[str] = []
+    faces: list[str] = []
+    colours: dict[str, str] = {}
+    for n, (part, colour, abc, _) in enumerate(triangles(model, tones)):
+        mat = "c_" + colour.lstrip("#")
+        colours[mat] = colour
+        for p in abc:
+            verts.append("v {:.4f} {:.4f} {:.4f}".format(*p))
+        faces.append((part, mat, f"f {3 * n + 1} {3 * n + 2} {3 * n + 3}"))
 
     out = [f"# duck-mascot {name}: Y up, 1 unit = 1 mm", f"mtllib {name}.mtl", *verts]
     current = (None, None)
@@ -121,17 +121,24 @@ def to_obj(model: Model, tones: dict, name: str) -> tuple[str, str]:
     return "\n".join(out) + "\n", "\n".join(mtl) + "\n"
 
 
-def to_stl(model: Model) -> bytes:
-    """Binary STL of every box (no flats, no shadow): closed solids for printing."""
+def stl_bytes(boxes) -> bytes:
+    """Binary STL of closed boxes."""
     tris = []
-    for pname, part in model.parts.items():
-        if pname in SKIP:
-            continue
-        for box in part.boxes:
-            for tri, normal, _ in _box_triangles(box):
-                (a, b, c), nrm = _outward(tri, normal)
-                length = sum(v * v for v in nrm) ** 0.5
-                tris.append((tuple(v / length for v in nrm), a, b, c))
+    for box in boxes:
+        for tri, normal, _ in _box_triangles(box):
+            (a, b, c), nrm = _outward(tri, normal)
+            length = sum(v * v for v in nrm) ** 0.5
+            tris.append((tuple(v / length for v in nrm), a, b, c))
     head = b"duck-mascot STL, 1 unit = 1 mm".ljust(80, b" ")
     body = b"".join(struct.pack("<12fH", *n, *a, *b, *c, 0) for n, a, b, c in tris)
     return head + struct.pack("<I", len(tris)) + body
+
+
+def solid_boxes(model: Model) -> list[Box]:
+    """Every box but the shadow's."""
+    return [b for pname, part in model.parts.items() if pname not in SKIP for b in part.boxes]
+
+
+def to_stl(model: Model) -> bytes:
+    """Binary STL of every box (no flats, no shadow): closed solids for printing."""
+    return stl_bytes(solid_boxes(model))

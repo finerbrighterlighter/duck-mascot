@@ -1,6 +1,6 @@
 # duck-mascot
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 70 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 73 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 ![All variants on four backgrounds](out/contact-sheet.png)
 
@@ -45,8 +45,8 @@ The master `duck.svg` is 4 KB, 512 × 512, with a `viewBox` and a transparent ba
 | `out/ico/<variant>.ico` | One ICO per variant: 16, 32, 48 and 256 px |
 | `out/favicon/` | `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, all from the master |
 | `out/anim/<variant>-scroll.svg` + `.json` | Scroll-animation SVG per animatable variant (see below) |
-| `out/3d/<variant>.obj` + `.mtl`, `.stl` | 3D model per animatable variant: coloured OBJ, solid STL for printing. Y up, 1 unit = 1 mm (the master is about 41 mm tall) |
-| `out/views/<variant>-{front,side,top}.svg` | Orthographic views per animatable variant, at one shared scale |
+| `out/3d/<variant>.obj` + `.mtl`, `.stl`, `.glb`, `-print.stl` | 3D model per filled, unexploded variant: coloured OBJ and GLB, solid STL, one-piece print STL (see "3D and views") |
+| `out/views/<variant>-{front,side,top}.svg` | Orthographic views per filled, unexploded variant, at one shared scale |
 | `out/index.html` | Contact sheet: every variant on white, grey, navy and black |
 
 ## Variants and use cases
@@ -189,7 +189,7 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 
 ## Tests
 
-`pytest -q` runs about 370 tests, among them:
+`pytest -q` runs about 470 tests, among them:
 
 - The master matches the reference PNG (silhouette and colour).
 - No seams on dark backgrounds, no hairline gaps between parts.
@@ -197,7 +197,7 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 - Every palette keeps the light on the right.
 - Every scroll SVG matches its assembled and its exploded variant, and never clips.
 - Every variant renders inside the canvas; every prop touches its anchor part or stands on the ground.
-- The OBJ and STL files are closed solids with outward normals, Y up.
+- The OBJ, STL and GLB files are closed solids with outward normals, Y up; the print STL is one connected piece.
 - The build is deterministic: the same model gives byte-identical SVG files.
 
 ## Layout
@@ -223,6 +223,38 @@ You can reuse the duck and make new variants. For the artwork, give credit: "Duc
 
 ## 3D and views
 
-`out/3d/` holds each animatable variant as a 3D model. The OBJ keeps the low-poly colours (one material per tone). The STL holds closed boxes for a 3D printer. Thin painted details (eyes, flags, thanaka) are in the OBJ only. Some parts float on purpose (the tail, the water drops, the "zzz"), so a print needs supports or a small bridge for them.
+`out/3d/` holds a 3D model of every variant with style `fill` and no `explode`: the master, the colours, the expressions, the props, the places and the poses (52 variants). The scroll animation uses its own, shorter list.
 
-`out/views/` shows each animatable variant from the front (the beak side), the side and the top, at one scale per variant. Put the three next to the isometric duck for a character sheet.
+| File | Format | Content | Use |
+|---|---|---|---|
+| `<variant>.obj` + `.mtl` | Wavefront OBJ | Low-poly faces, one material per tone. Y up, 1 unit = 1 mm | Blender, other 3D tools |
+| `<variant>.glb` | Binary glTF 2.0 | One mesh, flat normals, one colour per vertex (`COLOR_0`). Y up, 1 unit = 1 m. The duck stands on y = 0 and the beak points along +Z | Web pages, three.js, Blender |
+| `<variant>.stl` | Binary STL | Closed boxes only, 1 unit = 1 mm. Some parts float | Inspection |
+| `<variant>-print.stl` | Binary STL | One connected piece for a 3D printer, 1 unit = 1 mm | Printing |
+
+The master is about 41 mm tall. Thin painted details (eyes, flags, thanaka) are flats. The OBJ and the GLB keep them; the two STL files drop them.
+
+### Print STL
+
+Some parts float on purpose: the tail above the body, the sunglasses in front of the head. Some props stand apart on the ground: the suitcase, the flags, the pumpkin. The generator joins each loose group of boxes to the main body:
+
+1. It drops the shadow and the flats.
+2. It finds the groups of boxes that touch or overlap.
+3. It joins each loose group to the main body with a thin support, 1.2 mm wide. A part above the body gets a vertical pillar. Other parts get a short bar to the nearest box.
+
+A test checks that each print STL is one piece. Your slicer can still add its own supports for overhangs.
+
+### View a GLB on a web page
+
+Load the `<model-viewer>` script once, then point the element at the file:
+
+```html
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<model-viewer src="duck.glb" alt="Low-poly duck" camera-controls auto-rotate></model-viewer>
+```
+
+In three.js, load the file with `GLTFLoader`. In Blender, use File > Import > glTF 2.0.
+
+### Views
+
+`out/views/` shows each 3D variant from the front (the beak side), the side and the top, at one scale per variant. Put the three next to the isometric duck for a character sheet.

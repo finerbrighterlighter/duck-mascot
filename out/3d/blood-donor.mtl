@@ -1,0 +1,55 @@
+# duck-mascot blood-donor
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_7d0a44
+Kd 0.4902 0.0392 0.2667
+illum 1
+newmtl c_8f0b50
+Kd 0.5608 0.0431 0.3137
+illum 1
+newmtl c_af0e3f
+Kd 0.6863 0.0549 0.2471
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_bb0f37
+Kd 0.7333 0.0588 0.2157
+illum 1
+newmtl c_c8102e
+Kd 0.7843 0.0627 0.1804
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_f1c9a5
+Kd 0.9451 0.7882 0.6471
+illum 1
+newmtl c_f2f2f2
+Kd 0.9490 0.9490 0.9490
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1
