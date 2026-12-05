@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .anim import animatable, scroll_svg
 from .quack import quack_svgs
-from .builder import build_catalog, quack_preview_svg
+from .builder import CARD_H, CARD_W, build_catalog, quack_card_svg
 from .colour import load_palettes, palette_tones
 from .build3d import write_3d
 from .model import load_model
@@ -127,8 +127,8 @@ def build(out: Path, variants_path: Path) -> None:
             for p in cat["palettes"]:
                 for bg in cat["backgrounds"]:
                     svg = Path(tmp) / f"{p}-{bg}.svg"
-                    svg.write_text(quack_preview_svg(cat, p, bg))
-                    rasterize(svg, pdir / f"{p}-{bg}.png", 400)
+                    svg.write_text(quack_card_svg(cat, p, bg))
+                    rasterize(svg, pdir / f"{p}-{bg}.png", CARD_W, CARD_H)
     (out / "index.html").write_text(contact_sheet(list(svgs)))
 
 

@@ -7,10 +7,10 @@ import subprocess
 from pathlib import Path
 
 
-def rasterize(svg: Path, png: Path, size: int) -> None:
+def rasterize(svg: Path, png: Path, size: int, height: int | None = None) -> None:
     if shutil.which("rsvg-convert") is None:
         raise RuntimeError("rsvg-convert not found (install librsvg)")
-    r = subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size), "-o", str(png), str(svg)],
+    r = subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(height or size), "-o", str(png), str(svg)],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"rsvg-convert failed for {svg}: {r.stderr.strip()}")

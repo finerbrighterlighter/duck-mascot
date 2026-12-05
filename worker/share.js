@@ -1,6 +1,6 @@
 // The share-view logic of the Worker, without Cloudflare-only parts, so Node tests can run it.
 // The chat-card picture is a static file made by the kit build (previews/<colour>-<background>.png):
-// it shows the duck's colour and background; the title names the items. The Worker draws nothing,
+// it shows only the duck's colour and background, and the text only counts what the stage will reveal. The Worker draws nothing,
 // so every request stays far inside the free plan's CPU limit.
 const NOINDEX = "noindex, nofollow, noarchive";
 
@@ -9,16 +9,17 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 export function ogTags(origin, cat, B, search) {
   const { sel } = B.readSel(cat, search);
   const q = B.selQuery(cat, sel);
+  const [title, line] = B.cardText(cat, sel);  // a teaser: the stage does the reveal
   const tags = [
     ["property", "og:type", "website"],
-    ["property", "og:title", B.duckTitle(cat, sel)],
-    ["property", "og:description", "Tap the duck to hear it quack, or make your own."],
+    ["property", "og:title", title],
+    ["property", "og:description", line],
     ["property", "og:url", `${origin}/q${q ? "?" + q : ""}`],
     ["property", "og:image", `${origin}/previews/${sel.palette}-${B.bgOf(cat, sel)}.png?v=${cat.version}`],
-    ["property", "og:image:width", "400"],
-    ["property", "og:image:height", "400"],
-    ["property", "og:image:alt", "A cartoon duck with its beak open, quacking"],
-    ["name", "twitter:card", "summary"],
+    ["property", "og:image:width", "1200"],
+    ["property", "og:image:height", "630"],
+    ["property", "og:image:alt", "A cartoon duck with its beak open, saying Quack!"],
+    ["name", "twitter:card", "summary_large_image"],
   ];
   return tags.map(([k, n, v]) => `<meta ${k}="${n}" content="${esc(v)}">`).join("");
 }

@@ -356,7 +356,7 @@ def test_build_writes_a_preview_per_colour_and_background(tmp_path):
     files = sorted((tmp_path / "builder/previews").glob("*.png"))
     assert len(files) == len(cat["palettes"]) * len(cat["backgrounds"])
     head = files[0].read_bytes()[:24]
-    assert head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (400, 400)
+    assert head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (1200, 630)  # the wide link-card shape
 
 
 def test_hidden_attribute_always_hides():
@@ -416,3 +416,21 @@ def test_stage_line_lists_at_most_three_names(cat):
     names = {o["id"]: o["label"] for o in ground["options"]}
     lines = _with_cat(cat, f'return B.stageLines(cat, B.readSel(cat, "ground={",".join(ids)}").sel);')
     assert [ground["label"], ", ".join(names[i] for i in ids[:3]) + " +3 more"] in lines
+
+
+def test_card_picture_is_wide_with_a_bubble(cat):
+    from duckgen.builder import quack_card_svg
+    svg = quack_card_svg(cat, "gold", "yellow")
+    w, h = (float(v) for v in re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', svg).groups())
+    assert abs(w / h - 1200 / 630) < 0.01
+    assert ">Quack!</text>" in svg and 'fill="#ffdc00"' in svg  # the background colour fills the card
+    assert 'width="1200" height="630"' in svg
+
+
+def test_card_text_teases_without_spoiling(cat):
+    hat = next(g for g in cat["groups"] if g["id"] == "hat")["options"][0]
+    out = _with_cat(cat, f'return [B.cardText(cat, B.readSel(cat, "c=gold&f=sad&hat={hat["id"]}").sel), B.cardText(cat, B.readSel(cat, "c=gold").sel)];')
+    (t1, d1), (t2, d2) = out
+    assert t1 == t2 == "Someone sent you a duck"
+    assert d1 == "Tap it to hear it quack. It has 2 things to show you." and hat["label"].lower() not in d1.lower()
+    assert d2 == "Tap it to hear it quack."

@@ -120,8 +120,10 @@ body.share-mode #stage:focus-visible { outline: 3px solid var(--navy); outline-o
 .share-preview { min-height: 6rem; display: grid; place-items: center; background: var(--grey); padding: .6rem; }
 .share-preview video, .share-preview > img { display: block; width: min(100%, 22rem); height: auto; }
 .share-preview .gif-none { background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
-.link-card { display: grid; grid-template-columns: 5.5rem 1fr; gap: .7rem; align-items: center; width: 100%; background: var(--white); padding: .5rem; }
-.link-card img { width: 5.5rem; height: 5.5rem; display: block; }
+.link-card { display: grid; gap: .45rem; width: 100%; background: var(--white); padding: .5rem; }
+.link-card img { width: 100%; height: auto; aspect-ratio: 1200 / 630; display: block; }
+.link-card span { display: block; }
+.link-card .d { opacity: 1; word-break: normal; margin: .15rem 0 .25rem; }
 .link-card b { display: block; }
 .link-card span { font-size: var(--step--1); word-break: break-all; opacity: .8; }
 .share-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; }

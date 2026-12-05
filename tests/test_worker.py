@@ -49,7 +49,10 @@ def test_share_view_adds_chat_card_tags():
     assert r["headers"]["content-security-policy"] == "default-src 'self'"  # the page keeps its policy
     bg = cat["palettes"]["red"]["bg"]
     assert f'<meta property="og:image" content="https://duck.example/previews/red-{bg}.png?v={out["version"]}">' in r["body"]
-    assert f'<meta property="og:title" content="A quacking red duck: {hat["label"].lower()}">' in r["body"]
+    assert '<meta property="og:title" content="Someone sent you a duck">' in r["body"]
+    assert '<meta property="og:description" content="Tap it to hear it quack. It has 1 thing to show you.">' in r["body"]
+    assert hat["label"].lower() not in r["body"].lower()  # the card does not spoil the reveal
+    assert '<meta property="og:image:width" content="1200">' in r["body"]
     assert f'<meta property="og:url" content="https://duck.example/q?c=red&amp;hat={hat["id"]}">' in r["body"]
     assert r["body"].index("og:image") < r["body"].index("</head>")
     assert (ROOT / f"out/builder/previews/red-{bg}.png").is_file()  # the picture exists as a static file

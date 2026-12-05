@@ -166,12 +166,17 @@ function stageLines(cat, sel) {
   if (sel.left) lines.push(["Facing", "Left"]);
   return lines;
 }
+/* the chat card teases: no colour, no items; only how many things the stage will reveal */
+function cardText(cat, sel) {
+  const n = stageLines(cat, sel).length - 1;  // everything after the colour, which the picture shows
+  return ["Someone sent you a duck", "Tap it to hear it quack." + (n ? ` It has ${n} ${n === 1 ? "thing" : "things"} to show you.` : "")];
+}
 function quackBlockedBy(cat, sel) {
   return cat.quack.blocks.some((id) => Object.values(sel.picks || {}).some((l) => l.includes(id)));
 }
 
 if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs,
-  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle, stageLines };
+  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle, stageLines, cardText };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
@@ -655,11 +660,13 @@ if (typeof document !== "undefined") (function () {
       const img = new Image(); img.alt = "";
       img.src = `previews/${state.palette}-${bgOf(cat, state)}.png?v=${cat.version}`;  // the same file chat apps show
       const text = document.createElement("div");
-      const b = document.createElement("b"); b.textContent = duckTitle(cat, state);
-      const u = document.createElement("span"); u.textContent = shareLink();
-      text.append(b, u); card.append(img, text);
+      const [title, line] = cardText(cat, state);
+      const b = document.createElement("b"); b.textContent = title;
+      const d = document.createElement("span"); d.className = "d"; d.textContent = line;
+      const u = document.createElement("span"); u.textContent = shareLink().replace(/^https?:\/\//, "");
+      text.append(b, d, u); card.append(img, text);
       const note = document.createElement("p"); note.className = "hint";
-      note.textContent = "Chat apps show your duck's colour; the link opens the whole duck, quacking.";
+      note.textContent = "The card keeps the surprise: your friend taps the duck to see the rest.";
       const wrap = document.createElement("div"); wrap.className = "link-wrap"; wrap.append(card, note);
       sharePreview(wrap);
       $("#share-send").disabled = false; shareSendLabel();

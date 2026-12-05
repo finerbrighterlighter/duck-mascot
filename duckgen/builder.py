@@ -334,6 +334,33 @@ def quack_preview_svg(cat: dict, palette: str, bg: str) -> str:
     return f"{head}{rect}<g>{''.join(body)}</g></svg>"
 
 
+CARD_W, CARD_H = 1200, 630  # the link-card shape chat apps expect (1.91:1)
+
+
+def quack_card_svg(cat: dict, palette: str, bg: str) -> str:
+    """The chat-card picture: the plain duck mid-quack on a wide `bg` card with a "Quack!" bubble.
+    It shows only colour and background, so the stage still has its reveal."""
+    square = quack_preview_svg(cat, palette, bg)
+    vx, vy, s, _ = (float(v) for v in re.search(r'viewBox="([^"]+)"', square).group(1).split())
+    h = s
+    w = s * CARD_W / CARD_H
+    x0 = vx + s / 2 - w * 0.40  # the duck sits a little left of the middle; the bubble takes the right
+    vb = f"{x0:.1f} {vy:.1f} {w:.1f} {h:.1f}"
+    out = re.sub(r'width="512" height="512" viewBox="[^"]+"', f'width="{CARD_W}" height="{CARD_H}" viewBox="{vb}"', square, count=1)
+    out = re.sub(r'<rect [^>]*/>', f'<rect x="{x0:.1f}" y="{vy:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{cat["backgrounds"][bg]}"/>', out, count=1)
+    navy, yellow, white = cat["backgrounds"]["navy"], cat["backgrounds"]["yellow"], cat["backgrounds"]["white"]
+    fill = white if bg == "yellow" else yellow
+    bw, bh, r = h * 0.40, h * 0.17, h * 0.085
+    bx, by = x0 + w * 0.70, vy + h * 0.16
+    # a speech bubble with its pointy corner at the bottom left, towards the beak (same look as the stage)
+    path = (f"M{bx + r:.1f} {by:.1f}H{bx + bw - r:.1f}A{r:.1f} {r:.1f} 0 0 1 {bx + bw:.1f} {by + r:.1f}V{by + bh - r:.1f}"
+            f"A{r:.1f} {r:.1f} 0 0 1 {bx + bw - r:.1f} {by + bh:.1f}H{bx:.1f}V{by + r:.1f}A{r:.1f} {r:.1f} 0 0 1 {bx + r:.1f} {by:.1f}Z")
+    bubble = (f'<g transform="rotate(-4 {bx + bw / 2:.1f} {by + bh / 2:.1f})"><path d="{path}" fill="{fill}" stroke="{navy}" stroke-width="{h * 0.012:.2f}"/>'
+              f'<text x="{bx + bw / 2:.1f}" y="{by + bh * 0.68:.1f}" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Noto Sans, sans-serif" '
+              f'font-weight="800" font-size="{h * 0.095:.1f}" fill="{navy}" stroke="none">Quack!</text></g>')
+    return out.replace("</svg>", bubble + "</svg>")
+
+
 def _fixed1(x: float) -> str:
     """JavaScript's x.toFixed(1)."""
     s = f"{x:.1f}"
