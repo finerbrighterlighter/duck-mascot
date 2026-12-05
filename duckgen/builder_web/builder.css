@@ -7,6 +7,7 @@
   font-style: normal;
   font-display: swap;
 }
+[hidden] { display: none !important; }  /* classes with their own display must not undo `hidden` */
 :root {
   --navy: #00205b; --yellow: #ffdc00; --grey: #f2f2f2; --red: #ba0c2f; --white: #fff;
   --step--1: clamp(0.83rem, 0.81rem + 0.1vw, 0.89rem);

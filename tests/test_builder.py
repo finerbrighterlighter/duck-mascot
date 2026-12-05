@@ -357,3 +357,9 @@ def test_build_writes_a_preview_per_colour_and_background(tmp_path):
     assert len(files) == len(cat["palettes"]) * len(cat["backgrounds"])
     head = files[0].read_bytes()[:24]
     assert head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (400, 400)
+
+
+def test_hidden_attribute_always_hides():
+    """A class with its own display (.share, .bgs label) must not show an element that has `hidden`."""
+    css = (ROOT / "duckgen/builder_web/builder.css").read_text()
+    assert re.search(r"\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}", css)
