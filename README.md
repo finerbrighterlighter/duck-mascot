@@ -261,6 +261,7 @@ The generator is plain Python. It builds on these:
 | [glTF 2.0](https://www.khronos.org/gltf/), Khronos Group | The GLB 3D format |
 | [`<model-viewer>`](https://modelviewer.dev/), Google | Suggested viewer for the GLB on a web page |
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/) static assets | Hosting of the duck builder |
+| Quack sound (`duckgen/builder_web/sounds/quack.mp3`, 0.17 s, 3.5 KB) | The duck builder's quack. A free-use sound effect, carried over from the htunteza.com easter egg; its original source was not recorded |
 
 ## Licence
 
