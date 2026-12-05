@@ -322,3 +322,12 @@ def test_quack_svg_frames_the_open_beak_on_a_background(cat):
     vb = re.search(r'viewBox="([^"]+)"', svg).group(1).split()
     assert vb[2] == vb[3]  # square
     assert '<rect' in svg and 'fill="#00205b"' in svg and 'id="sound" opacity="1"' in svg
+
+
+def test_catalog_version_follows_the_content(cat):
+    import copy, hashlib
+    from duckgen.builder import catalog_version
+    assert re.fullmatch(r"[0-9a-f]{10}", cat["version"])
+    assert catalog_version(cat) == cat["version"]  # the version does not hash itself
+    other = copy.deepcopy(cat); other["palettes"]["duck"]["bg"] = "grey"
+    assert catalog_version(other) != cat["version"]

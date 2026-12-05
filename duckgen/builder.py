@@ -57,6 +57,14 @@ def default_bg(plumage: dict) -> str:
     return max(("white", "yellow", "navy"), key=ratio)
 
 
+def catalog_version(cat: dict) -> str:
+    """Short hash of the catalog content (without its own version). Share previews carry it, so a new kit
+    gives new cached images."""
+    import hashlib
+    body = {k: v for k, v in cat.items() if k != "version"}
+    return hashlib.sha1(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:10]
+
+
 def _face_swap(face: str) -> dict:
     f = FACES[face]
     return dict(f) if isinstance(f, dict) else {"eye_l": f"eye_l_{f}", "eye_r": f"eye_r_{f}"}
@@ -253,6 +261,7 @@ def build_catalog(base, lib, pals, variants, curated) -> dict:
         cat["groups"].append(group)
     cat["starts"], cat["excluded"] = _starts(variants, cat["palettes"], cat["faces"], cat["beaks"], keys,
                                              group_of, singles, base, lib, pals)
+    cat["version"] = catalog_version(cat)
     return cat
 
 
