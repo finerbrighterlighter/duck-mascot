@@ -194,3 +194,41 @@ def test_quack_sound_starts_where_the_beak_opens(cat):
     starts = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
     keys = cat["quack"]["timeline"]["keys"]
     assert starts == [t for (t, d), (_, d2) in zip(keys, keys[1:]) if d == 0 and d2 > 0] == [0, 360]
+
+
+# Safari's AudioEncoder (AAC) hands over a whole ES descriptor as `description`, not the 2-byte
+# AudioSpecificConfig; muxed as is, players read "0 channels" and play no sound (owner's iPhone, 2026-12-05)
+SAFARI_AAC_DESCRIPTION = "038080802200000004808080144014001800000000000000000005808080021190068080800102"
+
+
+def test_video_aac_header_is_readable(tmp_path):
+    node = shutil.which("node") or str(Path.home() / ".config/nvm/versions/node/v25.9.0/bin/node")
+    if not Path(node).exists() or not shutil.which("ffprobe"):
+        pytest.skip("node or ffprobe not installed")
+    out = tmp_path / "a.mp4"
+    js = f"""
+import {{ createRequire }} from "module";
+import {{ writeFileSync }} from "fs";
+const {{ aacMeta }} = createRequire(import.meta.url)({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))});
+const {{ Muxer, ArrayBufferTarget }} = await import({json.dumps(str(ROOT / "duckgen/builder_web/vendor/mp4-muxer.mjs"))});
+const m = new Muxer({{ target: new ArrayBufferTarget(), fastStart: "in-memory", audio: {{ codec: "aac", numberOfChannels: 2, sampleRate: 48000 }} }});
+const meta = aacMeta({{ decoderConfig: {{ codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2,
+  description: Uint8Array.from(Buffer.from({json.dumps(SAFARI_AAC_DESCRIPTION)}, "hex")) }} }}, 48000, 2);
+const silent = Uint8Array.from(Buffer.from("21200340681c", "hex"));
+for (let i = 0; i < 50; i++) m.addAudioChunkRaw(silent, "key", i * 1024 / 48000 * 1e6, 1024 / 48000 * 1e6, i ? undefined : meta);
+m.finalize(); writeFileSync({json.dumps(str(out))}, Buffer.from(m.target.buffer));
+"""
+    subprocess.run([node, "--input-type=module", "-e", js], check=True, capture_output=True, text=True)
+    probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(out)],
+                                      capture_output=True, text=True, check=True).stdout)["streams"][0]
+    assert (probe["codec_name"], int(probe["sample_rate"]), probe["channels"]) == ("aac", 48000, 2)
+
+
+def test_video_aac_priming_delays_the_picture():
+    node = shutil.which("node") or str(Path.home() / ".config/nvm/versions/node/v25.9.0/bin/node")
+    if not Path(node).exists():
+        pytest.skip("node not installed")
+    js = (f'const {{videoDelayMs}} = require({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))});'
+          'process.stdout.write(JSON.stringify([videoDelayMs("aac", 48000), videoDelayMs("opus", 48000)]));')
+    aac, opus = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert aac == pytest.approx(44, abs=0.1) and opus == 0  # AAC: 2112 priming samples; Opus: pre-skip is in its header

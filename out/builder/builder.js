@@ -64,7 +64,18 @@ function quackStarts(cat) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts };
+/* AAC in MP4 needs the 2-byte AudioSpecificConfig (AAC-LC). Safari's AudioEncoder hands over a whole
+   ES descriptor instead; muxed as is, players find "0 channels" and stay silent. Always write our own. */
+const AAC_RATES = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+function aacMeta(meta, rate, channels) {
+  const f = AAC_RATES.indexOf(rate), asc = new Uint8Array([(2 << 3) | (f >> 1), ((f & 1) << 7) | (channels << 3)]);
+  return { ...meta, decoderConfig: { ...(meta && meta.decoderConfig), codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: channels, description: asc } };
+}
+/* AAC encoders put 2112 priming samples before the sound, and the MP4 has no edit list to skip them:
+   the picture starts that much later, so beak and quack stay together. Opus carries its pre-skip in its header. */
+function videoDelayMs(codec, rate) { return codec === "aac" ? 2112 / rate * 1000 : 0; }
+
+if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
@@ -301,7 +312,8 @@ if (typeof document !== "undefined") (function () {
     let failed = null;
     const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: (e) => { failed = e; } });
     venc.configure(vc.config);
-    const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { failed = e; } });
+    const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m && m.decoderConfig && ac.mux === "aac" ? aacMeta(m, rate, channels) : m),
+      error: (e) => { failed = e; } });
     aenc.configure(ac.config);
     // sound: mix every quack into one buffer as long as the video, offline
     const ctx = new OfflineAudioContext(channels, Math.round(rate * total / 1000), rate);
@@ -321,10 +333,10 @@ if (typeof document !== "undefined") (function () {
     const frameFor = quackImages();
     const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
     const g = canvas.getContext("2d");
-    const frames = Math.round(total * fps / 1000);
+    const frames = Math.round(total * fps / 1000), delay = videoDelayMs(ac.mux, rate);
     for (let i = 0; i < frames; i++) {
       const t = i * 1000 / fps;
-      g.drawImage(await frameFor(quackAngle(cat, t % cycle)), 0, 0, size, size);
+      g.drawImage(await frameFor(quackAngle(cat, (((t - delay) % cycle) + cycle) % cycle)), 0, 0, size, size);
       const vf = new VideoFrame(canvas, { timestamp: Math.round(t * 1000), duration: Math.round(1e6 / fps) });
       venc.encode(vf, { keyFrame: i % fps === 0 }); vf.close();
       if (venc.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 0));
