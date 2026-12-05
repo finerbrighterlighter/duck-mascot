@@ -255,3 +255,70 @@ def test_theme_color_matches_the_top_bar():
     yellow = re.search(r"--yellow:\s*(#[0-9a-f]{6})", css).group(1)
     assert "background: var(--yellow)" in css[css.index(".bar {"):css.index("}", css.index(".bar {"))]
     assert f'<meta name="theme-color" content="{yellow}">' in html
+
+
+def _lum(hexc):
+    c = [int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def test_each_colour_has_a_default_background(cat):
+    from duckgen.builder import BACKGROUNDS
+    from duckgen.ops import apply_variant
+    from duckgen.colour import palette_tones
+    for p, entry in cat["palettes"].items():
+        assert entry["bg"] in BACKGROUNDS, p
+        tones = palette_tones(apply_variant(p, VARIANTS[p], BASE, LIB, PALS, fit=False).palette)["plumage"]
+        body = sum(_lum(v) for v in tones.values()) / len(tones)
+        bg = _lum(BACKGROUNDS[entry["bg"]])
+        assert (max(body, bg) + 0.05) / (min(body, bg) + 0.05) >= 3, (p, entry["bg"])
+    assert cat["palettes"]["duck"]["bg"] != "yellow"  # the yellow duck never sits on yellow
+    assert cat["palettes"]["navy"]["bg"] != "navy"
+
+
+def _node(js):
+    node = shutil.which("node") or str(Path.home() / ".config/nvm/versions/node/v25.9.0/bin/node")
+    if not Path(node).exists():
+        pytest.skip("node not installed")
+    return json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
+
+
+def _with_cat(cat, body):
+    """Run `body` in Node with `cat` (the catalog) and builder.js's shared functions in scope."""
+    tmp = Path(subprocess.run(["mktemp", "--suffix=.json"], capture_output=True, text=True).stdout.strip())
+    tmp.write_text(json.dumps(cat))
+    try:
+        return _node(f'const B = require({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))});'
+                     f'const cat = JSON.parse(require("fs").readFileSync({json.dumps(str(tmp))}, "utf8"));'
+                     f'process.stdout.write(JSON.stringify((() => {{ {body} }})()));')
+    finally:
+        tmp.unlink()
+
+
+def test_link_parameters_read_and_write_one_way(cat):
+    hat = next(g for g in cat["groups"] if g["id"] == "hat")["options"][0]["id"]
+    multi = next(g for g in cat["groups"] if g["multi"])
+    a, b = multi["options"][0]["id"], multi["options"][1]["id"]
+    q = f"bg=yellow&{multi['id']}={b},{a},nope&c=navy&hat={hat},x&zz=1&f=bogus"
+    out = _with_cat(cat, f'const r = B.readSel(cat, {json.dumps(q)}); return [r, B.selQuery(cat, r.sel), B.readSel(cat, B.selQuery(cat, r.sel)).sel];')
+    r, canon, again = out
+    assert r["sel"]["palette"] == "navy" and r["sel"]["picks"]["hat"] == [hat] and r["sel"]["bg"] == "yellow"
+    assert r["sel"]["picks"][multi["id"]] == sorted([a, b])  # stacking never depends on order, so links sort
+    assert set(r["dropped"]) == {f"{multi['id']}=nope", "f=bogus", "hat=x"}  # zz is not a builder key: ignored
+    assert again == r["sel"] and canon.startswith("c=navy")
+
+
+def test_background_follows_the_colour_until_chosen(cat):
+    out = _with_cat(cat, 'return [B.bgOf(cat, B.readSel(cat, "c=navy").sel), B.bgOf(cat, B.readSel(cat, "c=navy&bg=grey").sel),'
+                         ' B.readSel(cat, "c=navy").sel.bg, B.selQuery(cat, B.readSel(cat, "c=navy").sel), B.BGS];')
+    auto, chosen, stored, query, bgs = out
+    assert auto == cat["palettes"]["navy"]["bg"] and chosen == "grey" and stored is None and "bg" not in query
+    assert bgs == cat["backgrounds"]
+
+
+def test_quack_svg_frames_the_open_beak_on_a_background(cat):
+    svg = _with_cat(cat, 'return B.quackSvg(cat, B.readSel(cat, "c=red").sel, 18, true, "#00205b", false);')
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1).split()
+    assert vb[2] == vb[3]  # square
+    assert '<rect' in svg and 'fill="#00205b"' in svg and 'id="sound" opacity="1"' in svg

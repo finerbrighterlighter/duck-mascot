@@ -75,15 +75,90 @@ function aacMeta(meta, rate, channels) {
    the picture starts that much later, so beak and quack stay together. Opus carries its pre-skip in its header. */
 function videoDelayMs(codec, rate) { return codec === "aac" ? 2112 / rate * 1000 : 0; }
 
-if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs };
+/* ---- shared by the page, the share view and the Worker ---- */
+const BGS = { white: "#ffffff", grey: "#f2f2f2", yellow: "#ffdc00", navy: "#00205b" };  // = catalog "backgrounds" (tested)
+
+/* the duck in a link: ?c=navy&f=wink&b=open&l=1&bg=navy&<group>=<id>,<id>. Unknown values drop (listed in
+   `dropped`); unknown keys are ignored. bg is null until someone picks one: then bgOf() follows the colour. */
+function readSel(cat, search) {
+  const q = new URLSearchParams(search), dropped = [];
+  const ok = (key, set, dflt) => { const v = q.get(key); if (v === null) return dflt; if (set.has(v)) return v; dropped.push(`${key}=${v}`); return dflt; };
+  const sel = { palette: ok("c", new Set(Object.keys(cat.palettes)), "duck"), face: ok("f", new Set(Object.keys(cat.faces)), "open"),
+    beak: ok("b", new Set(Object.keys(cat.beaks)), "closed"), left: q.get("l") === "1", bg: ok("bg", new Set(Object.keys(BGS)), null), picks: {} };
+  for (const g of cat.groups) {
+    const v = q.get(g.id); if (!v) continue;
+    const ids = new Set(g.options.map((o) => o.id));
+    let list = [...new Set(v.split(","))].filter((id) => ids.has(id) || (dropped.push(`${g.id}=${id}`), false));
+    list = g.multi ? list.sort() : list.slice(0, 1);
+    if (list.length) sel.picks[g.id] = list;
+  }
+  return { sel, dropped };
+}
+function selQuery(cat, sel) {
+  const q = new URLSearchParams();
+  if (sel.palette !== "duck") q.set("c", sel.palette);
+  if (sel.face !== "open") q.set("f", sel.face);
+  if (sel.beak !== "closed") q.set("b", sel.beak);
+  if (sel.left) q.set("l", "1");
+  if (sel.bg) q.set("bg", sel.bg);
+  for (const g of cat.groups) {
+    const list = (sel.picks || {})[g.id] || [];
+    if (list.length) q.set(g.id, (g.multi ? list.slice().sort() : list).join(","));
+  }
+  return q.toString();
+}
+function bgOf(cat, sel) { return sel.bg || (cat.palettes[sel.palette] || {}).bg || "white"; }
+
+function boxOf(layers, left) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const l of layers) {
+    const [a, b, c, d] = l.box;
+    x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d);
+  }
+  if (left) [x0, x1] = [512 - x1, 512 - x0];
+  return [x0, y0, x1, y1];
+}
+function square(box, pad, min) {
+  const [x0, y0, x1, y1] = box;
+  const size = Math.max(x1 - x0, y1 - y0, min || 0) * (1 + 2 * pad);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return `${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)} ${size.toFixed(1)} ${size.toFixed(1)}`;
+}
+/* one quack frame as a framed SVG: square view with room for the open beak and the sound lines;
+   bg = a colour or null (transparent); smil = the looping animation for the animated SVG download */
+function quackSvg(cat, sel, deg, show, bg, smil) {
+  const layers = quackLayers(cat, sel);
+  const vb = square(boxOf(layers, sel.left), 0.05);
+  const head = cat.head.replace('viewBox="0 0 512 512"', `viewBox="${vb}"`);
+  const [vx, vy, vw, vh] = vb.split(" ");
+  const rect = bg ? `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${bg}"/>` : "";
+  const flip = sel.left ? ' transform="translate(512 0) scale(-1 1)"' : "";
+  let body = quackBody(cat, layers, deg, show);
+  if (smil) {
+    const { cycle, keys } = cat.quack.timeline, [hx, hy] = cat.quack.hinge, open = cat.quack.openDeg;
+    const kt = keys.map(([t]) => (t / cycle).toFixed(4)).join(";");
+    const rot = keys.map(([, d]) => `${d} ${hx} ${hy}`).join(";");
+    const op = keys.map(([, d]) => (d / open).toFixed(2)).join(";");
+    const anim = () => `dur="${cycle / 1000}s" repeatCount="indefinite" keyTimes="${kt}" values="VALUES" calcMode="linear"`;
+    body = body.replace(/(<g id="beak-lower" transform="[^"]*">)/, `$1<animateTransform attributeName="transform" type="rotate" ${anim().replace("VALUES", rot)}/>`)
+      .replace(/(<g id="(beak-mouth|sound)" opacity="0">)/g, `$1<animate attributeName="opacity" ${anim().replace("VALUES", op)}/>`);
+    body = body.replace(/(<g id="beak-lower") transform="[^"]*"/, "$1");  // the animation owns the transform
+  }
+  return `${head}${rect}<g${flip}>${body}</g></svg>`;
+}
+function quackBlockedBy(cat, sel) {
+  return cat.quack.blocks.some((id) => Object.values(sel.picks || {}).some((l) => l.includes(id)));
+}
+
+if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs,
+  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
   const $ = (s, root) => (root || document).querySelector(s);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BGS = { white: "#ffffff", grey: "#f2f2f2", yellow: "#ffdc00", navy: "#00205b" };
   let cat = null;
-  let state = { palette: "duck", face: "open", beak: "closed", picks: {}, left: false, bg: "white" };
+  let state = { palette: "duck", face: "open", beak: "closed", picks: {}, left: false, bg: null };  // bg null: follows the colour
   let tab = "start";
   const undo = [], redo = [];
   let lastGroup = null, lastTime = 0;
@@ -104,21 +179,6 @@ if (typeof document !== "undefined") (function () {
   function stepForward() { if (!redo.length) return; undo.push(clone(state)); state = redo.pop(); lastGroup = null; render(); }
 
   /* ---- geometry ---- */
-  function boxOf(layers, left) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const l of layers) {
-      const [a, b, c, d] = l.box;
-      x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d);
-    }
-    if (left) [x0, x1] = [512 - x1, 512 - x0];
-    return [x0, y0, x1, y1];
-  }
-  function square(box, pad, min) {
-    const [x0, y0, x1, y1] = box;
-    const size = Math.max(x1 - x0, y1 - y0, min || 0) * (1 + 2 * pad);
-    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    return `${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)} ${size.toFixed(1)} ${size.toFixed(1)}`;
-  }
   function svgDoc(layers, viewBox, left, bg, withIds) {
     const head = cat.head.replace('viewBox="0 0 512 512"', `viewBox="${viewBox}"`);
     const body = layers.map((l) => withIds ? `<g id="${l.id}">${l.svg}</g>` : `<g>${l.svg}</g>`).join("");
@@ -153,11 +213,7 @@ if (typeof document !== "undefined") (function () {
   }
 
   /* ---- quack ---- */
-  const quackBlocked = () => {
-    const blocks = new Set(cat.quack.blocks);
-    for (const ids of Object.values(state.picks)) for (const id of ids) if (blocks.has(id)) return true;
-    return false;
-  };
+  const quackBlocked = () => quackBlockedBy(cat, state);
   const voices = [];
   function quackSound() {
     if (!voices.length) for (let i = 0; i < 3; i++) { const a = new Audio("sounds/quack.mp3"); a.preload = "auto"; voices.push(a); }
@@ -191,31 +247,9 @@ if (typeof document !== "undefined") (function () {
   }
 
   /* animated downloads: frame boxes include the open beak and the sound lines */
-  function quackView() {
-    const layers = quackLayers(cat, state);
-    return square(boxOf(layers, state.left), 0.05);
-  }
-  function quackDoc(deg, show, bg, smil) {
-    const vb = quackView();
-    const head = cat.head.replace('viewBox="0 0 512 512"', `viewBox="${vb}"`);
-    const [vx, vy, vw, vh] = vb.split(" ");
-    const rect = bg ? `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${bg}"/>` : "";
-    const flip = state.left ? ' transform="translate(512 0) scale(-1 1)"' : "";
-    let body = quackBody(cat, quackLayers(cat, state), deg, show);
-    if (smil) {
-      const { cycle, keys } = cat.quack.timeline, [hx, hy] = cat.quack.hinge, open = cat.quack.openDeg;
-      const kt = keys.map(([t]) => (t / cycle).toFixed(4)).join(";");
-      const rot = keys.map(([, d]) => `${d} ${hx} ${hy}`).join(";");
-      const op = keys.map(([, d]) => (d / open).toFixed(2)).join(";");
-      const anim = (attr, values) => `dur="${cycle / 1000}s" repeatCount="indefinite" keyTimes="${kt}" values="${values}" calcMode="linear"`;
-      body = body.replace(/(<g id="beak-lower" transform="[^"]*">)/, `$1<animateTransform attributeName="transform" type="rotate" ${anim("transform", rot)}/>`)
-        .replace(/(<g id="(beak-mouth|sound)" opacity="0">)/g, `$1<animate attributeName="opacity" ${anim("opacity", op)}/>`);
-      body = body.replace(/(<g id="beak-lower") transform="[^"]*"/, "$1");  // the animation owns the transform
-    }
-    return `${head}${rect}<g${flip}>${body}</g></svg>`;
-  }
+  const quackDoc = (deg, show, bg, smil) => quackSvg(cat, state, deg, show, bg, smil);
   function exportQuackSvg() {
-    const bg = $("#with-bg").checked ? BGS[state.bg] : null;
+    const bg = $("#with-bg").checked ? BGS[bgOf(cat, state)] : null;
     const doc = quackDoc(0, false, bg, true).replace('width="512" height="512"', 'width="1024" height="1024"');
     download("duck-quack.svg", new Blob([`<!-- ${cat.credit} -->\n${doc}\n`], { type: "image/svg+xml" }));
   }
@@ -236,7 +270,7 @@ if (typeof document !== "undefined") (function () {
     try {
       const { GIFEncoder, quantize, applyPalette } = await import("./vendor/gifenc.esm.js");
       const size = 512, step = 40, { cycle } = cat.quack.timeline, open = cat.quack.openDeg;
-      const bg = $("#with-bg").checked ? BGS[state.bg] : null;  // no background: transparent GIF
+      const bg = $("#with-bg").checked ? BGS[bgOf(cat, state)] : null;  // no background: transparent GIF
       const frames = [];
       for (let t = 0; t < cycle; t += step) {
         const d = Math.round(quackAngle(cat, t) * 100) / 100;
@@ -280,7 +314,7 @@ if (typeof document !== "undefined") (function () {
   }
   const VIDEO = { size: 720, fps: 30, cycles: 2 };
   function quackImages() {
-    const open = cat.quack.openDeg, bg = BGS[state.bg], images = new Map();
+    const open = cat.quack.openDeg, bg = BGS[bgOf(cat, state)], images = new Map();
     return async (d) => {
       const k = d.toFixed(1);
       if (!images.has(k)) images.set(k, await svgToImage(quackDoc(+k, false, bg, false)
@@ -413,7 +447,7 @@ if (typeof document !== "undefined") (function () {
     const el = $("svg", stage);
     el.removeAttribute("width"); el.removeAttribute("height");
     el.setAttribute("role", "img"); el.setAttribute("aria-label", describe());
-    stage.dataset.bg = state.bg;
+    stage.dataset.bg = bgOf(cat, state);
     if (animate && !REDUCED && el.animate) {
       const groups = el.querySelectorAll(":scope > g > g");
       groups.forEach((g, i) => {
@@ -475,14 +509,8 @@ if (typeof document !== "undefined") (function () {
   }
 
   function syncUrl() {
-    const q = new URLSearchParams();
-    if (state.palette !== "duck") q.set("c", state.palette);
-    if (state.face !== "open") q.set("f", state.face);
-    if (state.beak !== "closed") q.set("b", state.beak);
-    if (state.left) q.set("l", "1");
-    if (state.bg !== "white") q.set("bg", state.bg);
-    for (const g of cat.groups) if ((state.picks[g.id] || []).length) q.set(g.id, state.picks[g.id].join(","));
-    history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
+    const q = selQuery(cat, state);
+    history.replaceState(null, "", q ? "?" + q : location.pathname);
   }
 
   function render(animate) {
@@ -493,7 +521,7 @@ if (typeof document !== "undefined") (function () {
     const blocked = quackBlocked();
     for (const id of ["#quack", "#dl-gif", "#dl-video", "#dl-quack-svg"]) $(id).disabled = blocked;
     for (const id of ["#quack", "#dl-gif", "#dl-video", "#dl-quack-svg"]) $(id).title = blocked ? "Take off the item on the beak to quack" : "";
-    for (const b of document.querySelectorAll("#bgs input")) b.checked = b.value === state.bg;
+    for (const b of document.querySelectorAll("#bgs input")) b.checked = b.value === bgOf(cat, state);
     syncUrl();
   }
 
@@ -510,7 +538,7 @@ if (typeof document !== "undefined") (function () {
   function exportSvg(size) {
     const { layers } = sortedLayers(cat, state);
     const vb = square(boxOf(layers, state.left), 0.06);
-    const bg = $("#with-bg").checked ? BGS[state.bg] : null;
+    const bg = $("#with-bg").checked ? BGS[bgOf(cat, state)] : null;
     const doc = svgDoc(layers, vb, state.left, bg, true).replace('width="512" height="512"', `width="${size}" height="${size}"`);
     return `<!-- ${cat.credit} -->\n${doc}\n`;
   }
@@ -611,21 +639,8 @@ if (typeof document !== "undefined") (function () {
   }
 
   function fromUrl() {
-    const q = new URLSearchParams(location.search);
-    const dropped = [];
-    const ok = (v, set, key) => { if (v === null) return null; if (set.has(v)) return v; dropped.push(`${key}=${v}`); return null; };
-    state.palette = ok(q.get("c"), new Set(Object.keys(cat.palettes)), "c") || "duck";
-    state.face = ok(q.get("f"), new Set(Object.keys(cat.faces)), "f") || "open";
-    state.beak = ok(q.get("b"), new Set(Object.keys(cat.beaks)), "b") || "closed";
-    state.left = q.get("l") === "1";
-    state.bg = ok(q.get("bg"), new Set(Object.keys(BGS)), "bg") || "white";
-    for (const g of cat.groups) {
-      const v = q.get(g.id); if (!v) continue;
-      const ids = new Set(g.options.map((o) => o.id));
-      let list = v.split(",").filter((id) => ids.has(id) || (dropped.push(`${g.id}=${id}`), false));
-      if (!g.multi) list = list.slice(0, 1);
-      if (list.length) state.picks[g.id] = list;
-    }
+    const { sel, dropped } = readSel(cat, location.search);
+    state = sel;
     if (dropped.length) say(`This link has parts the builder does not know (${dropped.join(", ")}). They were left out.`);
   }
 

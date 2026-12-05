@@ -27,6 +27,8 @@ FACES = {
     "sad": "sad", "angry": "angry", "dizzy": "dizzy",
 }
 BEAKS = {"closed": {}, "open": {"beak": "beak_open"}}
+# Stage and download backgrounds; builder.js BGS holds the same values (tested).
+BACKGROUNDS = {"white": "#ffffff", "grey": "#f2f2f2", "yellow": "#ffdc00", "navy": "#00205b"}
 SKIP_PROPS = {"tucked_feet", "wings"}  # pose parts, or parts coloured by the duck's palette
 START_OPS = {"palette", "recolour", "swap", "add"}
 DUCK = ["shadow", "foot_r", "foot_l", "body", "tail", "head", "beak", "eye_l", "eye_r"]
@@ -39,6 +41,20 @@ _O, _H, _C, _GAP = TIMING["openMs"], TIMING["holdMs"], TIMING["closeMs"], 80
 _Q2 = _O + _H + _C + _GAP  # second quack starts here
 QUACK_TIMELINE = {"cycle": 1600, "keys": [[0, 0], [_O, OPEN_DEG], [_O + _H, OPEN_DEG], [_O + _H + _C, 0], [_Q2, 0],
                                           [_Q2 + _O, OPEN_DEG], [_Q2 + _O + _H, OPEN_DEG], [_Q2 + _O + _H + _C, 0], [1600, 0]]}
+
+
+def _luminance(hexc: str) -> float:
+    c = [int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def default_bg(plumage: dict) -> str:
+    """The background with the most contrast to the duck's body (white, yellow or navy).
+    Grey stays a manual choice: it is never the best contrast."""
+    body = sum(_luminance(v) for v in plumage.values()) / len(plumage)
+    ratio = lambda k: (max(body, _luminance(BACKGROUNDS[k])) + 0.05) / (min(body, _luminance(BACKGROUNDS[k])) + 0.05)
+    return max(("white", "yellow", "navy"), key=ratio)
 
 
 def _face_swap(face: str) -> dict:
@@ -185,11 +201,12 @@ def build_catalog(base, lib, pals, variants, curated) -> dict:
         raise ValueError(f"builder: model/builder.json is out of date: not grouped {sorted(missing)}, "
                          f"gone {sorted(unknown)}")
     canvas = _canvas(base, lib, pals, options)
-    cat = {"canvas": canvas, "head": HEAD, "palettes": {}, "faces": {}, "beaks": {}, "groups": [],
+    cat = {"canvas": canvas, "head": HEAD, "backgrounds": BACKGROUNDS, "palettes": {}, "faces": {}, "beaks": {}, "groups": [],
            "credit": "Duck mascot by Htun Teza, CC BY 4.0, https://github.com/finerbrighterlighter/duck-mascot"}
     for p, label in curated["palettes"].items():
         svg, m = _render_on(canvas, p, variants[p], base, lib, pals)
-        cat["palettes"][p] = {"label": label, "spec": variants[p],
+        plumage = palette_tones(apply_variant(p, variants[p], base, lib, pals, fit=False).palette)["plumage"]
+        cat["palettes"][p] = {"label": label, "spec": variants[p], "bg": default_bg(plumage),
                               "layers": _layers(svg, m, lambda g, part: g in Z and g not in FACE_PARTS, factor)}
     for face, label in curated["faces"].items():
         cat["faces"][face] = {"label": label, "swap": _face_swap(face), "layers": {}}
