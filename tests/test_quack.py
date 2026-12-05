@@ -37,6 +37,19 @@ def test_meta():
     assert set(META["files"]) == set(FILES)
 
 
+def test_timing_matches_builder_and_sound():
+    from duckgen.builder import QUACK_TIMELINE
+    t = META["timing"]
+    keys = QUACK_TIMELINE["keys"]
+    assert (t["openMs"], t["holdMs"], t["closeMs"]) == (keys[1][0], keys[2][0] - keys[1][0], keys[3][0] - keys[2][0])
+    assert t["soundStartMs"] == 0  # the sound starts on the frame where the beak starts to open
+    assert t["soundStartMs"] < t["soundPeakMs"] < t["openMs"] < t["soundEndMs"] < t["openMs"] + t["holdMs"]
+    css = META["css"]
+    assert f"transform {t['openMs'] / 1000:g}s linear" in css and f"opacity {t['openMs'] / 1000:g}s linear" in css
+    assert ".12s" not in css
+    assert META["sound"] == "quack/quack.mp3"
+
+
 def _alpha(svg, vb=None, size=256):
     if vb:  # render the master in the quack file's frame
         svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{" ".join(f"{v:g}" for v in vb)}"', svg, count=1)
@@ -60,3 +73,5 @@ def test_build_writes_quack_and_manifest(tmp_path):
     assert m["hinge"] == META["hinge"] and m["ids"]["beakLower"] == "beak-lower"
     for f in m["files"].values():
         assert (tmp_path / f["file"]).is_file()
+    snd = tmp_path / m["sound"]
+    assert snd.read_bytes() == (ROOT / "duckgen/builder_web/sounds/quack.mp3").read_bytes()

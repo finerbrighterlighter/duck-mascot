@@ -89,6 +89,7 @@ def build(out: Path, variants_path: Path) -> None:
         for qname, qsvg in qfiles.items():
             (out / "quack" / f"{qname}.svg").write_text(qsvg)
         (out / "quack" / "quack.json").write_text(json.dumps(qmeta, indent=1) + "\n")
+        (out / "quack" / "quack.mp3").write_bytes((Path(__file__).parent / "builder_web/sounds/quack.mp3").read_bytes())
     (out / "views").mkdir(parents=True, exist_ok=True)
     for name in write_3d(out / "3d", variants, base, lib, pals):
         v = apply_variant(name, variants[name], base, lib, pals, fit=False)

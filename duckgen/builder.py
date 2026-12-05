@@ -18,7 +18,7 @@ from .colour import palette_tones
 from .geometry import COS30
 from .model import Model
 from .ops import _fit, apply_variant
-from .quack import OPEN_DEG, beak_pieces
+from .quack import OPEN_DEG, TIMING, beak_pieces
 from .render import HEAD, render
 
 FACES = {
@@ -35,8 +35,10 @@ FACE_PARTS = ("eye_l", "eye_r", "beak")
 # quack: beak layers replace the beak; z keeps them between the head (50) and the eyes (70)
 QUACK_Z = {"beak-mouth": 59.97, "beak-lower": 59.98, "beak-upper": 60, "sound": 99}
 # one cycle: open, hold, close, wait, open, hold, close, rest (ms, degrees)
-QUACK_TIMELINE = {"cycle": 1600, "keys": [[0, 0], [80, OPEN_DEG], [200, OPEN_DEG], [280, 0], [360, 0], [440, OPEN_DEG],
-                                          [560, OPEN_DEG], [640, 0], [1600, 0]]}
+_O, _H, _C, _GAP = TIMING["openMs"], TIMING["holdMs"], TIMING["closeMs"], 80
+_Q2 = _O + _H + _C + _GAP  # second quack starts here
+QUACK_TIMELINE = {"cycle": 1600, "keys": [[0, 0], [_O, OPEN_DEG], [_O + _H, OPEN_DEG], [_O + _H + _C, 0], [_Q2, 0],
+                                          [_Q2 + _O, OPEN_DEG], [_Q2 + _O + _H, OPEN_DEG], [_Q2 + _O + _H + _C, 0], [1600, 0]]}
 
 
 def _face_swap(face: str) -> dict:

@@ -355,13 +355,24 @@ Every file has the same groups. The closed beak is split at mid height; at rest 
 | `#sound` | Sound lines at the beak tip, `opacity="0"` |
 
 ```css
-#beak-lower { transition: transform .12s }
-#beak-mouth, #sound { transition: opacity .12s }
+#beak-lower { transition: transform .08s linear }
+#beak-mouth, #sound { transition: opacity .08s linear }
 .quacking #beak-lower { transform: rotate(18deg) }
 .quacking #beak-mouth, .quacking #sound { opacity: 1 }
 ```
 
-`out/manifest.json` has the same facts under `quack`: the files, group ids, hinge point, open angle, `viewBox` and this CSS. Each file is about 1.2 KB gzipped, with no raster, script or SMIL. `duckgen/quack.py` builds them; `tests/test_quack.py` checks the contract.
+One quack, the same in the kit, the duck builder and its video download:
+
+| Step | Time |
+|---|---|
+| Add `.quacking` and start `quack.mp3`, in the same frame | 0 ms |
+| Beak fully open (sound peaks at 35 ms) | 80 ms |
+| Remove `.quacking` (sound ends at 160 ms) | 200 ms |
+| Beak closed | 280 ms |
+
+`out/quack/quack.mp3` is the same sound as the builder's (0.17 s). Under reduced motion, play the sound and skip the class.
+
+`out/manifest.json` has the same facts under `quack`: the files, group ids, hinge point, open angle, `viewBox`, this CSS, the `timing` (ms) and the `sound` file. Each file is about 1.2 KB gzipped, with no raster, script or SMIL. `duckgen/quack.py` builds them; `tests/test_quack.py` checks the contract.
 
 ## Duck builder
 

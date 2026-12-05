@@ -23,6 +23,10 @@ from .render import items_of
 from .sort import depth_order
 
 OPEN_DEG = 18
+# One quack, in ms. Shared by the kit CSS, the duck builder and its downloads.
+# quack.mp3 starts 5 ms into the file, peaks at 35 ms and ends at 160 ms:
+# start it on the frame where the beak starts to open.
+TIMING = {"openMs": 80, "holdMs": 120, "closeMs": 80, "soundStartMs": 0, "soundPeakMs": 35, "soundEndMs": 160}
 FILLED = {"quack": "duck", "quack-station": "station", "quack-navy": "navy"}
 LINES = {"quack-blueprint": "#00205b", "quack-blueprint-white": "#ffffff"}
 MARGIN = 8
@@ -197,7 +201,9 @@ def quack_svgs(base0: Model, lib: dict, palettes: dict, variants: dict) -> tuple
                             "palette" if tones else "ink": FILLED.get(name) or LINES[name]}
     meta = {"viewBox": view, "hinge": list(hinge), "openDeg": OPEN_DEG,
             "ids": {"beakUpper": "beak-upper", "beakLower": "beak-lower", "mouth": "beak-mouth", "sound": "sound"},
-            "css": ("#beak-lower{transition:transform .12s} #beak-mouth,#sound{transition:opacity .12s} "
+            "timing": TIMING, "sound": "quack/quack.mp3",
+            "css": (f"#beak-lower{{transition:transform {TIMING['openMs'] / 1000:g}s linear}} "
+                    f"#beak-mouth,#sound{{transition:opacity {TIMING['openMs'] / 1000:g}s linear}} "
                     f".quacking #beak-lower{{transform:rotate({OPEN_DEG}deg)}} .quacking #beak-mouth,.quacking #sound{{opacity:1}}"),
             "files": meta_files}
     return files, meta
