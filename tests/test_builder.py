@@ -247,3 +247,11 @@ def test_download_url_lives_long_enough_to_view():
     body = body[:body.index("\n  }")]
     delay = int(re.search(r"revokeObjectURL\(a\.href\), (\d+)\)", body).group(1))
     assert delay >= 60000  # the Download / View dialog waits for the visitor
+
+
+def test_theme_color_matches_the_top_bar():
+    html = (ROOT / "duckgen/builder_web/index.html").read_text()
+    css = (ROOT / "duckgen/builder_web/builder.css").read_text()
+    yellow = re.search(r"--yellow:\s*(#[0-9a-f]{6})", css).group(1)
+    assert "background: var(--yellow)" in css[css.index(".bar {"):css.index("}", css.index(".bar {"))]
+    assert f'<meta name="theme-color" content="{yellow}">' in html
