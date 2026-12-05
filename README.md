@@ -2,6 +2,8 @@
 
 A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 116 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
+**Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
+
 ![All variants on four backgrounds](out/contact-sheet.png)
 
 ## Quick start
@@ -332,6 +334,20 @@ The lines follow the blueprint variants: 2 px face outlines, 1 px dashed face di
 Paths are relative to `out/`. `scroll` and `scrollJson` appear for the base ducks only. The kit holds no dates: the site decides which duck shows when.
 
 ## Duck builder
+
+**Live: [duck.htunteza.com](https://duck.htunteza.com)**
+
+The duck builder is a one-page web app: pick a starting duck, change its colour, face and items, then download the duck as SVG or PNG, or share a link to it. Everything runs in the visitor's browser. The server only hands out static files, so there is no account, no upload and no tracking.
+
+### Build and run it
+
+1. Build the kit and the page: `python -m duckgen build`. The page lands in `out/builder/`.
+2. Try it locally: `python -m http.server -d out/builder 8000`, then open `http://localhost:8000`.
+3. Host it anywhere that serves static files. The live copy is a Cloudflare Worker with static assets; its deploy script is kept outside this repository, because it holds account settings.
+
+The page sends `noindex` (header and meta tag), so search engines do not list it.
+
+### How it works
 
 `out/builder/` is a static page that builds a duck from parts. The duck stays on screen; the parts sit in tabs: Start (every kit duck the builder can express), Colour, Face (expression, open beak, face left), Hat, Eyes, Neck, Outfit, Holding, Ground, Flag and Extras. Each tile shows the option on your current duck. Undo and redo (Ctrl+Z, Ctrl+Shift+Z), Random and Remove items help you try things. Downloads give SVG or PNG (transparent, or with the stage background). More gives a share link and "Save as a kit variant", a line for `model/variants.json`.
 
