@@ -363,3 +363,11 @@ def test_hidden_attribute_always_hides():
     """A class with its own display (.share, .bgs label) must not show an element that has `hidden`."""
     css = (ROOT / "duckgen/builder_web/builder.css").read_text()
     assert re.search(r"\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}", css)
+
+
+def test_phone_header_is_the_top_sticky_element():
+    """iOS Safari 26 tints its top bar from the sticky element at the top edge: on phones that is the yellow header."""
+    css = (ROOT / "duckgen/builder_web/builder.css").read_text()
+    phone = css[css.index("@media (max-width: 760px)"):]
+    assert re.search(r"\.bar \{ position: sticky; top: 0;", phone)
+    assert re.search(r"\.side \{ position: sticky; top: var\(--bar", phone)

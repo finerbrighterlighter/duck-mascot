@@ -89,7 +89,12 @@ footer { padding: var(--gap); font-size: var(--step--1); border-top: 2px solid v
 @media (max-width: 760px) {
   html { scroll-padding-top: calc(var(--sticky, 50svh) + .5rem); }  /* focus never hides under the sticky stage */
   .bench { grid-template-columns: 1fr; padding: .6rem; gap: .6rem; }
-  .side { position: sticky; top: 0; z-index: 4; background: var(--white); padding-bottom: .3rem; }
+  /* iOS Safari 26 tints its top bar from the sticky element at the top edge, not from theme-color:
+     the yellow header stays on top, the duck sits right under it */
+  .bar { position: sticky; top: 0; z-index: 5; padding: .45rem .6rem; }
+  .bar img { width: 24px; height: 24px; }
+  .bar h1 { font-size: var(--step-1); }
+  .side { position: sticky; top: var(--bar, 0px); z-index: 4; background: var(--white); padding-bottom: .3rem; }
   #stage { height: 35svh; aspect-ratio: auto; width: 100%; }
   .actions { position: relative; }
   .more { position: static; }

@@ -594,9 +594,9 @@ if (typeof document !== "undefined") (function () {
 
   function trackSticky() {
     // the sticky stage's real height, so scrolled-to tiles and focus never sit under it
-    const side = $(".side");
-    const set = () => document.documentElement.style.setProperty("--sticky", side.offsetHeight + "px");
-    if (window.ResizeObserver) new ResizeObserver(set).observe(side);
+    const side = $(".side"), bar = $(".bar"), root = document.documentElement.style;
+    const set = () => { root.setProperty("--bar", bar.offsetHeight + "px"); root.setProperty("--sticky", side.offsetHeight + bar.offsetHeight + "px"); };
+    if (window.ResizeObserver) { const ro = new ResizeObserver(set); ro.observe(side); ro.observe(bar); }
     set();
   }
 
