@@ -221,9 +221,9 @@ if (typeof document !== "undefined") (function () {
     try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* no sound is fine */ }
   }
   let quackRun = 0;
-  function quack() {
+  function quack(silent) {
     if (quackBlocked()) return;
-    quackSound();
+    if (!silent) quackSound();
     if (REDUCED) return;  // sound only; the beak does not move
     const run = ++quackRun;
     const { layers } = sortedLayers(cat, state);
@@ -265,12 +265,10 @@ if (typeof document !== "undefined") (function () {
       img.src = dataUrl(svg);
     });
   }
-  async function exportQuackGif() {
-    const btn = $("#dl-gif"); btn.disabled = true; say("Making the GIF…");
-    try {
+  /* the quacking duck as a GIF Blob; bg = a colour, or null for a transparent GIF */
+  async function makeQuackGif(bg) {
       const { GIFEncoder, quantize, applyPalette } = await import("./vendor/gifenc.esm.js");
       const size = 512, step = 40, { cycle } = cat.quack.timeline, open = cat.quack.openDeg;
-      const bg = $("#with-bg").checked ? BGS[bgOf(cat, state)] : null;  // no background: transparent GIF
       const frames = [];
       for (let t = 0; t < cycle; t += step) {
         const d = Math.round(quackAngle(cat, t) * 100) / 100;
@@ -290,7 +288,12 @@ if (typeof document !== "undefined") (function () {
       frames.forEach((f, i) => gif.writeFrame(applyPalette(pixels[i], palette, fmt), size, size,
         clear >= 0 ? { palette, delay: f.delay, transparent: true, transparentIndex: clear } : { palette, delay: f.delay }));
       gif.finish();
-      download("duck-quack.gif", new Blob([gif.bytes()], { type: "image/gif" }));
+      return new Blob([gif.bytes()], { type: "image/gif" });
+  }
+  async function exportQuackGif() {
+    const btn = $("#dl-gif"); btn.disabled = true; say("Making the GIF…");
+    try {
+      download("duck-quack.gif", await makeQuackGif($("#with-bg").checked ? BGS[bgOf(cat, state)] : null));  // no background: transparent
       say("GIF ready.");
     } catch (e) {
       say("The GIF could not be made in this browser. The animated SVG still works.");
@@ -380,13 +383,18 @@ if (typeof document !== "undefined") (function () {
     muxer.finalize();
     return new Blob([muxer.target.buffer], { type: "video/mp4" });
   }
+  /* the quacking duck as a video with sound: { blob, ext }, or null when this browser cannot make one */
+  async function makeQuackVideo() {
+    const mp4 = window.VideoEncoder && window.AudioEncoder && window.OfflineAudioContext ? await encodeQuackMp4() : null;
+    return mp4 ? { blob: mp4, ext: "mp4" } : recordQuackVideo();
+  }
   async function exportQuackVideo() {
     const btn = $("#dl-video");
     btn.disabled = true; say("Making the video…");
     try {
-      const mp4 = window.VideoEncoder && window.AudioEncoder && window.OfflineAudioContext ? await encodeQuackMp4() : null;
-      if (mp4) { download("duck-quack.mp4", mp4); say("Video ready (MP4 with sound)."); return; }
-      await recordQuackVideo();
+      const v = await makeQuackVideo();
+      if (!v) { say("This browser cannot make video. Try the GIF."); return; }
+      download(`duck-quack.${v.ext}`, v.blob); say(v.ext === "mp4" ? "Video ready (MP4 with sound)." : "Video ready (WebM with sound).");
     } catch (e) {
       say("The video could not be made in this browser. Try the GIF.");
     } finally { btn.disabled = quackBlocked(); }
@@ -394,7 +402,7 @@ if (typeof document !== "undefined") (function () {
   /* fallback for browsers without WebCodecs: record in real time, frames drawn on the audio clock */
   async function recordQuackVideo() {
     const type = videoType();
-    if (!type) { say("This browser cannot record video. Try the GIF."); return; }
+    if (!type) return null;
     say("Recording the quack… (about 4 seconds)");
     {
       const { size, fps, cycles } = VIDEO, { cycle } = cat.quack.timeline;
@@ -433,8 +441,7 @@ if (typeof document !== "undefined") (function () {
         })();
       });
       rec.stop(); await done; ac.close();
-      download(`duck-quack.${type.ext}`, new Blob(chunks, { type: type.mime.split(";")[0] }));
-      say(type.ext === "mp4" ? "Video ready (MP4 with sound)." : "Video ready (WebM with sound).");
+      return { blob: new Blob(chunks, { type: type.mime.split(";")[0] }), ext: type.ext };
     }
   }
 
@@ -585,6 +592,105 @@ if (typeof document !== "undefined") (function () {
     set();
   }
 
+  /* ---- share view (/q): one page for the maker and the friend ---- */
+  const SHARE = /\/q$/.test(location.pathname);
+  const TITLE = "A quacking duck";
+  let shareFmt = null, shareNone = false, shareFile = null, shareJob = 0, shareUrl = null;
+  const shareLink = () => location.href;
+  function renderShare() {
+    const blocked = quackBlocked();
+    if (blocked && shareFmt && shareFmt !== "link") shareFmt = null;
+    if (shareFmt !== "gif") shareNone = false;
+    for (const r of document.querySelectorAll('#share-bgs input')) r.checked = shareNone ? r.value === "none" : r.value === bgOf(cat, state);
+    $("#sbg-none-label").hidden = shareFmt !== "gif";
+    for (const r of document.querySelectorAll('#share-formats input')) {
+      r.checked = r.value === shareFmt;
+      r.disabled = blocked && r.value !== "link";
+      r.parentElement.title = r.disabled ? "Take off the item on the beak to quack" : "";
+    }
+    $("#share-hint").hidden = blocked;
+    const q = selQuery(cat, state);
+    $("#share-edit").href = "./" + (q ? "?" + q : "");
+  }
+  function sharePreview(node) { const box = $("#share-preview"); box.replaceChildren(node); }
+  function shareSendLabel() {
+    const btn = $("#share-send");
+    const files = shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] });
+    btn.textContent = shareFmt === "link" ? (navigator.share ? "Share link" : "Copy link") : files ? "Share" : "Download";
+    $("#share-dl").hidden = !files;
+  }
+  async function prepareShare() {
+    const job = ++shareJob;
+    shareFile = null; $("#share-send").disabled = true; $("#share-dl").hidden = true;
+    if (shareUrl) { URL.revokeObjectURL(shareUrl); shareUrl = null; }
+    if (!shareFmt) return;
+    if (shareFmt === "link") {
+      const card = document.createElement("div"); card.className = "link-card";
+      const img = new Image(); img.alt = "";
+      const q = selQuery(cat, state);
+      img.src = `preview.png?${q ? q + "&" : ""}v=${cat.version}`;  // the picture chat apps show (made by the Worker)
+      img.onerror = () => { img.onerror = null; img.src = dataUrl(quackSvg(cat, state, cat.quack.openDeg, !quackBlocked(), BGS[bgOf(cat, state)], false)); };
+      const text = document.createElement("div");
+      const b = document.createElement("b"); b.textContent = TITLE;
+      const u = document.createElement("span"); u.textContent = shareLink();
+      text.append(b, u); card.append(img, text); sharePreview(card);
+      $("#share-send").disabled = false; shareSendLabel();
+      return;
+    }
+    const p = document.createElement("p"); p.className = "hint";
+    p.textContent = shareFmt === "video" ? "Making the video…" : "Making the GIF…"; sharePreview(p);
+    try {
+      let blob, name;
+      if (shareFmt === "gif") { blob = await makeQuackGif(shareNone ? null : BGS[bgOf(cat, state)]); name = "duck-quack.gif"; }
+      else {
+        const v = await makeQuackVideo();
+        if (!v) throw new Error("no video");
+        blob = v.blob; name = `duck-quack.${v.ext}`;
+      }
+      if (job !== shareJob) return;  // the visitor changed something meanwhile
+      shareFile = new File([blob], name, { type: blob.type });
+      shareUrl = URL.createObjectURL(blob);
+      let el;
+      if (shareFmt === "gif") { el = new Image(); el.alt = "The quacking duck (GIF)"; if (shareNone) el.className = "gif-none"; }
+      else { el = document.createElement("video"); el.controls = true; el.loop = true; el.playsInline = true; el.muted = true; el.autoplay = true; el.setAttribute("aria-label", "The quacking duck (video with sound)"); }
+      el.src = shareUrl; sharePreview(el);
+      $("#share-send").disabled = false; shareSendLabel();
+    } catch (e) {
+      if (job !== shareJob) return;
+      const err = document.createElement("p"); err.className = "hint";
+      err.textContent = shareFmt === "video" ? "This browser cannot make the video. Try the GIF or the link." : "This browser cannot make the GIF. Try the link.";
+      sharePreview(err);
+    }
+  }
+  function shareSend() {
+    if (shareFmt === "link") {
+      if (navigator.share) navigator.share({ title: TITLE, url: shareLink() }).catch(() => {});
+      else copyText(shareLink(), "Link copied.");
+      return;
+    }
+    if (!shareFile) return;
+    if (navigator.canShare && navigator.canShare({ files: [shareFile] })) navigator.share({ files: [shareFile], title: TITLE }).catch(() => {});
+    else download(shareFile.name, shareFile);
+  }
+  function shareStart() {
+    document.body.classList.add("share-mode");
+    document.title = TITLE;
+    $("#share").hidden = false;
+    const stage = $("#stage");
+    stage.tabIndex = 0; stage.setAttribute("role", "button"); stage.setAttribute("aria-label", "Make the duck quack");
+    stage.addEventListener("click", () => quack());
+    stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); quack(); } });
+    $("#share-formats").addEventListener("change", (e) => { shareFmt = e.target.value; renderShare(); prepareShare(); });
+    $("#share-bgs").addEventListener("change", (e) => {
+      if (e.target.value === "none") shareNone = true; else { shareNone = false; state.bg = e.target.value; }
+      render(); renderShare(); prepareShare();
+    });
+    $("#share-send").addEventListener("click", shareSend);
+    $("#share-dl").addEventListener("click", () => shareFile && download(shareFile.name, shareFile));
+    renderShare();
+    if (!REDUCED) setTimeout(() => quack(true), 500);  // one silent quack on arrival: sound needs a tap
+  }
+
   function wire() {
     trackSticky();
     $("#panel").addEventListener("change", onPanelChange);
@@ -624,6 +730,7 @@ if (typeof document !== "undefined") (function () {
     $("#dl-gif").addEventListener("click", exportQuackGif);
     $("#dl-video").addEventListener("click", exportQuackVideo);
     $("#copy-link").addEventListener("click", () => copyText(location.href, "Link copied."));
+    $("#share-open").addEventListener("click", () => { const q = selQuery(cat, state); location.href = "q" + (q ? "?" + q : ""); });
     $("#copy-spec").addEventListener("click", () => {
       const name = $("#variant-name").value.trim();
       if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) { say("Use lower-case letters, digits and dashes for the name."); $("#variant-name").focus(); return; }
@@ -650,6 +757,7 @@ if (typeof document !== "undefined") (function () {
       cat = c;
       $("#credit").textContent = c.credit;
       fromUrl(); wire(); render(true);
+      if (SHARE) shareStart();
       document.body.classList.remove("loading");
     })
     .catch(() => {

@@ -103,3 +103,22 @@ footer { padding: var(--gap); font-size: var(--step--1); border-top: 2px solid v
   #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* share view (/q): the duck, how to send it, and the way back to the builder */
+body.share-mode .picker, body.share-mode .actions { display: none; }
+body.share-mode .bench { grid-template-columns: minmax(0, 34rem); justify-content: center; }
+body.share-mode .side { position: static; }
+body.share-mode #stage { cursor: pointer; }
+body.share-mode #stage:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.share { display: grid; gap: .9rem; margin-top: .8rem; }
+.share-preview { min-height: 6rem; display: grid; place-items: center; background: var(--grey); padding: .6rem; }
+.share-preview video, .share-preview > img { display: block; width: min(100%, 22rem); height: auto; }
+.share-preview .gif-none { background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
+.link-card { display: grid; grid-template-columns: 5.5rem 1fr; gap: .7rem; align-items: center; width: 100%; background: var(--white); padding: .5rem; }
+.link-card img { width: 5.5rem; height: 5.5rem; display: block; }
+.link-card b { display: block; }
+.link-card span { font-size: var(--step--1); word-break: break-all; opacity: .8; }
+.share-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; }
+.share-links a { color: var(--navy); font-weight: 700; }
+@media (max-width: 760px) { body.share-mode #stage { height: auto; aspect-ratio: 1; } body.share-mode .side { background: none; } }
+.bgs label[hidden] { display: none; }
