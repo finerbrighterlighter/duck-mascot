@@ -232,3 +232,18 @@ def test_video_aac_priming_delays_the_picture():
           'process.stdout.write(JSON.stringify([videoDelayMs("aac", 48000), videoDelayMs("opus", 48000)]));')
     aac, opus = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
     assert aac == pytest.approx(44, abs=0.1) and opus == 0  # AAC: 2112 priming samples; Opus: pre-skip is in its header
+
+
+def test_csp_lets_the_browser_show_downloads():
+    """Safari's "View" opens a download's blob: URL in a page that keeps this CSP; video needs media-src blob:."""
+    csp = (ROOT / "duckgen/builder_web/_headers").read_text()
+    media = next(d for d in csp.split(";") if d.strip().startswith("media-src")).split()
+    assert "blob:" in media and "'self'" in media
+
+
+def test_download_url_lives_long_enough_to_view():
+    js = (ROOT / "duckgen/builder_web/builder.js").read_text()
+    body = js[js.index("function download(name, blob)"):]
+    body = body[:body.index("\n  }")]
+    delay = int(re.search(r"revokeObjectURL\(a\.href\), (\d+)\)", body).group(1))
+    assert delay >= 60000  # the Download / View dialog waits for the visitor

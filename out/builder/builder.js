@@ -518,7 +518,7 @@ if (typeof document !== "undefined") (function () {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);  // Safari asks "View or Download" first
   }
   function randomDuck() {
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
