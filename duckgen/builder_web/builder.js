@@ -154,12 +154,24 @@ function duckTitle(cat, sel) {
   }
   return `A quacking ${cat.palettes[sel.palette].label.toLowerCase()} duck` + (items.length ? `: ${items.join(", ")}` : "");
 }
+/* the stage reveals the duck one line per tap: [label, value] in a fixed order; default parts are left out */
+function stageLines(cat, sel) {
+  const lines = [["Colour", cat.palettes[sel.palette].label]];
+  if (sel.face !== "open") lines.push(["Face", cat.faces[sel.face].label]);
+  if (sel.beak !== "closed") lines.push(["Beak", cat.beaks[sel.beak].label]);
+  for (const g of cat.groups) {
+    const names = ((sel.picks || {})[g.id] || []).map((id) => (g.options.find((o) => o.id === id) || {}).label).filter(Boolean);
+    if (names.length) lines.push([g.label, names.join(", ")]);
+  }
+  if (sel.left) lines.push(["Facing", "Left"]);
+  return lines;
+}
 function quackBlockedBy(cat, sel) {
   return cat.quack.blocks.some((id) => Object.values(sel.picks || {}).some((l) => l.includes(id)));
 }
 
 if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs,
-  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle };
+  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle, stageLines };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
@@ -715,6 +727,33 @@ if (typeof document !== "undefined") (function () {
     $("#sv-duck").append(b);
     b.addEventListener("animationend", () => b.remove());
   }
+  let svLines = [], svShown = 0;
+  function stageJump() {
+    const st = $("#stage");
+    if (REDUCED || !st.animate) return;
+    st.animate([{ transform: "translateY(0) scale(1, 1)" }, { transform: "translateY(2%) scale(1.04, .94)", offset: .15 },
+      { transform: "translateY(-16%) scale(.97, 1.05)", offset: .5 }, { transform: "translateY(1%) scale(1.05, .95)", offset: .82 },
+      { transform: "translateY(0) scale(1, 1)" }], { duration: 520, easing: "ease-out" });
+  }
+  function stageDots() {
+    const dots = $("#sv-dots");
+    dots.replaceChildren(...svLines.map((_, i) => { const d = document.createElement("span"); if (i < svShown) d.className = "on"; return d; }));
+    dots.hidden = svShown >= svLines.length;
+  }
+  function stageTap() {
+    stageJump();
+    quack();
+    if (svShown < svLines.length) {
+      const [k, v] = svLines[svShown++];
+      const li = document.createElement("li");
+      const a = document.createElement("span"); a.className = "k"; a.textContent = k;
+      const b = document.createElement("span"); b.className = "v"; b.textContent = v;
+      li.append(a, b); $("#sv-lines").append(li);
+      stageDots();
+      $("#sv-hint").textContent = svShown < svLines.length ? "Tap again" : "Tap to quack";
+      if (svShown === svLines.length) { const m = $("#sv-make"); m.hidden = false; m.classList.add("in"); }
+    }
+  }
   function stageStart() {
     const bg = bgOf(cat, state), q = selQuery(cat, state);
     document.body.classList.add("stage-mode");
@@ -726,15 +765,13 @@ if (typeof document !== "undefined") (function () {
     $("#sv-duck").append(stage);
     $("#sv-title").textContent = duckTitle(cat, state);
     $("#sv-make").href = "./" + (q ? "?" + q : "");
-    const blocked = quackBlocked();
-    $("#sv-hint").hidden = blocked;
-    if (!blocked) {
-      stage.tabIndex = 0; stage.setAttribute("role", "button"); stage.setAttribute("aria-label", "Make the duck quack");
-      stage.addEventListener("click", () => quack());
-      stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); quack(); } });
-      if (!REDUCED) setTimeout(() => quack(true), 1300);  // after the duck has built itself; silent: sound needs a tap
-    }
+    svLines = stageLines(cat, state); svShown = 0; stageDots();
+    stage.tabIndex = 0; stage.setAttribute("role", "button"); stage.setAttribute("aria-label", "Tap the duck: it quacks and shows the next part");
+    stage.addEventListener("click", stageTap);
+    stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stageTap(); } });
+    if (!REDUCED && !quackBlocked()) setTimeout(() => quack(true), 1300);  // after the duck has built itself; silent: sound needs a tap
   }
+
 
   function wire() {
     trackSticky();

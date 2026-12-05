@@ -109,11 +109,13 @@
   </section>
 </main>
 <section id="stage-view" class="stage-view" hidden>
+  <h1 id="sv-title" class="sr-only"></h1>
   <p class="sv-from">Someone sent you a duck.</p>
   <div id="sv-duck" class="sv-duck"></div>
-  <h1 id="sv-title" class="sv-title"></h1>
-  <p id="sv-hint" class="sv-hint">Tap the duck.</p>
-  <a id="sv-make" class="sv-make" href="./">Make your own duck</a>
+  <p id="sv-hint" class="sv-hint">Tap the duck</p>
+  <div id="sv-dots" class="sv-dots" aria-hidden="true"></div>
+  <ol id="sv-lines" class="sv-lines" aria-live="polite"></ol>
+  <a id="sv-make" class="sv-make" href="./" hidden>Make your own duck</a>
 </section>
 <footer><p id="credit"></p></footer>
 <script src="builder.js"></script>

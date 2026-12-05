@@ -415,8 +415,9 @@ builder ──[ Share ]──▶ /share?c=red&hat=santa_hat          (the sharer
                         Send as: Link (ready at once), Video file with sound, GIF file
                         preview of exactly that → Share; Back to the builder; See the duck's page
 friend ──── link ────▶ /q?c=red&hat=santa_hat               (the receiver: the stage)
-                        the page in the duck's colour; the duck builds itself and quacks once;
-                        a tap quacks with sound and a "Quack!" bubble; title; Make your own duck
+                        a full screen in the duck's colour; the duck builds itself and quacks once;
+                        each tap: the duck jumps and quacks (sound, "Quack!" bubble) and one line appears
+                        (Colour, Face, Hat, Eyes, …); after the last line: Make your own duck
 ```
 
 | Part | How |

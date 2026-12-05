@@ -392,3 +392,19 @@ def test_page_modes_and_links():
     assert 'location.href = "share" + (q ? "?" + q : "")' in js  # builder Share -> the sharer's page
     assert "q${q ? \"?\" + q : \"\"}" in js  # the link a friend gets opens the stage (/q)
     assert 'let shareFmt = "link"' in js  # Link is ready at once, nothing to make
+
+
+def test_stage_lines_reveal_the_duck_part_by_part(cat):
+    hat = next(g for g in cat["groups"] if g["id"] == "hat")["options"][0]
+    multi = next(g for g in cat["groups"] if g["multi"])
+    a, b = sorted(o["id"] for o in multi["options"][:2])
+    label = {o["id"]: o["label"] for o in multi["options"]}
+    q = f"c=red&f=wink&b=open&l=1&hat={hat['id']}&{multi['id']}={a},{b}"
+    lines = _with_cat(cat, f'return [B.stageLines(cat, B.readSel(cat, "{q}").sel), B.stageLines(cat, B.readSel(cat, "").sel)];')
+    full, plain = lines
+    assert full[0] == ["Colour", cat["palettes"]["red"]["label"]]
+    assert ["Face", cat["faces"]["wink"]["label"]] in full and ["Beak", "Open"] in full
+    assert ["Hat", hat["label"]] in full
+    assert [multi["label"], f"{label[a]}, {label[b]}"] in full
+    assert full[-1] == ["Facing", "Left"]
+    assert plain == [["Colour", cat["palettes"]["duck"]["label"]]]  # the plain duck: one line, then the button
