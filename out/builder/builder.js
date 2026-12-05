@@ -267,21 +267,93 @@ if (typeof document !== "undefined") (function () {
   function svgToImage(svg) {
     return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = dataUrl(svg); });
   }
+  const VIDEO = { size: 720, fps: 30, cycles: 2 };
+  function quackImages() {
+    const open = cat.quack.openDeg, bg = BGS[state.bg], images = new Map();
+    return async (d) => {
+      const k = d.toFixed(1);
+      if (!images.has(k)) images.set(k, await svgToImage(quackDoc(+k, false, bg, false)
+        .replace(/<g id="(beak-mouth|sound)" opacity="[01]">/g, (m, id) => `<g id="${id}" opacity="${(+k / open).toFixed(2)}">`)));
+      return images.get(k);
+    };
+  }
+  async function firstConfig(Coder, configs) {
+    for (const c of configs) { try { if ((await Coder.isConfigSupported(c.config)).supported) return c; } catch (e) { /* next */ } }
+    return null;
+  }
+  /* MP4 made offline with WebCodecs: one moov box with the real length (players show the right time),
+     every frame and every quack placed by timestamp, no waiting for real time */
+  async function encodeQuackMp4() {
+    const { size, fps, cycles } = VIDEO, { cycle } = cat.quack.timeline, total = cycle * cycles;
+    const vc = await firstConfig(VideoEncoder, [
+      { mux: "avc", config: { codec: "avc1.42001f", width: size, height: size, bitrate: 2500000, framerate: fps, avc: { format: "avc" } } },
+      { mux: "avc", config: { codec: "avc1.4d0028", width: size, height: size, bitrate: 2500000, framerate: fps, avc: { format: "avc" } } },
+      { mux: "vp9", config: { codec: "vp09.00.10.08", width: size, height: size, bitrate: 2500000, framerate: fps } }]);
+    const rate = 48000, channels = 2;
+    const ac = await firstConfig(AudioEncoder, [
+      { mux: "aac", config: { codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: channels, bitrate: 128000 } },
+      { mux: "opus", config: { codec: "opus", sampleRate: rate, numberOfChannels: channels, bitrate: 96000 } }]);
+    if (!vc || !ac) return null;
+    const { Muxer, ArrayBufferTarget } = await import("./vendor/mp4-muxer.mjs");
+    const muxer = new Muxer({ target: new ArrayBufferTarget(), fastStart: "in-memory",
+      video: { codec: vc.mux, width: size, height: size, frameRate: fps },
+      audio: { codec: ac.mux, numberOfChannels: channels, sampleRate: rate } });
+    let failed = null;
+    const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: (e) => { failed = e; } });
+    venc.configure(vc.config);
+    const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { failed = e; } });
+    aenc.configure(ac.config);
+    // sound: mix every quack into one buffer as long as the video, offline
+    const ctx = new OfflineAudioContext(channels, Math.round(rate * total / 1000), rate);
+    const buf = await ctx.decodeAudioData(await (await fetch("sounds/quack.mp3")).arrayBuffer());
+    for (let c = 0; c < cycles; c++) for (const s of quackStarts(cat)) {
+      const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start((c * cycle + s) / 1000);
+    }
+    const mix = await ctx.startRendering();
+    const block = 1024;
+    for (let o = 0; o < mix.length; o += block) {
+      const n = Math.min(block, mix.length - o), data = new Float32Array(n * channels);
+      for (let ch = 0; ch < channels; ch++) data.set(mix.getChannelData(ch).subarray(o, o + n), ch * n);
+      const ad = new AudioData({ format: "f32-planar", sampleRate: rate, numberOfFrames: n, numberOfChannels: channels, timestamp: Math.round(o / rate * 1e6), data });
+      aenc.encode(ad); ad.close();
+    }
+    // picture: one frame every 1000/fps ms, drawn from the same timeline
+    const frameFor = quackImages();
+    const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
+    const g = canvas.getContext("2d");
+    const frames = Math.round(total * fps / 1000);
+    for (let i = 0; i < frames; i++) {
+      const t = i * 1000 / fps;
+      g.drawImage(await frameFor(quackAngle(cat, t % cycle)), 0, 0, size, size);
+      const vf = new VideoFrame(canvas, { timestamp: Math.round(t * 1000), duration: Math.round(1e6 / fps) });
+      venc.encode(vf, { keyFrame: i % fps === 0 }); vf.close();
+      if (venc.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 0));
+    }
+    await venc.flush(); await aenc.flush(); venc.close(); aenc.close();
+    if (failed) throw failed;
+    muxer.finalize();
+    return new Blob([muxer.target.buffer], { type: "video/mp4" });
+  }
   async function exportQuackVideo() {
-    const type = videoType();
     const btn = $("#dl-video");
-    if (!type) { say("This browser cannot record video. Try the GIF."); return; }
-    btn.disabled = true; say("Recording the quack… (about 4 seconds)");
+    btn.disabled = true; say("Making the video…");
     try {
-      const size = 720, fps = 30, cycles = 2, { cycle } = cat.quack.timeline, open = cat.quack.openDeg, bg = BGS[state.bg];
+      const mp4 = window.VideoEncoder && window.AudioEncoder && window.OfflineAudioContext ? await encodeQuackMp4() : null;
+      if (mp4) { download("duck-quack.mp4", mp4); say("Video ready (MP4 with sound)."); return; }
+      await recordQuackVideo();
+    } catch (e) {
+      say("The video could not be made in this browser. Try the GIF.");
+    } finally { btn.disabled = quackBlocked(); }
+  }
+  /* fallback for browsers without WebCodecs: record in real time, frames drawn on the audio clock */
+  async function recordQuackVideo() {
+    const type = videoType();
+    if (!type) { say("This browser cannot record video. Try the GIF."); return; }
+    say("Recording the quack… (about 4 seconds)");
+    {
+      const { size, fps, cycles } = VIDEO, { cycle } = cat.quack.timeline;
       const total = cycle * cycles;
-      const images = new Map();
-      const frameFor = async (d) => {
-        const k = d.toFixed(1);
-        if (!images.has(k)) images.set(k, await svgToImage(quackDoc(+k, false, bg, false)
-          .replace(/<g id="(beak-mouth|sound)" opacity="[01]">/g, (m, id) => `<g id="${id}" opacity="${(+k / open).toFixed(2)}">`)));
-        return images.get(k);
-      };
+      const frameFor = quackImages();
       for (let t = 0; t <= cycle; t += 1000 / fps) await frameFor(quackAngle(cat, t));  // decode every frame before recording
       const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
       const g = canvas.getContext("2d");
@@ -317,9 +389,7 @@ if (typeof document !== "undefined") (function () {
       rec.stop(); await done; ac.close();
       download(`duck-quack.${type.ext}`, new Blob(chunks, { type: type.mime.split(";")[0] }));
       say(type.ext === "mp4" ? "Video ready (MP4 with sound)." : "Video ready (WebM with sound).");
-    } catch (e) {
-      say("The video could not be made in this browser. Try the GIF.");
-    } finally { btn.disabled = quackBlocked(); }
+    }
   }
 
   /* ---- rendering ---- */

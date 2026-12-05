@@ -262,6 +262,7 @@ The generator is plain Python. It builds on these:
 | [`<model-viewer>`](https://modelviewer.dev/), Google | Suggested viewer for the GLB on a web page |
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/) static assets | Hosting of the duck builder |
 | [gifenc](https://github.com/mattdesl/gifenc), Matt DesLauriers, MIT (`duckgen/builder_web/vendor/`) | GIF encoding in the duck builder |
+| [mp4-muxer](https://github.com/Vanilagy/mp4-muxer), Vanilagy, MIT (`duckgen/builder_web/vendor/`) | MP4 files for the quack video in the duck builder |
 | Quack sound (`duckgen/builder_web/sounds/quack.mp3`, 0.17 s, 3.5 KB) | The duck builder's quack. A free-use sound effect, carried over from the htunteza.com easter egg; its original source was not recorded |
 
 ## Licence
@@ -392,12 +393,15 @@ The page sends `noindex` (header and meta tag), so search engines do not list it
 
 The Quack! button opens the beak of the current duck and plays a quack (three overlapping voices, so fast presses stack). Under reduced motion the sound plays and the beak stays still. The button is off while an item sits on the beak (face mask, magnifier).
 
-The quacking duck downloads as a GIF (main row, next to PNG) or as an animated SVG (More → "Vector (SVG)", next to the still SVG). Both show a double quack on a 1.6 s loop:
+The quacking duck downloads as a GIF or a video (main row, next to PNG), or as an animated SVG (More → "Vector (SVG)", next to the still SVG). All show a double quack on a 1.6 s loop:
 
-| Download | Made how | For |
-|---|---|---|
-| GIF, 512 px | Frames drawn in the browser, encoded with gifenc; always on the stage background (GIF transparency would give jagged edges) | Chats and messages |
-| Animated SVG | SMIL (`animateTransform`, `animate`); plays on its own, also as `<img>` | Web pages |
+| Download | Made how | Sound | For |
+|---|---|---|---|
+| GIF, 512 px | Frames drawn in the browser, encoded with gifenc. Transparent (on/off alpha) unless "Put the background in downloads" is on | No (GIF has no sound) | Chats and messages |
+| Video, 720 px, 30 fps, 3.2 s | Encoded offline with WebCodecs (H.264, then VP9; AAC, then Opus) and written by mp4-muxer as a normal MP4 with the length in its header. Two loops on the stage background. Browsers without WebCodecs record in real time with MediaRecorder instead | Yes | Messages and posts that need the quack |
+| Animated SVG | SMIL (`animateTransform`, `animate`); plays on its own, also as `<img>` | No | Web pages |
+
+In the video, each quack sound starts at the time where the beak starts to open: 0 ms and 360 ms in each 1.6 s loop (`TIMING` in `duckgen/quack.py`). The sound peaks at 35 ms, while the beak opens, and ends at 160 ms, while the beak is still open. The encoder places every frame and every sound by timestamp, so the picture and the sound cannot drift.
 
 The quack beak comes from `duckgen/quack.py`, the same geometry as `out/quack/`. `compose_quack()` in `duckgen/builder.py` and `quackFrame()` in `builder.js` build the same SVG; a Node test checks that.
 
