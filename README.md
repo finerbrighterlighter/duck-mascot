@@ -248,6 +248,18 @@ duck-mascot/
 └── out/          built files
 ```
 
+## Credits
+
+The generator is plain Python. It builds on these:
+
+| Work | Used for |
+|---|---|
+| [librsvg](https://gitlab.gnome.org/GNOME/librsvg) (`rsvg-convert`) | SVG to PNG and ICO rasters, and the tests |
+| [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), Braille Institute, SIL OFL | The duck builder page font (`duckgen/builder_web/fonts/`) |
+| [glTF 2.0](https://www.khronos.org/gltf/), Khronos Group | The GLB 3D format |
+| [`<model-viewer>`](https://modelviewer.dev/), Google | Suggested viewer for the GLB on a web page |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/) static assets | Hosting of the duck builder |
+
 ## Licence
 
 | Part | Licence |
