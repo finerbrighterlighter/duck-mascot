@@ -37,6 +37,11 @@ def build_manifest(out: Path, variants: dict, roles: dict) -> dict:
                 files[key] = path
         r = roles.get(name, {"role": "", "tags": []})
         entries[name] = {"group": group_of.get(name, "Other"), "role": r["role"], "tags": r["tags"], "files": files}
-    return {"canvas": {"width": 512, "height": 512, "viewBox": "0 0 512 512"},
-            "lineColours": dict(BLUEPRINT_INKS),
-            "variants": entries}
+    result = {"canvas": {"width": 512, "height": 512, "viewBox": "0 0 512 512"},
+              "lineColours": dict(BLUEPRINT_INKS),
+              "variants": entries}
+    q = out / "quack" / "quack.json"
+    if q.is_file():  # the quack duck: beak groups a page opens with CSS (duckgen/quack.py)
+        import json
+        result["quack"] = json.loads(q.read_text())
+    return result

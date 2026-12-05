@@ -333,6 +333,34 @@ The lines follow the blueprint variants: 2 px face outlines, 1 px dashed face di
 
 Paths are relative to `out/`. `scroll` and `scrollJson` appear for the base ducks only. The kit holds no dates: the site decides which duck shows when.
 
+## Quack duck
+
+`out/quack/` holds the master duck with a beak that a page can open with CSS (for a "Quack" button). Inline the SVG, then toggle one class.
+
+| File | Look |
+|---|---|
+| `quack.svg` | Master colours |
+| `quack-station.svg`, `quack-navy.svg` | Station and navy palettes (navy for yellow tiles) |
+| `quack-blueprint.svg`, `quack-blueprint-white.svg` | Navy lines (yellow tiles), white lines (dark tiles) |
+
+Every file has the same groups. The closed beak is split at mid height; at rest the file looks like the master duck.
+
+| Group | Role |
+|---|---|
+| `#beak-upper` | Upper half of the beak; does not move |
+| `#beak-lower` | Lower half; its `transform-origin` is the beak hinge, so `rotate(18deg)` opens it |
+| `#beak-mouth` | Dark wedge in the gap, `opacity="0"`; fade it in with the rotation |
+| `#sound` | Sound lines at the beak tip, `opacity="0"` |
+
+```css
+#beak-lower { transition: transform .12s }
+#beak-mouth, #sound { transition: opacity .12s }
+.quacking #beak-lower { transform: rotate(18deg) }
+.quacking #beak-mouth, .quacking #sound { opacity: 1 }
+```
+
+`out/manifest.json` has the same facts under `quack`: the files, group ids, hinge point, open angle, `viewBox` and this CSS. Each file is about 1.2 KB gzipped, with no raster, script or SMIL. `duckgen/quack.py` builds them; `tests/test_quack.py` checks the contract.
+
 ## Duck builder
 
 **Live: [duck.htunteza.com](https://duck.htunteza.com)**

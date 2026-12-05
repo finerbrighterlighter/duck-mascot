@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .anim import animatable, scroll_svg
+from .quack import quack_svgs
 from .builder import build_catalog
 from .colour import load_palettes, palette_tones
 from .build3d import write_3d
@@ -82,6 +83,12 @@ def build(out: Path, variants_path: Path) -> None:
             anim_svg, anim_meta = scroll_svg(name, base, lib, pals, variants)
             (out / "anim" / f"{name}-scroll.svg").write_text(anim_svg)
             (out / "anim" / f"{name}-scroll.json").write_text(json.dumps(anim_meta, indent=1) + "\n")
+    if "duck" in variants:
+        qfiles, qmeta = quack_svgs(base, lib, pals, variants)
+        (out / "quack").mkdir(parents=True, exist_ok=True)
+        for qname, qsvg in qfiles.items():
+            (out / "quack" / f"{qname}.svg").write_text(qsvg)
+        (out / "quack" / "quack.json").write_text(json.dumps(qmeta, indent=1) + "\n")
     (out / "views").mkdir(parents=True, exist_ok=True)
     for name in write_3d(out / "3d", variants, base, lib, pals):
         v = apply_variant(name, variants[name], base, lib, pals, fit=False)

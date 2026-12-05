@@ -3316,5 +3316,52 @@
     }
    }
   }
+ },
+ "quack": {
+  "viewBox": [
+   46,
+   -7,
+   450,
+   526
+  ],
+  "hinge": [
+   355.3,
+   222.6
+  ],
+  "openDeg": 18,
+  "ids": {
+   "beakUpper": "beak-upper",
+   "beakLower": "beak-lower",
+   "mouth": "beak-mouth",
+   "sound": "sound"
+  },
+  "css": "#beak-lower{transition:transform .12s} #beak-mouth,#sound{transition:opacity .12s} .quacking #beak-lower{transform:rotate(18deg)} .quacking #beak-mouth,.quacking #sound{opacity:1}",
+  "files": {
+   "quack": {
+    "file": "quack/quack.svg",
+    "style": "fill",
+    "palette": "duck"
+   },
+   "quack-station": {
+    "file": "quack/quack-station.svg",
+    "style": "fill",
+    "palette": "station"
+   },
+   "quack-navy": {
+    "file": "quack/quack-navy.svg",
+    "style": "fill",
+    "palette": "navy"
+   },
+   "quack-blueprint": {
+    "file": "quack/quack-blueprint.svg",
+    "style": "blueprint",
+    "ink": "#00205b"
+   },
+   "quack-blueprint-white": {
+    "file": "quack/quack-blueprint-white.svg",
+    "style": "blueprint",
+    "ink": "#ffffff"
+   }
+  }
  }
 }
