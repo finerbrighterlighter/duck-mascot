@@ -407,22 +407,24 @@ The quack beak comes from `duckgen/quack.py`, the same geometry as `out/quack/`.
 
 ### Share view
 
-Share (main row) opens `/q?<the duck's link parameters>`. The maker and the friend see the same page:
+Share (main row) opens the sharer's page, `/share`. The link it sends opens the stage, `/q`: what a friend sees.
 
 ```
-builder ──[ Share ]──▶ /q?c=red&hat=santa_hat
-                        big duck: one silent quack on arrival, a tap quacks with sound
+builder ──[ Share ]──▶ /share?c=red&hat=santa_hat          (the sharer)
                         Background: white, grey, yellow, navy (none for GIF)
-                        Send as: Video with sound, GIF, Link → preview of exactly that → Share
-                        Edit this duck / Make your own duck → the builder
+                        Send as: Link (ready at once), Video file with sound, GIF file
+                        preview of exactly that → Share; Back to the builder; See the duck's page
+friend ──── link ────▶ /q?c=red&hat=santa_hat               (the receiver: the stage)
+                        the page in the duck's colour; the duck builds itself and quacks once;
+                        a tap quacks with sound and a "Quack!" bubble; title; Make your own duck
 ```
 
 | Part | How |
 |---|---|
 | Background | Each colour has a default with the most contrast to the body (`bg` per palette in `catalog.json`). A background picked in the builder or the share view goes into the link (`bg=`) |
-| Preview | The page makes the chosen file when the visitor picks a format, shows it, then enables Share. A visitor who only looks makes no file |
+| Preview | Link is ready at once. A video or GIF is made when the sharer picks it, shown, then Share is enabled |
 | Share | The phone's share sheet with the file (`navigator.share`); else Download, or Copy link |
-| Chat card | `worker/` answers `/q` with the page plus Open Graph tags. The picture is a static file made by the build, `previews/<colour>-<background>.png` (16 colours x 4 backgrounds, 400 px, mid-quack): it shows the colour and background, and the title names the items ("A quacking red duck: santa hat"). The Worker draws nothing, so it stays far inside the free plan's CPU limit. The image address carries the catalog version, so a new kit gives new images. The share view's Link preview shows the same picture and title |
+| Chat card | `worker/` answers `/q` with the page plus Open Graph tags. The picture is a static file made by the build, `previews/<colour>-<background>.png` (16 colours x 4 backgrounds, 400 px, mid-quack): it shows the colour and background, and the title names the items ("A quacking red duck: santa hat"). The Worker draws nothing, so it stays far inside the free plan's CPU limit. The image address carries the catalog version, so a new kit gives new images. The sharer's Link preview shows the same picture and title |
 
 `quack_preview_svg()` in `duckgen/builder.py` makes the same SVG as the page's `quackSvg()` (tested in Node). The Worker reads the link with the page's `readSel()` and `duckTitle()`. Old links (`/?…`) still open the builder.
 

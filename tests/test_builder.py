@@ -378,3 +378,17 @@ def test_file_share_sends_only_the_file():
     js = (ROOT / "duckgen/builder_web/builder.js").read_text()
     calls = re.findall(r"navigator\.share\(\{[^}]*files[^}]*\}\)", js)
     assert calls and all(re.fullmatch(r"navigator\.share\(\{ files: \[shareFile\] \}\)", c) for c in calls)
+
+
+def test_share_page_is_the_same_page_under_its_own_name(tmp_path):
+    from duckgen.__main__ import build
+    build(tmp_path, ROOT / "model/variants.json")
+    b = tmp_path / "builder"
+    assert (b / "share.html").read_text() == (b / "index.html").read_text()  # the script picks the mode from the path
+
+
+def test_page_modes_and_links():
+    js = (ROOT / "duckgen/builder_web/builder.js").read_text()
+    assert 'location.href = "share" + (q ? "?" + q : "")' in js  # builder Share -> the sharer's page
+    assert "q${q ? \"?\" + q : \"\"}" in js  # the link a friend gets opens the stage (/q)
+    assert 'let shareFmt = "link"' in js  # Link is ready at once, nothing to make

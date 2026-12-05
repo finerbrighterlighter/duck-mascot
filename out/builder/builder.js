@@ -233,6 +233,7 @@ if (typeof document !== "undefined") (function () {
     if (quackBlocked()) return;
     if (!silent) quackSound();
     if (REDUCED) return;  // sound only; the beak does not move
+    bubble();
     const run = ++quackRun;
     const { layers } = sortedLayers(cat, state);
     const vb = square(boxOf(layers, state.left), 0.06);
@@ -601,10 +602,14 @@ if (typeof document !== "undefined") (function () {
   }
 
   /* ---- share view (/q): one page for the maker and the friend ---- */
-  const SHARE = /\/q$/.test(location.pathname);
+  /* one page, three modes by path: / builder, /share the sharer's page, /q the stage a friend opens */
+  const SHARE = /\/share(\.html)?$/.test(location.pathname);
+  const STAGE = /\/q$/.test(location.pathname);
   const TITLE = "A quacking duck";
-  let shareFmt = null, shareNone = false, shareFile = null, shareJob = 0, shareUrl = null;
-  const shareLink = () => location.href;
+  let shareFmt = "link", shareNone = false, shareFile = null, shareJob = 0, shareUrl = null;
+  const dir = () => location.pathname.replace(/[^/]*$/, "");
+  const stageLink = () => { const q = selQuery(cat, state); return `${location.origin}${dir()}q${q ? "?" + q : ""}`; };
+  const shareLink = stageLink;
   function renderShare() {
     const blocked = quackBlocked();
     if (blocked && shareFmt && shareFmt !== "link") shareFmt = null;
@@ -619,6 +624,7 @@ if (typeof document !== "undefined") (function () {
     $("#share-hint").hidden = blocked;
     const q = selQuery(cat, state);
     $("#share-edit").href = "./" + (q ? "?" + q : "");
+    $("#share-page").href = "q" + (q ? "?" + q : "");
   }
   function sharePreview(node) { const box = $("#share-preview"); box.replaceChildren(node); }
   function shareSendLabel() {
@@ -641,7 +647,7 @@ if (typeof document !== "undefined") (function () {
       const u = document.createElement("span"); u.textContent = shareLink();
       text.append(b, u); card.append(img, text);
       const note = document.createElement("p"); note.className = "hint";
-      note.textContent = "Chat apps show your duck's colour; the link opens the whole duck.";
+      note.textContent = "Chat apps show your duck's colour; the link opens the whole duck, quacking.";
       const wrap = document.createElement("div"); wrap.className = "link-wrap"; wrap.append(card, note);
       sharePreview(wrap);
       $("#share-send").disabled = false; shareSendLabel();
@@ -698,7 +704,36 @@ if (typeof document !== "undefined") (function () {
     $("#share-send").addEventListener("click", shareSend);
     $("#share-dl").addEventListener("click", () => shareFile && download(shareFile.name, shareFile));
     renderShare();
+    prepareShare();  // Link is ready at once: nothing to make
     if (!REDUCED) setTimeout(() => quack(true), 500);  // one silent quack on arrival: sound needs a tap
+  }
+
+  /* ---- stage (/q): what a friend sees. The duck builds itself, quacks once; a tap quacks with sound ---- */
+  function bubble() {
+    if (!STAGE || REDUCED) return;
+    const b = document.createElement("span"); b.className = "sv-bubble"; b.textContent = "Quack!"; b.setAttribute("aria-hidden", "true");
+    $("#sv-duck").append(b);
+    b.addEventListener("animationend", () => b.remove());
+  }
+  function stageStart() {
+    const bg = bgOf(cat, state), q = selQuery(cat, state);
+    document.body.classList.add("stage-mode");
+    document.body.dataset.bg = bg;
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = BGS[bg];
+    document.title = duckTitle(cat, state);
+    $("#stage-view").hidden = false;
+    const stage = $("#stage");
+    $("#sv-duck").append(stage);
+    $("#sv-title").textContent = duckTitle(cat, state);
+    $("#sv-make").href = "./" + (q ? "?" + q : "");
+    const blocked = quackBlocked();
+    $("#sv-hint").hidden = blocked;
+    if (!blocked) {
+      stage.tabIndex = 0; stage.setAttribute("role", "button"); stage.setAttribute("aria-label", "Make the duck quack");
+      stage.addEventListener("click", () => quack());
+      stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); quack(); } });
+      if (!REDUCED) setTimeout(() => quack(true), 1300);  // after the duck has built itself; silent: sound needs a tap
+    }
   }
 
   function wire() {
@@ -740,7 +775,7 @@ if (typeof document !== "undefined") (function () {
     $("#dl-gif").addEventListener("click", exportQuackGif);
     $("#dl-video").addEventListener("click", exportQuackVideo);
     $("#copy-link").addEventListener("click", () => copyText(location.href, "Link copied."));
-    $("#share-open").addEventListener("click", () => { const q = selQuery(cat, state); location.href = "q" + (q ? "?" + q : ""); });
+    $("#share-open").addEventListener("click", () => { const q = selQuery(cat, state); location.href = "share" + (q ? "?" + q : ""); });
     $("#copy-spec").addEventListener("click", () => {
       const name = $("#variant-name").value.trim();
       if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) { say("Use lower-case letters, digits and dashes for the name."); $("#variant-name").focus(); return; }
@@ -766,7 +801,9 @@ if (typeof document !== "undefined") (function () {
     .then((c) => {
       cat = c;
       $("#credit").textContent = c.credit;
-      fromUrl(); wire(); render(true);
+      fromUrl(); wire();
+      if (STAGE) stageStart();  // before the first render: the duck builds itself in its new place
+      render(true);
       if (SHARE) shareStart();
       document.body.classList.remove("loading");
     })

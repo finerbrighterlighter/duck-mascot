@@ -119,6 +119,8 @@ def build(out: Path, variants_path: Path) -> None:
                 (bdir / f).write_bytes((out / "favicon" / f).read_bytes())
         cat = build_catalog(base, lib, pals, variants, json.loads((ROOT / "model/builder.json").read_text()))
         (bdir / "catalog.json").write_text(json.dumps(cat, separators=(",", ":")) + "\n")
+        # /share (the sharer's page) is the same page as / and /q: the script picks the mode from the path
+        (bdir / "share.html").write_text((bdir / "index.html").read_text())
         # chat-preview pictures for the share view: one per colour and background (static, made once here)
         pdir = bdir / "previews"; pdir.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:

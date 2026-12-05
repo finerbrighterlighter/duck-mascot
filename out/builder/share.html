@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#ffdc00">
+<title>Duck builder</title>
+<meta name="description" content="Build your own duck from the duck mascot kit: colour, face, hat, outfit, things to hold, and more.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="preload" href="fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="builder.css">
+</head>
+<body class="loading">
+<header class="bar">
+  <img src="favicon-32x32.png" alt="" width="32" height="32">
+  <h1>Duck builder</h1>
+</header>
+<main class="bench">
+  <section class="side" aria-label="Your duck">
+    <div id="stage" data-bg="white"></div>
+    <div class="actions">
+    <div class="tools">
+      <button type="button" id="undo" disabled>Undo</button>
+      <button type="button" id="redo" disabled>Redo</button>
+      <button type="button" id="quack" class="quack">Quack!</button>
+      <button type="button" id="random">Random</button>
+      <button type="button" id="clear">Remove items</button>
+    </div>
+    <div class="exports">
+      <button type="button" id="share-open" class="main">Share</button>
+      <button type="button" id="dl-png"><span class="dlw">Download </span>PNG</button>
+      <button type="button" id="dl-gif"><span class="dlw">Download </span>GIF</button>
+      <button type="button" id="dl-video"><span class="dlw">Download </span>Video</button>
+      <details class="more">
+        <summary>More</summary>
+        <div class="more-body">
+          <div class="quack-dl">
+            <span class="quack-dl-label">Vector (SVG)</span>
+            <div class="save-row">
+              <button type="button" id="dl-svg">SVG</button>
+              <button type="button" id="dl-quack-svg">Animated SVG</button>
+            </div>
+            <p class="hint">Sharp at any size, for web pages and print. GIF: the quacking duck, no sound. Video: the quacking duck with sound, on the background colour.</p>
+          </div>
+          <button type="button" id="copy-link">Copy link to this duck</button>
+          <fieldset id="bgs" class="bgs">
+            <legend>Background</legend>
+            <label><input type="radio" name="bg" value="white" checked> White</label>
+            <label><input type="radio" name="bg" value="grey"> Grey</label>
+            <label><input type="radio" name="bg" value="yellow"> Yellow</label>
+            <label><input type="radio" name="bg" value="navy"> Navy</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="with-bg"> Put the background in downloads</label>
+          <div class="save">
+            <label for="variant-name">Save as a kit variant</label>
+            <div class="save-row">
+              <input type="text" id="variant-name" placeholder="my-duck" autocomplete="off" spellcheck="false" pattern="[a-z0-9][a-z0-9-]*">
+              <button type="button" id="copy-spec">Copy variant line</button>
+            </div>
+            <p class="hint">Gives a line for model/variants.json in the duck kit.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+    </div>
+    <div id="share" class="share" hidden>
+      <p class="hint" id="share-hint">Tap the duck to hear it quack.</p>
+      <fieldset class="bgs" id="share-bgs">
+        <legend>Background</legend>
+        <label><input type="radio" name="sbg" value="white"> White</label>
+        <label><input type="radio" name="sbg" value="grey"> Grey</label>
+        <label><input type="radio" name="sbg" value="yellow"> Yellow</label>
+        <label><input type="radio" name="sbg" value="navy"> Navy</label>
+        <label id="sbg-none-label" hidden><input type="radio" name="sbg" value="none"> None</label>
+      </fieldset>
+      <fieldset class="bgs formats" id="share-formats">
+        <legend>Send as</legend>
+        <label><input type="radio" name="fmt" value="link"> Link to the duck's page</label>
+        <label><input type="radio" name="fmt" value="video"> Video file (with sound)</label>
+        <label><input type="radio" name="fmt" value="gif"> GIF file</label>
+      </fieldset>
+      <div id="share-preview" class="share-preview"><p class="hint">Pick how to send it to see it here first.</p></div>
+      <div class="save-row">
+        <button type="button" id="share-send" class="main" disabled>Share</button>
+        <button type="button" id="share-dl" hidden>Download</button>
+      </div>
+      <p class="share-links"><a id="share-edit" href="./">Back to the builder</a> <a id="share-page" href="q">See the duck's page</a></p>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <textarea id="copy-fallback" rows="3" aria-label="Text to copy" hidden></textarea>
+  </section>
+  <section class="picker" aria-label="Parts">
+    <div id="tabs" role="tablist" aria-label="Parts">
+      <button type="button" role="tab" id="tab-start" data-tab="start" aria-controls="panel" aria-selected="true">Start<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-colour" data-tab="colour" aria-controls="panel" tabindex="-1">Colour<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-face" data-tab="face" aria-controls="panel" tabindex="-1">Face<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-hat" data-tab="hat" aria-controls="panel" tabindex="-1">Hat<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-eyes" data-tab="eyes" aria-controls="panel" tabindex="-1">Eyes<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-neck" data-tab="neck" aria-controls="panel" tabindex="-1">Neck<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-outfit" data-tab="outfit" aria-controls="panel" tabindex="-1">Outfit<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-holding" data-tab="holding" aria-controls="panel" tabindex="-1">Holding<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-ground" data-tab="ground" aria-controls="panel" tabindex="-1">Ground<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-flag" data-tab="flag" aria-controls="panel" tabindex="-1">Flag<span class="n"></span></button>
+      <button type="button" role="tab" id="tab-extras" data-tab="extras" aria-controls="panel" tabindex="-1">Extras<span class="n"></span></button>
+    </div>
+    <div id="panel" role="tabpanel" aria-labelledby="tab-start" tabindex="0"></div>
+  </section>
+</main>
+<section id="stage-view" class="stage-view" hidden>
+  <p class="sv-from">Someone sent you a duck.</p>
+  <div id="sv-duck" class="sv-duck"></div>
+  <h1 id="sv-title" class="sv-title"></h1>
+  <p id="sv-hint" class="sv-hint">Tap the duck.</p>
+  <a id="sv-make" class="sv-make" href="./">Make your own duck</a>
+</section>
+<footer><p id="credit"></p></footer>
+<script src="builder.js"></script>
+</body>
+</html>
