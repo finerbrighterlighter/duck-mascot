@@ -25,7 +25,7 @@ def test_contract(name):
         assert len(re.findall(f'id="{gid}"', svg)) == 1, gid
     assert "<script" not in svg and "<image" not in svg and "<animate" not in svg and "<set" not in svg
     assert len(gzip.compress(svg.encode(), 9)) < 3 * 1024
-    assert re.search(r'id="beak-lower"[^>]*transform-origin:\s*[\d.]+px [\d.]+px', svg)
+    assert re.search(r'id="beak-lower" transform-origin="[\d.]+px [\d.]+px"', svg)
     assert re.search(r'id="beak-mouth"[^>]*opacity="0"', svg) and re.search(r'id="sound"[^>]*opacity="0"', svg)
 
 

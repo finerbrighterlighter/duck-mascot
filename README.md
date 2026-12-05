@@ -261,6 +261,7 @@ The generator is plain Python. It builds on these:
 | [glTF 2.0](https://www.khronos.org/gltf/), Khronos Group | The GLB 3D format |
 | [`<model-viewer>`](https://modelviewer.dev/), Google | Suggested viewer for the GLB on a web page |
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/) static assets | Hosting of the duck builder |
+| [gifenc](https://github.com/mattdesl/gifenc), Matt DesLauriers, MIT (`duckgen/builder_web/vendor/`) | GIF encoding in the duck builder |
 | Quack sound (`duckgen/builder_web/sounds/quack.mp3`, 0.17 s, 3.5 KB) | The duck builder's quack. A free-use sound effect, carried over from the htunteza.com easter egg; its original source was not recorded |
 
 ## Licence
@@ -349,7 +350,7 @@ Every file has the same groups. The closed beak is split at mid height; at rest 
 | Group | Role |
 |---|---|
 | `#beak-upper` | Upper half of the beak; does not move |
-| `#beak-lower` | Lower half; its `transform-origin` is the beak hinge, so `rotate(18deg)` opens it |
+| `#beak-lower` | Lower half; its `transform-origin` attribute (not an inline style, so a strict CSP allows it) is the beak hinge, so `rotate(18deg)` opens it |
 | `#beak-mouth` | Dark wedge in the gap, `opacity="0"`; fade it in with the rotation |
 | `#sound` | Sound lines at the beak tip, `opacity="0"` |
 
@@ -375,6 +376,19 @@ The duck builder is a one-page web app: pick a starting duck, change its colour,
 3. Host it anywhere that serves static files. The live copy is a Cloudflare Worker with static assets; its deploy script is kept outside this repository, because it holds account settings.
 
 The page sends `noindex` (header and meta tag), so search engines do not list it.
+
+### Quack
+
+The Quack! button opens the beak of the current duck and plays a quack (three overlapping voices, so fast presses stack). Under reduced motion the sound plays and the beak stays still. The button is off while an item sits on the beak (face mask, magnifier).
+
+More → "Quacking duck" downloads the animation, a double quack on a 1.6 s loop:
+
+| Download | Made how | For |
+|---|---|---|
+| GIF, 512 px | Frames drawn in the browser, encoded with gifenc; always on the stage background (GIF transparency would give jagged edges) | Chats and messages |
+| Animated SVG | SMIL (`animateTransform`, `animate`); plays on its own, also as `<img>` | Web pages |
+
+The quack beak comes from `duckgen/quack.py`, the same geometry as `out/quack/`. `compose_quack()` in `duckgen/builder.py` and `quackFrame()` in `builder.js` build the same SVG; a Node test checks that.
 
 ### How it works
 

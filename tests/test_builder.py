@@ -135,3 +135,51 @@ def test_page_compose_matches_python(cat, tmp_path):
 
 def test_catalog_size(cat):
     assert len(json.dumps(cat, separators=(",", ":")).encode()) < 600 * 1024
+
+
+# ---- quack ---------------------------------------------------------------
+from duckgen.builder import compose_quack  # noqa: E402
+
+QUACK_SELS = [
+    {"palette": "duck", "face": "open", "beak": "closed", "picks": {}},
+    {"palette": "navy", "face": "happy", "beak": "open", "picks": {"hat": ["santa_hat"], "ground": ["house"]}},
+    {"palette": "mallard", "face": "wink", "beak": "closed", "picks": {"holding": ["book"], "flag": ["norway_flag"]}},
+]
+
+
+def test_quack_catalog(cat):
+    q = cat["quack"]
+    assert 15 <= q["openDeg"] <= 20 and len(q["hinge"]) == 2
+    for p in cat["palettes"]:
+        assert [l["id"] for l in q["layers"][p]] == ["beak-mouth", "beak-lower", "beak-upper", "sound"]
+    assert {"face_mask", "magnifier"} <= set(q["blocks"])
+    keys = q["timeline"]["keys"]
+    assert keys[0] == [0, 0] and keys[-1][0] == q["timeline"]["cycle"] and max(d for _, d in keys) == q["openDeg"]
+
+
+@pytest.mark.parametrize("i", range(len(QUACK_SELS)))
+def test_quack_closed_looks_like_the_duck(cat, i):
+    sel = dict(QUACK_SELS[i], beak="closed")
+    a = [x > 128 for x in raster(compose_quack(cat, sel, 0, False), 256).getchannel("A").getdata()]
+    b = [x > 128 for x in raster(compose(cat, sel)[0], 256).getchannel("A").getdata()]
+    assert sum(x and y for x, y in zip(a, b)) / sum(x or y for x, y in zip(a, b)) > 0.98
+
+
+def test_quack_open_shows_mouth_and_sound(cat):
+    svg = compose_quack(cat, QUACK_SELS[0], cat["quack"]["openDeg"], True)
+    assert 'id="beak-mouth" opacity="1"' in svg and 'id="sound" opacity="1"' in svg
+    assert re.search(r'id="beak-lower" transform="rotate\(18 [\d.]+ [\d.]+\)"', svg)
+    assert not re.search(r'<g id="beak(-\d+)?">', svg)  # the normal beak is replaced
+
+
+def test_page_quack_matches_python(cat, tmp_path):
+    node = shutil.which("node") or str(Path.home() / ".config/nvm/versions/node/v25.9.0/bin/node")
+    if not Path(node).exists():
+        pytest.skip("node not installed")
+    (tmp_path / "cat.json").write_text(json.dumps(cat))
+    cases = [(s, d, sh) for s in QUACK_SELS for d, sh in ((0, False), (9, True), (18, True))]
+    js = (f'const {{quackFrame}} = require({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))});'
+          f'const cat = require({json.dumps(str(tmp_path / "cat.json"))});'
+          f'process.stdout.write(JSON.stringify({json.dumps(cases)}.map(([s, d, sh]) => quackFrame(cat, s, d, sh))));')
+    out = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert out == [compose_quack(cat, s, d, sh) for s, d, sh in cases]

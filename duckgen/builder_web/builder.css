@@ -26,7 +26,7 @@ body { margin: 0; font-family: "Atkinson Hyperlegible Next", system-ui, sans-ser
 .bench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--gap); padding: var(--gap); align-items: start; }
 .side { position: sticky; top: var(--gap); }
 #stage { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-#stage svg { position: absolute; inset: 4%; width: 92%; height: 92%; display: block; }
+#stage svg { position: absolute; inset: 4%; width: 92%; height: 92%; display: block; overflow: visible; }
 #stage[data-bg="white"] { background: var(--white); box-shadow: inset 0 0 0 2px var(--grey); }
 #stage[data-bg="grey"] { background: var(--grey); }
 #stage[data-bg="yellow"] { background: var(--yellow); }
@@ -41,6 +41,9 @@ button:disabled { opacity: .45; cursor: default; }
 .tools, .exports { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; align-items: flex-start; }
 .exports .main { background: var(--navy); color: var(--white); box-shadow: inset 0 -4px 0 var(--red); }
 .exports .main:hover { background: #12397f; }
+.tools .quack { background: var(--yellow); }
+.tools .quack:hover:not(:disabled) { background: #f5d000; }
+.quack-dl-label { font-weight: 700; display: block; margin-bottom: .25rem; }
 .more { position: relative; }
 .more summary { list-style: none; }
 .more summary::-webkit-details-marker { display: none; }
@@ -87,7 +90,9 @@ footer { padding: var(--gap); font-size: var(--step--1); border-top: 2px solid v
   .bench { grid-template-columns: 1fr; padding: .6rem; gap: .6rem; }
   .side { position: sticky; top: 0; z-index: 4; background: var(--white); padding-bottom: .3rem; }
   #stage { height: 35svh; aspect-ratio: auto; width: 100%; }
-  .more-body { bottom: auto; top: calc(100% + .3rem); left: auto; right: 0; }
+  .actions { position: relative; }
+  .more { position: static; }
+  .more-body { bottom: auto; top: calc(100% + .3rem); left: 0; right: 0; width: auto; }
   .actions { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
   .tools, .exports { margin-top: 0; gap: .3rem; }
   .dlw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

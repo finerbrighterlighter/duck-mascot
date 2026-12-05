@@ -23,6 +23,7 @@
     <div class="tools">
       <button type="button" id="undo" disabled>Undo</button>
       <button type="button" id="redo" disabled>Redo</button>
+      <button type="button" id="quack" class="quack">Quack!</button>
       <button type="button" id="random">Random</button>
       <button type="button" id="clear">Remove items</button>
     </div>
@@ -32,6 +33,14 @@
       <details class="more">
         <summary>More</summary>
         <div class="more-body">
+          <div class="quack-dl">
+            <span class="quack-dl-label">Quacking duck</span>
+            <div class="save-row">
+              <button type="button" id="dl-gif">GIF</button>
+              <button type="button" id="dl-quack-svg">Animated SVG</button>
+            </div>
+            <p class="hint">GIF for chats, on the background colour. Animated SVG for web pages.</p>
+          </div>
           <button type="button" id="copy-link">Copy link to this duck</button>
           <fieldset id="bgs" class="bgs">
             <legend>Background</legend>

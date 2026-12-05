@@ -18,6 +18,7 @@ from .colour import palette_tones
 from .geometry import COS30
 from .model import Model
 from .ops import _fit, apply_variant
+from .quack import OPEN_DEG, beak_pieces
 from .render import HEAD, render
 
 FACES = {
@@ -31,6 +32,11 @@ START_OPS = {"palette", "recolour", "swap", "add"}
 DUCK = ["shadow", "foot_r", "foot_l", "body", "tail", "head", "beak", "eye_l", "eye_r"]
 Z = {p: 10 * i for i, p in enumerate(DUCK)}
 FACE_PARTS = ("eye_l", "eye_r", "beak")
+# quack: beak layers replace the beak; z keeps them between the head (50) and the eyes (70)
+QUACK_Z = {"beak-mouth": 59.97, "beak-lower": 59.98, "beak-upper": 60, "sound": 99}
+# one cycle: open, hold, close, wait, open, hold, close, rest (ms, degrees)
+QUACK_TIMELINE = {"cycle": 1600, "keys": [[0, 0], [80, OPEN_DEG], [200, OPEN_DEG], [280, 0], [360, 0], [440, OPEN_DEG],
+                                          [560, OPEN_DEG], [640, 0], [1600, 0]]}
 
 
 def _face_swap(face: str) -> dict:
@@ -197,6 +203,20 @@ def build_catalog(base, lib, pals, variants, curated) -> dict:
             spec["swap"] = {**spec.get("swap", {}), **swap}
             svg, m = _render_on(canvas, p, spec, base, lib, pals)
             cat["beaks"][beak]["layers"][p] = _layers(svg, m, lambda g, part: part == "beak", factor)
+    cat["quack"] = {"openDeg": OPEN_DEG, "timeline": QUACK_TIMELINE, "layers": {}, "blocks": []}
+    for p in curated["palettes"]:
+        v = apply_variant(p, variants[p], base, lib, pals, fit=False)
+        v.model.unit, v.model.origin_px = canvas["unit"], tuple(canvas["origin"])
+        q = beak_pieces(v.model, palette_tones(v.palette))
+        cat["quack"]["hinge"] = q["hinge"]
+        layers = []
+        for gid, z in QUACK_Z.items():
+            svg = q["pieces"][gid]
+            if gid == "sound":
+                svg = f'<g fill="none" stroke="{q["soundInk"]}" stroke-width="5" stroke-linecap="round">{svg}</g>'
+            box = q["boxes"]["open"] if gid == "beak-lower" else q["boxes"][gid]
+            layers.append({"id": gid, "z": z, "r": 0, "box": [round(b, 1) for b in box], "o": [0, 0], "svg": svg})
+        cat["quack"]["layers"][p] = layers
     group_of, singles = {}, set()
     for gi, g in enumerate(curated["groups"]):
         group = {"id": g["id"], "label": g["label"], "multi": g["multi"], "options": []}
@@ -209,6 +229,8 @@ def build_catalog(base, lib, pals, variants, curated) -> dict:
             prop = o["add"]["prop"]
             layers = _layers(svg, m, lambda gid, part, prop=prop: part == prop, factor, r=(gi + 1) * 100 + oi)
             group["options"].append({"id": oid, "label": curated["labels"][oid], "add": o["add"], "layers": layers})
+            if o["add"]["at"].startswith("beak."):
+                cat["quack"]["blocks"].append(oid)
         cat["groups"].append(group)
     cat["starts"], cat["excluded"] = _starts(variants, cat["palettes"], cat["faces"], cat["beaks"], keys,
                                              group_of, singles, base, lib, pals)
@@ -236,3 +258,32 @@ def compose(cat: dict, sel: dict) -> tuple[str, dict]:
     order = sorted(range(len(layers)), key=lambda i: (layers[i]["z"], layers[i]["r"], i))
     body = "".join(f'<g id="{layers[i]["id"]}">{layers[i]["svg"]}</g>' for i in order)
     return cat["head"] + body + "</svg>\n", spec
+
+
+def compose_quack(cat: dict, sel: dict, deg: float, show: bool) -> str:
+    """The stacked SVG with the quack beak at `deg` degrees; mouth and sound shown when `show`.
+    The page's quackFrame() builds the same string."""
+    p = sel["palette"]
+    q = cat["quack"]
+    rest = [l for l in _sorted_layers(cat, sel) if not re.fullmatch(r"beak(-\d+)?", l["id"])]
+    lay = sorted(rest + q["layers"][p], key=lambda l: (l["z"], l["r"]))
+    hx, hy = q["hinge"]
+    body = []
+    for l in lay:
+        if l["id"] == "beak-lower":
+            body.append(f'<g id="beak-lower" transform="rotate({deg:g} {hx:g} {hy:g})">{l["svg"]}</g>')
+        elif l["id"] in ("beak-mouth", "sound"):
+            body.append(f'<g id="{l["id"]}" opacity="{1 if show else 0}">{l["svg"]}</g>')
+        else:
+            body.append(f'<g id="{l["id"]}">{l["svg"]}</g>')
+    return cat["head"] + "".join(body) + "</svg>\n"
+
+
+def _sorted_layers(cat: dict, sel: dict) -> list[dict]:
+    p = sel["palette"]
+    layers = list(cat["palettes"][p]["layers"]) + cat["faces"][sel["face"]]["layers"][p] + cat["beaks"][sel["beak"]]["layers"][p]
+    for g in cat["groups"]:
+        chosen = set(sel.get("picks", {}).get(g["id"], []))
+        layers += [l for o in g["options"] if o["id"] in chosen for l in o["layers"]]
+    order = sorted(range(len(layers)), key=lambda i: (layers[i]["z"], layers[i]["r"], i))
+    return [layers[i] for i in order]
