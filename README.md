@@ -1,4 +1,20 @@
-# duck-mascot
+<p align="center">
+  <img src="out/svg/duck.svg" width="160" alt="The master duck: a yellow low-poly isometric duck">
+</p>
+
+<h1 align="center">duck-mascot</h1>
+
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 116 variants.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-00205b" alt="Code licence: MIT"></a>
+  <a href="LICENSE-ART"><img src="https://img.shields.io/badge/art-CC%20BY%204.0-00205b" alt="Artwork licence: CC BY 4.0"></a>
+  <img src="https://img.shields.io/badge/output-SVG%20%C2%B7%20PNG%20%C2%B7%203D-FFB13B?logo=svg&logoColor=black" alt="Output: SVG, PNG, 3D">
+  <a href="https://duck.htunteza.com"><img src="https://img.shields.io/badge/live-duck%20builder-ffdc00" alt="Live: duck builder"></a>
+  <a href="https://github.com/finerbrighterlighter/duck-mascot/commits"><img src="https://img.shields.io/github/last-commit/finerbrighterlighter/duck-mascot" alt="Last commit"></a>
+  <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
+</p>
 
 A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 116 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
