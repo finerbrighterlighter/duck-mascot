@@ -263,7 +263,7 @@ The generator is plain Python. It builds on these:
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/) static assets | Hosting of the duck builder |
 | [gifenc](https://github.com/mattdesl/gifenc), Matt DesLauriers, MIT (`duckgen/builder_web/vendor/`) | GIF encoding in the duck builder |
 | [mp4-muxer](https://github.com/Vanilagy/mp4-muxer), Vanilagy, MIT (`duckgen/builder_web/vendor/`) | MP4 files for the quack video in the duck builder |
-| Quack sound (`duckgen/builder_web/sounds/quack.mp3`, 0.17 s, 3.5 KB) | The duck builder's quack. A free-use sound effect, carried over from the htunteza.com easter egg; its original source was not recorded |
+| "Duck Quack" by Freesound Community, from [Pixabay](https://pixabay.com/sound-effects/nature-075176-duck-quack-40345/), Pixabay Content License (`duckgen/builder_web/sounds/quack.mp3`, `out/quack/quack.mp3`; 0.17 s, 3.5 KB) | The quack in the duck builder, its video download and the quack kit |
 
 ## Licence
 
