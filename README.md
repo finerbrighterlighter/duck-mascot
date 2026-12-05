@@ -381,7 +381,7 @@ The page sends `noindex` (header and meta tag), so search engines do not list it
 
 The Quack! button opens the beak of the current duck and plays a quack (three overlapping voices, so fast presses stack). Under reduced motion the sound plays and the beak stays still. The button is off while an item sits on the beak (face mask, magnifier).
 
-More → "Quacking duck" downloads the animation, a double quack on a 1.6 s loop:
+The quacking duck downloads as a GIF (main row, next to PNG) or as an animated SVG (More → "Vector (SVG)", next to the still SVG). Both show a double quack on a 1.6 s loop:
 
 | Download | Made how | For |
 |---|---|---|

@@ -238,7 +238,7 @@ if (typeof document !== "undefined") (function () {
       say("GIF ready.");
     } catch (e) {
       say("The GIF could not be made in this browser. The animated SVG still works.");
-    } finally { btn.disabled = false; }
+    } finally { btn.disabled = quackBlocked(); }
   }
 
   /* ---- rendering ---- */
@@ -329,7 +329,7 @@ if (typeof document !== "undefined") (function () {
     $("#undo").disabled = !undo.length; $("#redo").disabled = !redo.length;
     const blocked = quackBlocked();
     for (const id of ["#quack", "#dl-gif", "#dl-quack-svg"]) $(id).disabled = blocked;
-    $("#quack").title = blocked ? "Take off the item on the beak to quack" : "";
+    for (const id of ["#quack", "#dl-gif", "#dl-quack-svg"]) $(id).title = blocked ? "Take off the item on the beak to quack" : "";
     for (const b of document.querySelectorAll("#bgs input")) b.checked = b.value === state.bg;
     syncUrl();
   }
