@@ -371,3 +371,10 @@ def test_phone_header_is_the_top_sticky_element():
     phone = css[css.index("@media (max-width: 760px)"):]
     assert re.search(r"\.bar \{ position: sticky; top: 0;", phone)
     assert re.search(r"\.side \{ position: sticky; top: var\(--bar", phone)
+
+
+def test_file_share_sends_only_the_file():
+    """iOS: with a title next to the file, the share sheet's Copy copies the title text, not the video."""
+    js = (ROOT / "duckgen/builder_web/builder.js").read_text()
+    calls = re.findall(r"navigator\.share\(\{[^}]*files[^}]*\}\)", js)
+    assert calls and all(re.fullmatch(r"navigator\.share\(\{ files: \[shareFile\] \}\)", c) for c in calls)

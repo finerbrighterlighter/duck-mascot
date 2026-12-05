@@ -679,7 +679,7 @@ if (typeof document !== "undefined") (function () {
       return;
     }
     if (!shareFile) return;
-    if (navigator.canShare && navigator.canShare({ files: [shareFile] })) navigator.share({ files: [shareFile], title: TITLE }).catch(() => {});
+    if (navigator.canShare && navigator.canShare({ files: [shareFile] })) navigator.share({ files: [shareFile] }).catch(() => {});
     else download(shareFile.name, shareFile);
   }
   function shareStart() {
