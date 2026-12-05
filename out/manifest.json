@@ -1266,9 +1266,38 @@
     }
    }
   },
+  "janitor": {
+   "group": "Work",
+   "role": "Janitor: cap, mop, bucket",
+   "tags": [
+    "job:janitor"
+   ],
+   "files": {
+    "svg": "svg/janitor.svg",
+    "png": {
+     "16": "png/janitor-16.png",
+     "32": "png/janitor-32.png",
+     "180": "png/janitor-180.png",
+     "512": "png/janitor-512.png"
+    },
+    "ico": "ico/janitor.ico",
+    "blueprint": "svg/blueprint/janitor.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/janitor.svg",
+    "glb": "3d/janitor.glb",
+    "obj": "3d/janitor.obj",
+    "mtl": "3d/janitor.mtl",
+    "stl": "3d/janitor.stl",
+    "printStl": "3d/janitor-print.stl",
+    "views": {
+     "front": "views/janitor-front.svg",
+     "side": "views/janitor-side.svg",
+     "top": "views/janitor-top.svg"
+    }
+   }
+  },
   "data-janitor": {
    "group": "Work",
-   "role": "Data cleaning: cap, mop, bucket",
+   "role": "Data cleaning: cap, mop, database",
    "tags": [
     "job:data-janitor"
    ],

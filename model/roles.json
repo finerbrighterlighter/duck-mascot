@@ -207,8 +207,14 @@
    "job:data-engineer"
   ]
  },
+ "janitor": {
+  "role": "Janitor: cap, mop, bucket",
+  "tags": [
+   "job:janitor"
+  ]
+ },
  "data-janitor": {
-  "role": "Data cleaning: cap, mop, bucket",
+  "role": "Data cleaning: cap, mop, database",
   "tags": [
    "job:data-janitor"
   ]

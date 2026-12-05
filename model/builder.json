@@ -79,6 +79,7 @@
     "flask",
     "red_pen",
     "water_gun",
+    "mop",
     "paper_lantern",
     "rice_ball_bowl",
     "porridge",
@@ -243,7 +244,8 @@
   "beach_ball": "Beach ball",
   "fire_balloon": "Fire balloon",
   "aurora": "Northern lights",
-  "mug": "Mug"
+  "mug": "Mug",
+  "mop": "Mop"
  },
  "faces": {
   "open": "Plain",

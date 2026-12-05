@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 116 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 117 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 116 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 117 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -103,7 +103,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `beanie`, `scarf`, `winter`, `crown` | Cold weather, winners |
 | | `home` | A small house beside the duck |
 | Work | `data-engineer` | Hard hat and a database stack |
-| | `data-janitor` | Cap, mop and bucket, tired eyes: data cleaning |
+| | `data-janitor` | Cap, mop and database, tired eyes: data cleaning |
+| | `janitor` | Cap, mop and bucket, tired eyes |
 | | `phd-student` | Tired eyes, a pile of papers with a coffee on top |
 | | `phd-defended` | Graduation cap and diploma |
 | | `epidemiologist` | Face mask and an epidemic curve |

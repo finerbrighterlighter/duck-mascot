@@ -326,7 +326,7 @@
    }
   ]
  },
- "data-janitor": {
+ "janitor": {
   "add": [
    {
     "prop": "cap",
@@ -334,6 +334,32 @@
    },
    {
     "prop": "mop_bucket",
+    "at": "foot_l.base"
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "recolour": {
+   "prop_accent": "#2c4f9e",
+   "prop_extra": "#b07a3c",
+   "prop_light": "#e6e6e6",
+   "prop_dark": "#3a7bd5"
+  }
+ },
+ "data-janitor": {
+  "add": [
+   {
+    "prop": "cap",
+    "at": "head.top"
+   },
+   {
+    "prop": "mop",
+    "at": "body.front"
+   },
+   {
+    "prop": "database",
     "at": "foot_l.base"
    }
   ],

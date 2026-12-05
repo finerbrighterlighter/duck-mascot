@@ -24327,6 +24327,130 @@
      }
     }
    ]
+  },
+  "mop": {
+   "boxes": [
+    {
+     "origin": [
+      40.0,
+      85.0,
+      -112
+     ],
+     "size": [
+      8,
+      8,
+      262
+     ],
+     "role": "prop_extra",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      35.0,
+      80.0,
+      -120
+     ],
+     "size": [
+      18,
+      18,
+      10
+     ],
+     "role": "prop_accent",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      20.0,
+      65.0,
+      -139
+     ],
+     "size": [
+      48,
+      48,
+      20
+     ],
+     "role": "prop_light",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    },
+    {
+     "origin": [
+      0,
+      76,
+      10
+     ],
+     "size": [
+      54,
+      26,
+      22
+     ],
+     "role": "plumage",
+     "diag": {
+      "top": [
+       "a",
+       "top0",
+       "top0"
+      ],
+      "left": [
+       "a",
+       "left0",
+       "left0"
+      ],
+      "right": [
+       "a",
+       "right0",
+       "right0"
+      ]
+     }
+    }
+   ]
   }
  }
 }

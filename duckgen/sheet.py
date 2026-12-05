@@ -12,7 +12,7 @@ GROUPS = {
                     "thinking"],
     "Props": ["home", "headphones", "book", "suitcase", "grad-cap", "party-hat", "sunglasses", "beanie", "crown", "scarf",
               "winter", "coffee", "laptop"],
-    "Work": ["data-engineer", "data-janitor", "phd-student", "phd-defended", "epidemiologist", "doctor", "dentist", "researcher", "lab",
+    "Work": ["data-engineer", "data-janitor", "janitor", "phd-student", "phd-defended", "epidemiologist", "doctor", "dentist", "researcher", "lab",
              "reviewer-2", "deadline", "blood-donor", "photographer", "popcorn", "writer",
              "imputation", "speaker", "conference", "datathon", "published", "librarian", "web-builder"],
     "Places": ["burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
