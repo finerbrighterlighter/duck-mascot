@@ -122,3 +122,4 @@ body.share-mode #stage:focus-visible { outline: 3px solid var(--navy); outline-o
 .share-links a { color: var(--navy); font-weight: 700; }
 @media (max-width: 760px) { body.share-mode #stage { height: auto; aspect-ratio: 1; } body.share-mode .side { background: none; } }
 .bgs label[hidden] { display: none; }
+.link-wrap { width: 100%; }

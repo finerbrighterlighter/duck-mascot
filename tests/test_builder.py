@@ -331,3 +331,29 @@ def test_catalog_version_follows_the_content(cat):
     assert catalog_version(cat) == cat["version"]  # the version does not hash itself
     other = copy.deepcopy(cat); other["palettes"]["duck"]["bg"] = "grey"
     assert catalog_version(other) != cat["version"]
+
+
+def test_preview_svg_matches_the_page(cat):
+    from duckgen.builder import quack_preview_svg
+    for p, bg in (("red", "white"), ("navy", "yellow"), ("duck", "navy")):
+        js = _with_cat(cat, f'return B.quackSvg(cat, B.readSel(cat, "c={p}&bg={bg}").sel, cat.quack.openDeg, true, B.BGS["{bg}"], false);')
+        assert quack_preview_svg(cat, p, bg) == js
+
+
+def test_duck_title_names_colour_and_items(cat):
+    hat = next(g for g in cat["groups"] if g["id"] == "hat")["options"][0]
+    out = _with_cat(cat, f'return [B.duckTitle(cat, B.readSel(cat, "c=red&hat={hat["id"]}").sel), B.duckTitle(cat, B.readSel(cat, "").sel)];')
+    red = cat["palettes"]["red"]["label"].lower()
+    assert out[0] == f"A quacking {red} duck: {hat['label'].lower()}"
+    assert out[1] == f"A quacking {cat['palettes']['duck']['label'].lower()} duck"
+
+
+def test_build_writes_a_preview_per_colour_and_background(tmp_path):
+    import struct
+    from duckgen.__main__ import build
+    build(tmp_path, ROOT / "model/variants.json")
+    cat = json.loads((tmp_path / "builder/catalog.json").read_text())
+    files = sorted((tmp_path / "builder/previews").glob("*.png"))
+    assert len(files) == len(cat["palettes"]) * len(cat["backgrounds"])
+    head = files[0].read_bytes()[:24]
+    assert head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (400, 400)

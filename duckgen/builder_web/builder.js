@@ -146,12 +146,20 @@ function quackSvg(cat, sel, deg, show, bg, smil) {
   }
   return `${head}${rect}<g${flip}>${body}</g></svg>`;
 }
+/* the chat-card title: the picture shows the colour, the title names the rest */
+function duckTitle(cat, sel) {
+  const items = [];
+  for (const g of cat.groups) for (const id of (sel.picks || {})[g.id] || []) {
+    const o = g.options.find((x) => x.id === id); if (o) items.push(o.label.toLowerCase());
+  }
+  return `A quacking ${cat.palettes[sel.palette].label.toLowerCase()} duck` + (items.length ? `: ${items.join(", ")}` : "");
+}
 function quackBlockedBy(cat, sel) {
   return cat.quack.blocks.some((id) => Object.values(sel.picks || {}).some((l) => l.includes(id)));
 }
 
 if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs,
-  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy };
+  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
@@ -627,13 +635,15 @@ if (typeof document !== "undefined") (function () {
     if (shareFmt === "link") {
       const card = document.createElement("div"); card.className = "link-card";
       const img = new Image(); img.alt = "";
-      const q = selQuery(cat, state);
-      img.src = `preview.png?${q ? q + "&" : ""}v=${cat.version}`;  // the picture chat apps show (made by the Worker)
-      img.onerror = () => { img.onerror = null; img.src = dataUrl(quackSvg(cat, state, cat.quack.openDeg, !quackBlocked(), BGS[bgOf(cat, state)], false)); };
+      img.src = `previews/${state.palette}-${bgOf(cat, state)}.png?v=${cat.version}`;  // the same file chat apps show
       const text = document.createElement("div");
-      const b = document.createElement("b"); b.textContent = TITLE;
+      const b = document.createElement("b"); b.textContent = duckTitle(cat, state);
       const u = document.createElement("span"); u.textContent = shareLink();
-      text.append(b, u); card.append(img, text); sharePreview(card);
+      text.append(b, u); card.append(img, text);
+      const note = document.createElement("p"); note.className = "hint";
+      note.textContent = "Chat apps show your duck's colour; the link opens the whole duck.";
+      const wrap = document.createElement("div"); wrap.className = "link-wrap"; wrap.append(card, note);
+      sharePreview(wrap);
       $("#share-send").disabled = false; shareSendLabel();
       return;
     }

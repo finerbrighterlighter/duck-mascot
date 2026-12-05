@@ -5,11 +5,12 @@ import argparse
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 from .anim import animatable, scroll_svg
 from .quack import quack_svgs
-from .builder import build_catalog
+from .builder import build_catalog, quack_preview_svg
 from .colour import load_palettes, palette_tones
 from .build3d import write_3d
 from .model import load_model
@@ -118,6 +119,14 @@ def build(out: Path, variants_path: Path) -> None:
                 (bdir / f).write_bytes((out / "favicon" / f).read_bytes())
         cat = build_catalog(base, lib, pals, variants, json.loads((ROOT / "model/builder.json").read_text()))
         (bdir / "catalog.json").write_text(json.dumps(cat, separators=(",", ":")) + "\n")
+        # chat-preview pictures for the share view: one per colour and background (static, made once here)
+        pdir = bdir / "previews"; pdir.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            for p in cat["palettes"]:
+                for bg in cat["backgrounds"]:
+                    svg = Path(tmp) / f"{p}-{bg}.svg"
+                    svg.write_text(quack_preview_svg(cat, p, bg))
+                    rasterize(svg, pdir / f"{p}-{bg}.png", 400)
     (out / "index.html").write_text(contact_sheet(list(svgs)))
 
 

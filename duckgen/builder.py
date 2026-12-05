@@ -307,6 +307,44 @@ def compose_quack(cat: dict, sel: dict, deg: float, show: bool) -> str:
     return cat["head"] + "".join(body) + "</svg>\n"
 
 
+def quack_preview_svg(cat: dict, palette: str, bg: str) -> str:
+    """The chat-preview picture of a plain duck of `palette`: mid-quack (beak open, sound lines) on the
+    background `bg`, framed like the page's quackSvg() (same string; tested in Node)."""
+    q = cat["quack"]
+    sel = {"palette": palette, "face": "open", "beak": "closed", "picks": {}}
+    rest = [l for l in _sorted_layers(cat, sel) if not re.fullmatch(r"beak(-\d+)?", l["id"])]
+    lay = sorted(rest + q["layers"][palette], key=lambda l: (l["z"], l["r"]))
+    x0 = min(l["box"][0] for l in lay); y0 = min(l["box"][1] for l in lay)
+    x1 = max(l["box"][2] for l in lay); y1 = max(l["box"][3] for l in lay)
+    size = max(x1 - x0, y1 - y0) * 1.1
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    vb = f"{_fixed1(cx - size / 2)} {_fixed1(cy - size / 2)} {_fixed1(size)} {_fixed1(size)}"
+    head = cat["head"].replace('viewBox="0 0 512 512"', f'viewBox="{vb}"')
+    vx, vy, vw, vh = vb.split(" ")
+    rect = f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="{cat["backgrounds"][bg]}"/>'
+    hx, hy = q["hinge"]
+    body = []
+    for l in lay:
+        if l["id"] == "beak-lower":
+            body.append(f'<g id="beak-lower" transform="rotate({_js(q["openDeg"])} {_js(hx)} {_js(hy)})">{l["svg"]}</g>')
+        elif l["id"] in ("beak-mouth", "sound"):
+            body.append(f'<g id="{l["id"]}" opacity="1">{l["svg"]}</g>')
+        else:
+            body.append(f'<g id="{l["id"]}">{l["svg"]}</g>')
+    return f"{head}{rect}<g>{''.join(body)}</g></svg>"
+
+
+def _fixed1(x: float) -> str:
+    """JavaScript's x.toFixed(1)."""
+    s = f"{x:.1f}"
+    return "0.0" if s == "-0.0" else s
+
+
+def _js(x: float) -> str:
+    """A number as JavaScript prints it in a template string."""
+    return str(int(x)) if float(x).is_integer() else repr(float(x))
+
+
 def _sorted_layers(cat: dict, sel: dict) -> list[dict]:
     p = sel["palette"]
     layers = list(cat["palettes"][p]["layers"]) + cat["faces"][sel["face"]]["layers"][p] + cat["beaks"][sel["beak"]]["layers"][p]

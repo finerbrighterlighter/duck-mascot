@@ -263,7 +263,6 @@ The generator is plain Python. It builds on these:
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/) static assets | Hosting of the duck builder |
 | [gifenc](https://github.com/mattdesl/gifenc), Matt DesLauriers, MIT (`duckgen/builder_web/vendor/`) | GIF encoding in the duck builder |
 | [mp4-muxer](https://github.com/Vanilagy/mp4-muxer), Vanilagy, MIT (`duckgen/builder_web/vendor/`) | MP4 files for the quack video in the duck builder |
-| [resvg-js](https://github.com/thx/resvg-js) (`@resvg/resvg-wasm` 2.6.2), MPL-2.0, unchanged copy (`worker/vendor/resvg/`) | The share view's chat preview image, drawn in the Worker |
 | "Duck Quack" by Freesound Community, from [Pixabay](https://pixabay.com/sound-effects/nature-075176-duck-quack-40345/), Pixabay Content License (`duckgen/builder_web/sounds/quack.mp3`, `out/quack/quack.mp3`; 0.17 s, 3.5 KB) | The quack in the duck builder, its video download and the quack kit |
 
 ## Licence
@@ -380,7 +379,7 @@ One quack, the same in the kit, the duck builder and its video download:
 
 **Live: [duck.htunteza.com](https://duck.htunteza.com)**
 
-The duck builder is a one-page web app: pick a starting duck, change its colour, face and items, then download the duck as SVG or PNG, or share it. Everything that builds a duck runs in the visitor's browser. The server hands out static files, plus the share view's chat preview (below); there is no account, no upload and no tracking.
+The duck builder is a one-page web app: pick a starting duck, change its colour, face and items, then download the duck as SVG or PNG, or share it. Everything that builds a duck runs in the visitor's browser. The server hands out static files, plus the chat-card tags of the share view (below); there is no account, no upload and no tracking.
 
 ### Build and run it
 
@@ -423,9 +422,9 @@ builder ──[ Share ]──▶ /q?c=red&hat=santa_hat
 | Background | Each colour has a default with the most contrast to the body (`bg` per palette in `catalog.json`). A background picked in the builder or the share view goes into the link (`bg=`) |
 | Preview | The page makes the chosen file when the visitor picks a format, shows it, then enables Share. A visitor who only looks makes no file |
 | Share | The phone's share sheet with the file (`navigator.share`); else Download, or Copy link |
-| Chat preview | `worker/` answers `/q` with the page plus Open Graph tags, and `/preview.png` with the duck mid-quack, 400 px, drawn with resvg and cached. Unknown link parts redirect to one address per duck; the address carries the catalog version, so a new kit gives new images |
+| Chat card | `worker/` answers `/q` with the page plus Open Graph tags. The picture is a static file made by the build, `previews/<colour>-<background>.png` (16 colours x 4 backgrounds, 400 px, mid-quack): it shows the colour and background, and the title names the items ("A quacking red duck: santa hat"). The Worker draws nothing, so it stays far inside the free plan's CPU limit. The image address carries the catalog version, so a new kit gives new images. The share view's Link preview shows the same picture and title |
 
-The Worker builds the duck with the same `compose()` and `quackSvg()` as the page (`builder.js`). Old links (`/?…`) still open the builder.
+`quack_preview_svg()` in `duckgen/builder.py` makes the same SVG as the page's `quackSvg()` (tested in Node). The Worker reads the link with the page's `readSel()` and `duckTitle()`. Old links (`/?…`) still open the builder.
 
 ### How it works
 
