@@ -171,12 +171,21 @@ function cardText(cat, sel) {
   const n = stageLines(cat, sel).length - 1;  // everything after the colour, which the picture shows
   return ["Someone sent you a duck", "Tap it to hear it quack." + (n ? ` It has ${n} ${n === 1 ? "thing" : "things"} to show you.` : "")];
 }
+/* the sharer's two buttons, [label, action] each (or null): phones get the share sheet first (it has Copy);
+   computers get Copy link first, because a desktop share menu (macOS Safari) has no Copy */
+function shareButtons(fmt, env) {
+  if (fmt === "link") {
+    if (!env.share) return [["Copy link", "copy-link"], null];
+    return env.touch ? [["Share link", "share-link"], ["Copy link", "copy-link"]] : [["Copy link", "copy-link"], ["Share…", "share-link"]];
+  }
+  return env.files ? [["Share", "share-file"], ["Download", "download"]] : [["Download", "download"], null];
+}
 function quackBlockedBy(cat, sel) {
   return cat.quack.blocks.some((id) => Object.values(sel.picks || {}).some((l) => l.includes(id)));
 }
 
 if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts, aacMeta, videoDelayMs,
-  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle, stageLines, cardText };
+  BGS, readSel, selQuery, bgOf, quackSvg, quackBlockedBy, duckTitle, stageLines, cardText, shareButtons };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
@@ -644,11 +653,21 @@ if (typeof document !== "undefined") (function () {
     $("#share-page").href = "q" + (q ? "?" + q : "");
   }
   function sharePreview(node) { const box = $("#share-preview"); box.replaceChildren(node); }
+  let shareActs = [null, null];
   function shareSendLabel() {
-    const btn = $("#share-send");
-    const files = shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] });
-    btn.textContent = shareFmt === "link" ? (navigator.share ? "Share link" : "Copy link") : files ? "Share" : "Download";
-    $("#share-dl").hidden = !files;
+    const env = { touch: matchMedia("(pointer: coarse)").matches, share: !!navigator.share,
+      files: !!(shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) };
+    const [main, alt] = shareActs = shareButtons(shareFmt, env);
+    $("#share-send").textContent = main[0];
+    $("#share-dl").hidden = !alt;
+    if (alt) $("#share-dl").textContent = alt[0];
+  }
+  function shareDo(action) {
+    const title = cardText(cat, state)[0];
+    if (action === "share-link") navigator.share({ title, url: shareLink() }).catch(() => {});
+    else if (action === "copy-link") copyText(shareLink(), "Link copied.");
+    else if (action === "share-file" && shareFile) navigator.share({ files: [shareFile] }).catch(() => {});
+    else if (action === "download" && shareFile) download(shareFile.name, shareFile);
   }
   async function prepareShare() {
     const job = ++shareJob;
@@ -697,16 +716,7 @@ if (typeof document !== "undefined") (function () {
       sharePreview(err);
     }
   }
-  function shareSend() {
-    if (shareFmt === "link") {
-      if (navigator.share) navigator.share({ title: TITLE, url: shareLink() }).catch(() => {});
-      else copyText(shareLink(), "Link copied.");
-      return;
-    }
-    if (!shareFile) return;
-    if (navigator.canShare && navigator.canShare({ files: [shareFile] })) navigator.share({ files: [shareFile] }).catch(() => {});
-    else download(shareFile.name, shareFile);
-  }
+  function shareSend() { if (shareActs[0]) shareDo(shareActs[0][1]); }
   function shareStart() {
     document.body.classList.add("share-mode");
     document.title = TITLE;
@@ -721,7 +731,7 @@ if (typeof document !== "undefined") (function () {
       render(); renderShare(); prepareShare();
     });
     $("#share-send").addEventListener("click", shareSend);
-    $("#share-dl").addEventListener("click", () => shareFile && download(shareFile.name, shareFile));
+    $("#share-dl").addEventListener("click", () => { if (shareActs[1]) shareDo(shareActs[1][1]); });
     renderShare();
     prepareShare();  // Link is ready at once: nothing to make
     if (!REDUCED) setTimeout(() => quack(true), 500);  // one silent quack on arrival: sound needs a tap

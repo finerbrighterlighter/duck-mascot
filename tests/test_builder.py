@@ -434,3 +434,17 @@ def test_card_text_teases_without_spoiling(cat):
     assert t1 == t2 == "Someone sent you a duck"
     assert d1 == "Tap it to hear it quack. It has 2 things to show you." and hat["label"].lower() not in d1.lower()
     assert d2 == "Tap it to hear it quack."
+
+
+def test_share_buttons_fit_the_device():
+    js = f'const B = require({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))}); const f = B.shareButtons;' + \
+         'process.stdout.write(JSON.stringify([' \
+         'f("link", {touch: true, share: true, files: false}), f("link", {touch: false, share: true, files: false}),' \
+         'f("link", {touch: false, share: false, files: false}), f("video", {touch: true, share: true, files: true}),' \
+         'f("gif", {touch: false, share: false, files: false})]));'
+    phone_link, desktop_link, plain_link, phone_video, desktop_gif = _node(js)
+    assert phone_link == [["Share link", "share-link"], ["Copy link", "copy-link"]]
+    assert desktop_link == [["Copy link", "copy-link"], ["Share…", "share-link"]]  # macOS share menu has no Copy
+    assert plain_link == [["Copy link", "copy-link"], None]
+    assert phone_video == [["Share", "share-file"], ["Download", "download"]]
+    assert desktop_gif == [["Download", "download"], None]
