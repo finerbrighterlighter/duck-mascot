@@ -161,7 +161,7 @@ function stageLines(cat, sel) {
   if (sel.beak !== "closed") lines.push(["Beak", cat.beaks[sel.beak].label]);
   for (const g of cat.groups) {
     const names = ((sel.picks || {})[g.id] || []).map((id) => (g.options.find((o) => o.id === id) || {}).label).filter(Boolean);
-    if (names.length) lines.push([g.label, names.join(", ")]);
+    if (names.length) lines.push([g.label, names.slice(0, 3).join(", ") + (names.length > 3 ? ` +${names.length - 3} more` : "")]);
   }
   if (sel.left) lines.push(["Facing", "Left"]);
   return lines;
@@ -740,18 +740,29 @@ if (typeof document !== "undefined") (function () {
     dots.replaceChildren(...svLines.map((_, i) => { const d = document.createElement("span"); if (i < svShown) d.className = "on"; return d; }));
     dots.hidden = svShown >= svLines.length;
   }
+  /* every line and the button take their place on arrival (invisible), so a tap never moves anything;
+     the duck gets the height that is left */
+  function stageFit() {
+    const view = $("#stage-view"), duck = $("#sv-duck"), end = $("#sv-make");
+    const pad = parseFloat(getComputedStyle(view).paddingBottom) || 0;
+    const rest = end.getBoundingClientRect().bottom - view.getBoundingClientRect().top + pad - duck.offsetHeight;  // content, not the full-screen minimum
+    const room = window.innerHeight - rest;
+    const size = Math.max(160, Math.min(room, window.innerWidth * 0.84, window.innerHeight * 0.5));
+    document.documentElement.style.setProperty("--duck", Math.floor(size) + "px");
+  }
   function stageTap() {
     stageJump();
     quack();
     if (svShown < svLines.length) {
+      const li = $("#sv-lines").children[svShown];
+      li.classList.add("on");
       const [k, v] = svLines[svShown++];
-      const li = document.createElement("li");
-      const a = document.createElement("span"); a.className = "k"; a.textContent = k;
-      const b = document.createElement("span"); b.className = "v"; b.textContent = v;
-      li.append(a, b); $("#sv-lines").append(li);
+      $("#sv-said").textContent = `${k}: ${v}`;
       stageDots();
       $("#sv-hint").textContent = svShown < svLines.length ? "Tap again" : "Tap to quack";
-      if (svShown === svLines.length) { const m = $("#sv-make"); m.hidden = false; m.classList.add("in"); }
+      const last = svShown === svLines.length ? $("#sv-make") : li;
+      if (last === $("#sv-make")) last.classList.add("on");
+      if (last.getBoundingClientRect().bottom > window.innerHeight) last.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
     }
   }
   function stageStart() {
@@ -766,6 +777,17 @@ if (typeof document !== "undefined") (function () {
     $("#sv-title").textContent = duckTitle(cat, state);
     $("#sv-make").href = "./" + (q ? "?" + q : "");
     svLines = stageLines(cat, state); svShown = 0; stageDots();
+    const list = $("#sv-lines");
+    list.classList.toggle("many", svLines.length > 6);
+    list.replaceChildren(...svLines.map(([k, v]) => {
+      const li = document.createElement("li"); li.setAttribute("aria-hidden", "true");
+      const a = document.createElement("span"); a.className = "k"; a.textContent = k;
+      const b = document.createElement("span"); b.className = "v"; b.textContent = v;
+      li.append(a, b); return li;
+    }));
+    stageFit();
+    window.addEventListener("resize", () => { if (!svShown) stageFit(); });  // never resize the duck once lines show
+    if (document.fonts) document.fonts.ready.then(() => { if (!svShown) stageFit(); });  // the page font changes line wraps
     stage.tabIndex = 0; stage.setAttribute("role", "button"); stage.setAttribute("aria-label", "Tap the duck: it quacks and shows the next part");
     stage.addEventListener("click", stageTap);
     stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stageTap(); } });

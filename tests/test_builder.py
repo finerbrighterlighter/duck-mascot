@@ -408,3 +408,11 @@ def test_stage_lines_reveal_the_duck_part_by_part(cat):
     assert [multi["label"], f"{label[a]}, {label[b]}"] in full
     assert full[-1] == ["Facing", "Left"]
     assert plain == [["Colour", cat["palettes"]["duck"]["label"]]]  # the plain duck: one line, then the button
+
+
+def test_stage_line_lists_at_most_three_names(cat):
+    ground = next(g for g in cat["groups"] if g["id"] == "ground")
+    ids = sorted(o["id"] for o in ground["options"])[:6]
+    names = {o["id"]: o["label"] for o in ground["options"]}
+    lines = _with_cat(cat, f'return B.stageLines(cat, B.readSel(cat, "ground={",".join(ids)}").sel);')
+    assert [ground["label"], ", ".join(names[i] for i in ids[:3]) + " +3 more"] in lines
