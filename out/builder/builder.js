@@ -57,7 +57,14 @@ function quackAngle(cat, t) {
   return keys[keys.length - 1][1];
 }
 
-if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle };
+/* times (ms) in one cycle where the beak starts to open: the quack sound starts there */
+function quackStarts(cat) {
+  const keys = cat.quack.timeline.keys, out = [];
+  for (let i = 1; i < keys.length; i++) if (keys[i - 1][1] === 0 && keys[i][1] > 0) out.push(keys[i - 1][0]);
+  return out;
+}
+
+if (typeof module !== "undefined") module.exports = { compose, quackFrame, quackAngle, quackStarts };
 
 /* ------------------------------------------------------------------ page */
 if (typeof document !== "undefined") (function () {
@@ -217,7 +224,8 @@ if (typeof document !== "undefined") (function () {
     const btn = $("#dl-gif"); btn.disabled = true; say("Making the GIF…");
     try {
       const { GIFEncoder, quantize, applyPalette } = await import("./vendor/gifenc.esm.js");
-      const size = 512, step = 40, { cycle } = cat.quack.timeline, open = cat.quack.openDeg, bg = BGS[state.bg];
+      const size = 512, step = 40, { cycle } = cat.quack.timeline, open = cat.quack.openDeg;
+      const bg = $("#with-bg").checked ? BGS[state.bg] : null;  // no background: transparent GIF
       const frames = [];
       for (let t = 0; t < cycle; t += step) {
         const d = Math.round(quackAngle(cat, t) * 100) / 100;
@@ -230,14 +238,87 @@ if (typeof document !== "undefined") (function () {
         (m, id) => `<g id="${id}" opacity="${(f.d / open).toFixed(2)}">`), size));
       const sample = new Uint8ClampedArray(pixels[0].length * 2);
       sample.set(pixels[0]); sample.set(pixels[Math.min(2, pixels.length - 1)], pixels[0].length);
-      const palette = quantize(sample, 256);
+      const fmt = bg ? "rgb565" : "rgba4444";
+      const palette = quantize(sample, 256, bg ? {} : { format: fmt, oneBitAlpha: true, clearAlpha: true, clearAlphaThreshold: 127 });
+      const clear = bg ? -1 : palette.findIndex((c) => c[3] === 0);
       const gif = GIFEncoder();
-      frames.forEach((f, i) => gif.writeFrame(applyPalette(pixels[i], palette), size, size, { palette, delay: f.delay }));
+      frames.forEach((f, i) => gif.writeFrame(applyPalette(pixels[i], palette, fmt), size, size,
+        clear >= 0 ? { palette, delay: f.delay, transparent: true, transparentIndex: clear } : { palette, delay: f.delay }));
       gif.finish();
       download("duck-quack.gif", new Blob([gif.bytes()], { type: "image/gif" }));
       say("GIF ready.");
     } catch (e) {
       say("The GIF could not be made in this browser. The animated SVG still works.");
+    } finally { btn.disabled = quackBlocked(); }
+  }
+
+  /* video with sound: frames drawn on the audio clock, so picture and quack stay in step */
+  function videoType() {
+    if (!window.MediaRecorder) return null;
+    // H.264 + AAC in MP4 plays everywhere (phones, chats); else WebM. Plain "video/mp4" is last:
+    // some browsers fill it with VP9, which phones may not play.
+    for (const [mime, ext] of [["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "mp4"], ["video/mp4;codecs=avc1,mp4a", "mp4"],
+      ["video/mp4;codecs=avc1", "mp4"], ["video/webm;codecs=vp9,opus", "webm"], ["video/webm;codecs=vp8,opus", "webm"],
+      ["video/webm", "webm"], ["video/mp4", "mp4"]]) {
+      if (MediaRecorder.isTypeSupported(mime)) return { mime, ext };
+    }
+    return null;
+  }
+  function svgToImage(svg) {
+    return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = dataUrl(svg); });
+  }
+  async function exportQuackVideo() {
+    const type = videoType();
+    const btn = $("#dl-video");
+    if (!type) { say("This browser cannot record video. Try the GIF."); return; }
+    btn.disabled = true; say("Recording the quack… (about 4 seconds)");
+    try {
+      const size = 720, fps = 30, cycles = 2, { cycle } = cat.quack.timeline, open = cat.quack.openDeg, bg = BGS[state.bg];
+      const total = cycle * cycles;
+      const images = new Map();
+      const frameFor = async (d) => {
+        const k = d.toFixed(1);
+        if (!images.has(k)) images.set(k, await svgToImage(quackDoc(+k, false, bg, false)
+          .replace(/<g id="(beak-mouth|sound)" opacity="[01]">/g, (m, id) => `<g id="${id}" opacity="${(+k / open).toFixed(2)}">`)));
+        return images.get(k);
+      };
+      for (let t = 0; t <= cycle; t += 1000 / fps) await frameFor(quackAngle(cat, t));  // decode every frame before recording
+      const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
+      const g = canvas.getContext("2d");
+      const draw = async (t) => g.drawImage(await frameFor(quackAngle(cat, ((t % cycle) + cycle) % cycle)), 0, 0, size, size);
+      await draw(0);
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const buf = await ac.decodeAudioData(await (await fetch("sounds/quack.mp3")).arrayBuffer());
+      const dest = ac.createMediaStreamDestination();
+      const stream = canvas.captureStream(0);  // frames are pushed by hand, stamped when drawn
+      const vtrack = stream.getVideoTracks()[0];
+      stream.addTrack(dest.stream.getAudioTracks()[0]);
+      const rec = new MediaRecorder(stream, { mimeType: type.mime, videoBitsPerSecond: 2500000 });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      const done = new Promise((resolve) => { rec.onstop = resolve; });
+      rec.start();
+      const t0 = ac.currentTime + 0.15;  // a short lead-in on the first, closed frame
+      for (let c = 0; c < cycles; c++) for (const s of quackStarts(cat)) {
+        const src = ac.createBufferSource(); src.buffer = buf; src.connect(dest); src.start(t0 + (c * cycle + s) / 1000);
+      }
+      await new Promise((resolve) => {
+        let next = 0;  // frame clock on the audio clock: one frame per 1000/fps ms of audio time
+        (async function frame() {
+          const t = (ac.currentTime - t0) * 1000;
+          if (t >= next - 1000 / fps) {
+            await draw(Math.max(0, Math.min(t, total)));
+            if (vtrack.requestFrame) vtrack.requestFrame();
+            next = t + 1000 / fps;
+          }
+          if (t < total + 100) requestAnimationFrame(frame); else resolve();
+        })();
+      });
+      rec.stop(); await done; ac.close();
+      download(`duck-quack.${type.ext}`, new Blob(chunks, { type: type.mime.split(";")[0] }));
+      say(type.ext === "mp4" ? "Video ready (MP4 with sound)." : "Video ready (WebM with sound).");
+    } catch (e) {
+      say("The video could not be made in this browser. Try the GIF.");
     } finally { btn.disabled = quackBlocked(); }
   }
 
@@ -328,8 +409,8 @@ if (typeof document !== "undefined") (function () {
     renderPanel();
     $("#undo").disabled = !undo.length; $("#redo").disabled = !redo.length;
     const blocked = quackBlocked();
-    for (const id of ["#quack", "#dl-gif", "#dl-quack-svg"]) $(id).disabled = blocked;
-    for (const id of ["#quack", "#dl-gif", "#dl-quack-svg"]) $(id).title = blocked ? "Take off the item on the beak to quack" : "";
+    for (const id of ["#quack", "#dl-gif", "#dl-video", "#dl-quack-svg"]) $(id).disabled = blocked;
+    for (const id of ["#quack", "#dl-gif", "#dl-video", "#dl-quack-svg"]) $(id).title = blocked ? "Take off the item on the beak to quack" : "";
     for (const b of document.querySelectorAll("#bgs input")) b.checked = b.value === state.bg;
     syncUrl();
   }
@@ -431,6 +512,7 @@ if (typeof document !== "undefined") (function () {
     $("#quack").addEventListener("click", quack);
     $("#dl-quack-svg").addEventListener("click", exportQuackSvg);
     $("#dl-gif").addEventListener("click", exportQuackGif);
+    $("#dl-video").addEventListener("click", exportQuackVideo);
     $("#copy-link").addEventListener("click", () => copyText(location.href, "Link copied."));
     $("#copy-spec").addEventListener("click", () => {
       const name = $("#variant-name").value.trim();

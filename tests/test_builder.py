@@ -183,3 +183,14 @@ def test_page_quack_matches_python(cat, tmp_path):
           f'process.stdout.write(JSON.stringify({json.dumps(cases)}.map(([s, d, sh]) => quackFrame(cat, s, d, sh))));')
     out = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
     assert out == [compose_quack(cat, s, d, sh) for s, d, sh in cases]
+
+
+def test_quack_sound_starts_where_the_beak_opens(cat):
+    node = shutil.which("node") or str(Path.home() / ".config/nvm/versions/node/v25.9.0/bin/node")
+    if not Path(node).exists():
+        pytest.skip("node not installed")
+    js = (f'const {{quackStarts}} = require({json.dumps(str(ROOT / "duckgen/builder_web/builder.js"))});'
+          f'process.stdout.write(JSON.stringify(quackStarts({json.dumps({"quack": cat["quack"]})})));')
+    starts = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout)
+    keys = cat["quack"]["timeline"]["keys"]
+    assert starts == [t for (t, d), (_, d2) in zip(keys, keys[1:]) if d == 0 and d2 > 0] == [0, 360]
