@@ -160,3 +160,13 @@ def test_build_writes_a_stamp(built):
     assert "quack-files" in s["items"] and s["count"] == len(m["variants"]) + 1
     assert s["hash"] == stamp.stamp_hash(s["items"], {})
     assert stamp.read_stamp(built / "stamp.json")["hash"] == s["hash"]
+
+
+def test_stamp_tools_match_the_master_copy():
+    """tools/stamp.py and tools/STAMP.md are kept the same in each repo; duck_screens holds the master.
+    Skipped where that repo is not on the machine (a public clone)."""
+    master = Path.home() / "Sandbox" / "duck_screens" / "tools"
+    if not master.is_dir():
+        pytest.skip("duck_screens is not on this machine")
+    for f in ("stamp.py", "STAMP.md"):
+        assert (ROOT / "tools" / f).read_bytes() == (master / f).read_bytes(), f"tools/{f} differs from {master / f}: copy it again"
