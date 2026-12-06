@@ -273,15 +273,23 @@ Ideas for more ducks are in [docs/ideas.md](docs/ideas.md).
 
 ## Tests
 
-`pytest -q` runs about 470 tests, among them:
+| Command | What runs | Time |
+|---|---|---|
+| `pytest -q` | Unit tests, two full builds, and the duck checks for new and changed ducks | about 40 s |
+| `pytest -q -m "not build"` | The same without the full builds: the quick loop while you work on a duck | about 10 s |
+| `DUCKS=all pytest -q` | Everything, with the duck checks for every duck. Run it before a push | about 50 s |
+
+The duck checks are canvas and size budget, prop anchor, silhouette, blueprint, 3D print and scroll SVG. A normal run gives them only to the ducks whose SVG differs from git `HEAD`. An unchanged duck passed them when it was committed. An engine change alters the SVG of each affected duck, so those ducks get the checks too. The header line `duck checks: …` names the ducks in the run.
+
+`test_out_svg_is_up_to_date` fails when `out/svg` is older than the model. Run `python -m duckgen build` before each commit, and commit `out/` with the model change.
+
+Other checks:
 
 - The master matches the reference PNG (silhouette and colour).
 - No seams on dark backgrounds, no hairline gaps between parts.
 - Depth order, mirror, explode and prop combinations sort without a cycle.
 - Every palette keeps the light on the right.
-- Every scroll SVG matches its assembled and its exploded variant, and never clips.
-- Every variant renders inside the canvas; every prop touches its anchor part or stands on the ground.
-- The OBJ, STL and GLB files are closed solids with outward normals, Y up; the print STL is one connected piece.
+- The OBJ, STL and GLB files are closed solids with outward normals, Y up.
 - The build is deterministic: the same model gives byte-identical SVG files.
 
 ## Layout

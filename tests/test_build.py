@@ -20,14 +20,6 @@ def build(out, *extra):
                           cwd=ROOT, capture_output=True, text=True)
 
 
-@pytest.fixture(scope="module")
-def built(tmp_path_factory):
-    out = tmp_path_factory.mktemp("out")
-    r = build(out)
-    assert r.returncode == 0, r.stderr
-    return out
-
-
 def test_build_writes_everything(built):
     for v in VARIANTS:
         assert (built / "svg" / f"{v}.svg").is_file()

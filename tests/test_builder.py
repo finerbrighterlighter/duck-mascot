@@ -348,12 +348,10 @@ def test_duck_title_names_colour_and_items(cat):
     assert out[1] == f"A quacking {cat['palettes']['duck']['label'].lower()} duck"
 
 
-def test_build_writes_a_preview_per_colour_and_background(tmp_path):
+def test_build_writes_a_preview_per_colour_and_background(built):
     import struct
-    from duckgen.__main__ import build
-    build(tmp_path, ROOT / "model/variants.json")
-    cat = json.loads((tmp_path / "builder/catalog.json").read_text())
-    files = sorted((tmp_path / "builder/previews").glob("*.png"))
+    cat = json.loads((built / "builder/catalog.json").read_text())
+    files = sorted((built / "builder/previews").glob("*.png"))
     assert len(files) == len(cat["palettes"]) * len(cat["backgrounds"])
     head = files[0].read_bytes()[:24]
     assert head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (1200, 630)  # the wide link-card shape
@@ -380,10 +378,8 @@ def test_file_share_sends_only_the_file():
     assert calls and all(re.fullmatch(r"navigator\.share\(\{ files: \[shareFile\] \}\)", c) for c in calls)
 
 
-def test_share_page_is_the_same_page_under_its_own_name(tmp_path):
-    from duckgen.__main__ import build
-    build(tmp_path, ROOT / "model/variants.json")
-    b = tmp_path / "builder"
+def test_share_page_is_the_same_page_under_its_own_name(built):
+    b = built / "builder"
     assert (b / "share.html").read_text() == (b / "index.html").read_text()  # the script picks the mode from the path
 
 

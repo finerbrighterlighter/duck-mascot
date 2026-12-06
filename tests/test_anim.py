@@ -11,7 +11,7 @@ from duckgen.colour import load_palettes, palette_tones
 from duckgen.model import load_model
 from duckgen.ops import apply_variant
 from duckgen.render import render
-from tests.conftest import raster
+from tests.conftest import checked, raster
 
 ROOT = Path(__file__).parent.parent
 BASE = load_model(ROOT / "model" / "duck.json")
@@ -154,7 +154,7 @@ def _states(name):
     return render(a.model, t), render(e.model, t)
 
 
-@pytest.mark.parametrize("name", animatable(VARIANTS))
+@pytest.mark.parametrize("name", checked(animatable(VARIANTS)))
 def test_every_animatable_variant(name):
     svg, meta = scroll_svg(name, BASE, LIB, PALS, VARIANTS)
     x, y, w, h = meta["viewBox"]

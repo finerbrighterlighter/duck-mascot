@@ -66,9 +66,8 @@ def test_closed_matches_master():
     assert iou > 0.97, iou
 
 
-def test_build_writes_quack_and_manifest(tmp_path):
-    from duckgen.__main__ import build
-    build(tmp_path, ROOT / "model/variants.json")
+def test_build_writes_quack_and_manifest(built):
+    tmp_path = built
     m = json.loads((tmp_path / "manifest.json").read_text())["quack"]
     assert m["hinge"] == META["hinge"] and m["ids"]["beakLower"] == "beak-lower"
     for f in m["files"].values():

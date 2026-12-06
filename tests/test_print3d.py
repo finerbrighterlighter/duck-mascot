@@ -9,6 +9,7 @@ from duckgen.export3d import to_stl
 from duckgen.model import load_model
 from duckgen.ops import apply_variant
 from duckgen.print3d import components, print_boxes, to_print_stl, variants_3d
+from tests.conftest import checked
 
 ROOT = Path(__file__).parent.parent
 BASE = load_model(ROOT / "model" / "duck.json")
@@ -34,7 +35,7 @@ def test_master_raw_boxes_float():
     assert len(components(raw)) > 1
 
 
-@pytest.mark.parametrize("name", variants_3d(VARIANTS))
+@pytest.mark.parametrize("name", checked(variants_3d(VARIANTS)))
 def test_print_is_one_piece(name):
     m = _model(name)
     boxes = print_boxes(m)

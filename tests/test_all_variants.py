@@ -9,7 +9,7 @@ from duckgen.model import Model, load_model
 from duckgen.ops import apply_variant
 from duckgen.render import render, screen_bounds
 from duckgen.sheet import GROUPS
-from tests.conftest import raster
+from tests.conftest import checked, fresh_svgs, raster
 
 ROOT = Path(__file__).parent.parent
 BASE = load_model(ROOT / "model" / "duck.json")
@@ -24,13 +24,23 @@ def var(name):
     return apply_variant(name, VARIANTS[name], BASE, LIB, PALS)
 
 
-@pytest.mark.parametrize("name", list(VARIANTS))
+SMALL = {"blink", "quack", "sleep", "headphones", "book", "suitcase", "grad-cap", "party-hat", "left", "chonk"}  # one-prop ducks: 8 KB
+
+
+def test_out_svg_is_up_to_date():
+    """out/svg holds the current render of every duck: run the build before a commit."""
+    stale = [n for n, s in fresh_svgs().items() if not (ROOT / "out" / "svg" / f"{n}.svg").is_file()
+             or (ROOT / "out" / "svg" / f"{n}.svg").read_text() != s]
+    assert not stale, f"run python -m duckgen build: out/svg is stale for {stale}"
+
+
+@pytest.mark.parametrize("name", checked(list(VARIANTS)))
 def test_variant_renders_in_canvas_and_budget(name):
     v = var(name)
     s = render(v.model, palette_tones(v.palette), v.style)
     x1, y1, x2, y2 = screen_bounds(v.model)
     assert 0 <= x1 and 0 <= y1 and x2 <= 512 and y2 <= 512
-    limit = 16 * 1024 if VARIANTS[name].get("copies") else 12 * 1024  # scenes with several ducks
+    limit = 16 * 1024 if VARIANTS[name].get("copies") else 8 * 1024 if name in SMALL else 12 * 1024  # scenes with several ducks
     assert len(s.encode()) < limit, len(s.encode())
 
 
@@ -43,7 +53,7 @@ PROP_CASES = [(n, a["prop"], a["at"].split(".")[0]) for n, s in VARIANTS.items()
               for a in s.get("add", []) if a["prop"] not in FLOATING]
 
 
-@pytest.mark.parametrize("name, prop, anchor", PROP_CASES)
+@pytest.mark.parametrize("name, prop, anchor", checked(PROP_CASES))
 def test_prop_touches_its_anchor_part(name, prop, anchor):
     m = var(name).model
     if anchor not in m.parts:  # the anchor part is hidden (sitting tucks the feet away): check the ground only
@@ -57,8 +67,8 @@ def test_prop_touches_its_anchor_part(name, prop, anchor):
     assert gap <= 2 / m.unit + 2, f"{prop} floats {gap:.1f} from {anchor}"
 
 
-@pytest.mark.parametrize("name", [n for n in VARIANTS if n not in NEW_SHAPE and VARIANTS[n].get("style", "fill") == "fill"
-                                  and not VARIANTS[n].get("explode")])
+@pytest.mark.parametrize("name", checked([n for n in VARIANTS if n not in NEW_SHAPE and VARIANTS[n].get("style", "fill") == "fill"
+                                  and not VARIANTS[n].get("explode")]))
 def test_duck_silhouette_survives(name):
     v = var(name)
     duck_only = Model(v.model.unit, v.model.origin_px, {n: p for n, p in v.model.parts.items() if n in BASE.parts})

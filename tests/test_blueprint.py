@@ -10,7 +10,7 @@ from duckgen.colour import load_palettes, palette_tones
 from duckgen.model import load_model
 from duckgen.ops import apply_variant
 from duckgen.render import blueprint_svg, render
-from tests.conftest import raster
+from tests.conftest import checked, raster
 
 ROOT = Path(__file__).parent.parent
 BASE = load_model(ROOT / "model" / "duck.json")
@@ -34,7 +34,7 @@ def test_root_matches_the_master_and_sets_the_line_style():
     assert "<polygon" not in s and "<rect" not in s  # no fills, no background
 
 
-@pytest.mark.parametrize("name", FILLED)
+@pytest.mark.parametrize("name", checked(FILLED))
 def test_blueprint_keeps_the_variant_silhouette_and_size(name):
     v = _v(name)
     lines = raster(blueprint_svg(v.model, NAVY), 256).getchannel("A")
