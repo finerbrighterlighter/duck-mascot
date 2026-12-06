@@ -65,6 +65,10 @@
   "role": "Playful colour swap",
   "tags": []
  },
+ "between": {
+  "role": "Two voices: the left half in colour, the right half in greyscale",
+  "tags": []
+ },
  "exploded": {
   "role": "How it is made: colophon, credits",
   "tags": []
@@ -485,6 +489,18 @@
   "role": "Building websites: a laptop with </> on the screen",
   "tags": [
    "job:developer"
+  ]
+ },
+ "usage-meter": {
+  "role": "Usage limits: a panel with rising green, yellow and orange bars, wide eyes",
+  "tags": [
+   "job:developer"
+  ]
+ },
+ "archivist": {
+  "role": "Archives: glasses and an open archive box with files",
+  "tags": [
+   "job:archivist"
   ]
  },
  "ghana-visit": {

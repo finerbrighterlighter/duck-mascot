@@ -1,6 +1,7 @@
 """SVG writer."""
 from __future__ import annotations
 
+from .colour import palette_tones
 from .geometry import box_faces, project, split_face
 from .model import Box, Flat, Model
 from .sort import PlacedBox, depth_order
@@ -128,6 +129,24 @@ def _shapes(item: PlacedBox, flat: Flat | None, model: Model, tones, style: str 
 def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") -> str:
     if style == "outline":
         return blueprint_svg(model, tones["shadow"]["top0"])
+    if model.split is not None and style == "fill":
+        return _split_render(model, tones)
+    return HEAD + _body(model, tones, style) + "</svg>\n"
+
+
+def _split_render(model: Model, tones) -> str:
+    """The duck cut along a vertical line at its centre: left half in the variant palette,
+    right half in the split palette. Two clip paths; the right copy's group ids end in '~r'."""
+    x1, _, x2, _ = screen_bounds(model)
+    cx = _num((x1 + x2) / 2)
+    left = _body(model, tones, "fill")
+    right = _body(model, palette_tones(model.split), "fill").replace('<g id="', '<g id="r~')
+    return (HEAD + f'<defs><clipPath id="split-l"><rect width="{cx}" height="512"/></clipPath>'
+            f'<clipPath id="split-r"><rect x="{cx}" width="{_num(512 - float(cx))}" height="512"/></clipPath></defs>'
+            f'<g clip-path="url(#split-l)">{left}</g><g clip-path="url(#split-r)">{right}</g></svg>\n')
+
+
+def _body(model: Model, tones, style: str) -> str:
     items, flats = items_of(model)
     index = {id(it): i for i, it in enumerate(items)}
     ordered = depth_order(items)
@@ -149,7 +168,7 @@ def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") 
         body.append(f'<g id="{gid}">{"".join(shapes)}</g>')
     if style == "labels":
         body.append(_labels(model, tones["prop_dark"]["top0"]))
-    return HEAD + "".join(body) + "</svg>\n"
+    return "".join(body)
 
 
 def _label_name(part: str) -> str:

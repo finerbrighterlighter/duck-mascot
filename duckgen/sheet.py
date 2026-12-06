@@ -5,7 +5,7 @@ import html
 
 GROUPS = {
     "Master": ["duck"],
-    "Colour": ["station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "green", "purple", "pink", "brown", "invert"],
+    "Colour": ["station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "green", "purple", "pink", "brown", "invert", "between"],
     "Deconstruction": ["exploded", "blueprint", "blueprint-white", "blueprint-yellow", "blueprint-red",
                        "blueprint-ink", "parts-sheet"],
     "Expressions": ["blink", "quack", "sleep", "wink", "happy", "surprised", "dizzy", "angry", "sad", "love",
@@ -14,7 +14,8 @@ GROUPS = {
               "winter", "coffee", "laptop"],
     "Work": ["data-engineer", "data-janitor", "janitor", "phd-student", "phd-defended", "epidemiologist", "doctor", "dentist", "researcher", "lab",
              "reviewer-2", "deadline", "blood-donor", "photographer", "popcorn", "writer",
-             "imputation", "speaker", "conference", "datathon", "published", "librarian", "web-builder"],
+             "imputation", "speaker", "conference", "datathon", "published", "librarian", "web-builder",
+             "usage-meter", "archivist"],
     "Places": ["burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
                "norway-winter", "viking", "ghana-visit"],
     "Seasons": ["thingyan", "songkran", "syttende-mai", "santa", "halloween",

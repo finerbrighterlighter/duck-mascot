@@ -8,7 +8,8 @@ from .geometry import COS30
 from .render import screen_bounds
 from .model import Box, Flat, Model, ModelError, Part, parse_part
 
-OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "move", "lines", "mirror", "scale", "style")
+OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "move", "lines", "mirror", "scale", "style",
+       "split")
 STYLES = ("fill", "outline", "labels")
 
 
@@ -246,6 +247,19 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
         for p in spec["lines"]:
             need_part(p, "lines")
         model.lines = frozenset(spec["lines"])
+    if "split" in spec:
+        sp = spec["split"]
+        if not (isinstance(sp, dict) and set(sp) == {"palette"}):
+            fail('split must be {"palette": <name>}')
+        if sp["palette"] not in palettes:
+            fail(f"split: unknown palette '{sp['palette']}'")
+        if style != "fill":
+            fail("split needs the fill style")
+        right = copy.deepcopy(palettes[sp["palette"]])
+        for role in palette:  # private roles ("<prop>:<role>", "c1:<role>") take the right palette's base role
+            if role not in right:
+                right[role] = copy.deepcopy(right.get(role.split(":")[-1], palette[role]))
+        model.split = right
     return Variant(name, _fit(model) if fit else model, palette, style)
 
 

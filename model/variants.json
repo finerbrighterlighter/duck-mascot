@@ -66,6 +66,11 @@
    "glint": "#cccccc"
   }
  },
+ "between": {
+  "split": {
+   "palette": "ink"
+  }
+ },
  "exploded": {
   "palette": "classic",
   "explode": 1.0
@@ -1117,6 +1122,42 @@
     "at": "foot_l.base",
     "colours": {
      "prop_accent": "#02a8ab"
+    }
+   }
+  ]
+ },
+ "usage-meter": {
+  "add": [
+   {
+    "prop": "usage_meter",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#2b2f36",
+     "prop_light": "#7fb34f",
+     "prop_accent": "#e5b33b",
+     "prop_extra": "#e06c3a"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  }
+ },
+ "archivist": {
+  "add": [
+   {
+    "prop": "glasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "archive_box",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#c8a26a",
+     "prop_accent": "#fbfaf3",
+     "prop_extra": "#e6c35c",
+     "prop_dark": "#5a3a22"
     }
    }
   ]

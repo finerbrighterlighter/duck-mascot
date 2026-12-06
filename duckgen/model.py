@@ -63,6 +63,7 @@ class Model:
     origin_px: tuple[float, float]
     parts: dict[str, Part]
     lines: frozenset = frozenset()  # parts drawn as blueprint lines inside a filled render
+    split: dict | None = None  # palette of the right half: the render cuts the duck at its centre line
 
 
 def _vec(v, where: str, n: int = 3) -> tuple:

@@ -216,3 +216,28 @@ def test_move_shifts_listed_parts_only():
 def test_move_is_checked(spec, needle):
     with pytest.raises(VariantError, match=needle):
         apply_variant("bad", spec, BASE, LIB_T, PALS)
+
+
+@pytest.mark.parametrize("split, needle", [
+    ("ink", "split must be"),
+    ({"palette": "plaid"}, "plaid"),
+    ({"palette": "ink", "side": "left"}, "split must be"),
+])
+def test_split_errors(split, needle):
+    with pytest.raises(VariantError, match=needle):
+        ap({"split": split})
+
+
+def test_split_halves_use_two_palettes():
+    from duckgen.render import screen_bounds
+    v = ap({"split": {"palette": "ink"}, "add": [{"prop": "cube", "at": "head.top"}]})
+    s = svg(v)
+    x1, _, x2, _ = screen_bounds(v.model)
+    cut = re.search(r'<clipPath id="split-l"><rect width="([\d.]+)"', s)
+    assert cut and abs(float(cut.group(1)) - (x1 + x2) / 2) <= 0.5
+    left, right = s.split('clip-path="url(#split-r)"')
+    ink, classic = palette_tones(PALS["ink"]), palette_tones(PALS["classic"])
+    assert classic["plumage"]["top0"] in left and classic["plumage"]["top0"] not in right
+    assert ink["plumage"]["top0"] in right
+    assert ink["prop_accent"]["top0"] in right  # props follow the right palette too
+    assert len(re.findall(r'<g id="head"', s)) == 1 and '<g id="r~head"' in s  # ids stay unique

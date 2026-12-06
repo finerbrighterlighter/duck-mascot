@@ -140,8 +140,9 @@ def test_animatable_list():
     got = animatable(VARIANTS)
     assert set(got) == {n for n, v in VARIANTS.items()
                         if v.get("style", "fill") == "fill" and not v.get("explode") and not v.get("add")
-                        and not v.get("copies") and not v.get("lines")}
+                        and not v.get("copies") and not v.get("lines") and not v.get("split")}
     assert "duck" in got and "headphones" not in got and "burmese" not in got and "family" not in got
+    assert "between" not in got  # two palettes: the scroll SVG has one
 
 
 def _states(name):

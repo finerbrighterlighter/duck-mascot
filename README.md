@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 117 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 120 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 117 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 120 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -48,7 +48,7 @@ flowchart LR
 ```
 
 1. The duck is a set of named parts. Each part holds boxes on a true 30° isometric grid, or flat shapes on a box face.
-2. A variant applies operations to the model: palette, recolour, swap a part, add a prop, scale, mirror, explode, hide.
+2. A variant applies operations to the model: palette, recolour, swap a part, add a prop, scale, mirror, explode, hide, split.
 3. The renderer projects the boxes and splits each visible face along one diagonal into two triangles with two tones. This gives the low-poly look.
 4. A depth sort by projected overlap draws the boxes back to front. Same-colour 0.75 px strokes close the seams between triangles.
 
@@ -84,6 +84,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `mallard` | A mallard: green head, white neck ring, grey-brown body |
 | | `gold` | Awards, trophies |
 | | `mint`, `invert` | Playful colour swaps |
+| | `between` | Two voices: the left half in colour, the right half in greyscale (`split`) |
 | | `green`, `purple`, `pink`, `brown` | More colours for yellow backgrounds; the holiday ducks use them |
 | Deconstruction | `exploded` | "How it is made": colophon, credits |
 | | `blueprint`, `-white`, `-yellow`, `-red`, `-ink` | Line drawings: docs, plans, under-construction pages. Pick a line colour that contrasts with the background |
@@ -125,6 +126,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `published` | Holding the journal, happy eyes |
 | | `librarian` | Glasses and a book cart |
 | | `web-builder` | Laptop with `</>` on the screen |
+| | `usage-meter` | Wide eyes and a panel with rising green, yellow and orange bars: usage limits, quotas |
+| | `archivist` | Glasses and an open archive box with files: archives, old versions |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
 | | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |
@@ -224,6 +227,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `explode` | Move each part along its explode vector, times this number |
 | `hide`, `only` | Remove parts, or keep only the listed parts |
 | `style` | `fill` (default), `outline` (blueprint lines) or `labels` (parts sheet) |
+| `split` | Cut the duck along a vertical line at its centre. The left half uses the variant palette, the right half uses this palette: `{"palette": "ink"}`. Props follow each half. The right copy's group ids start with `r~`. Fill style only; no scroll SVG |
 
 A variant that leaves the 512 px canvas shrinks to fit. The master keeps its size. Bad variant data stops the build with a message that names the variant.
 

@@ -475,6 +475,33 @@
     }
    }
   },
+  "between": {
+   "group": "Colour",
+   "role": "Two voices: the left half in colour, the right half in greyscale",
+   "tags": [],
+   "files": {
+    "svg": "svg/between.svg",
+    "png": {
+     "16": "png/between-16.png",
+     "32": "png/between-32.png",
+     "180": "png/between-180.png",
+     "512": "png/between-512.png"
+    },
+    "ico": "ico/between.ico",
+    "blueprint": "svg/blueprint/between.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/between.svg",
+    "glb": "3d/between.glb",
+    "obj": "3d/between.obj",
+    "mtl": "3d/between.mtl",
+    "stl": "3d/between.stl",
+    "printStl": "3d/between-print.stl",
+    "views": {
+     "front": "views/between-front.svg",
+     "side": "views/between-side.svg",
+     "top": "views/between-top.svg"
+    }
+   }
+  },
   "exploded": {
    "group": "Deconstruction",
    "role": "How it is made: colophon, credits",
@@ -2657,6 +2684,64 @@
      "front": "views/web-builder-front.svg",
      "side": "views/web-builder-side.svg",
      "top": "views/web-builder-top.svg"
+    }
+   }
+  },
+  "usage-meter": {
+   "group": "Work",
+   "role": "Usage limits: a panel with rising green, yellow and orange bars, wide eyes",
+   "tags": [
+    "job:developer"
+   ],
+   "files": {
+    "svg": "svg/usage-meter.svg",
+    "png": {
+     "16": "png/usage-meter-16.png",
+     "32": "png/usage-meter-32.png",
+     "180": "png/usage-meter-180.png",
+     "512": "png/usage-meter-512.png"
+    },
+    "ico": "ico/usage-meter.ico",
+    "blueprint": "svg/blueprint/usage-meter.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/usage-meter.svg",
+    "glb": "3d/usage-meter.glb",
+    "obj": "3d/usage-meter.obj",
+    "mtl": "3d/usage-meter.mtl",
+    "stl": "3d/usage-meter.stl",
+    "printStl": "3d/usage-meter-print.stl",
+    "views": {
+     "front": "views/usage-meter-front.svg",
+     "side": "views/usage-meter-side.svg",
+     "top": "views/usage-meter-top.svg"
+    }
+   }
+  },
+  "archivist": {
+   "group": "Work",
+   "role": "Archives: glasses and an open archive box with files",
+   "tags": [
+    "job:archivist"
+   ],
+   "files": {
+    "svg": "svg/archivist.svg",
+    "png": {
+     "16": "png/archivist-16.png",
+     "32": "png/archivist-32.png",
+     "180": "png/archivist-180.png",
+     "512": "png/archivist-512.png"
+    },
+    "ico": "ico/archivist.ico",
+    "blueprint": "svg/blueprint/archivist.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/archivist.svg",
+    "glb": "3d/archivist.glb",
+    "obj": "3d/archivist.obj",
+    "mtl": "3d/archivist.mtl",
+    "stl": "3d/archivist.stl",
+    "printStl": "3d/archivist-print.stl",
+    "views": {
+     "front": "views/archivist-front.svg",
+     "side": "views/archivist-side.svg",
+     "top": "views/archivist-top.svg"
     }
    }
   },
