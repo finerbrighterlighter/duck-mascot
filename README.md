@@ -285,7 +285,6 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 
 For a flip departure board with other text, run `python3 tools/flap_board.py ABC [prop_name]`. It writes three flap cards with a 5-row block font. The glyph list is in the script.
 
-Ideas for more ducks are in [docs/ideas.md](docs/ideas.md).
 
 ## Tests
 
