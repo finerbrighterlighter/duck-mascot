@@ -86,7 +86,8 @@
     "#c000c0",
     "#c00000",
     "#0000c0"
-   ]
+   ],
+   "across": "body"
   }
  },
  "exploded": {
@@ -1203,6 +1204,42 @@
    }
   ]
  },
+ "next-stop": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "suitcase",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_accent": "#ffdc00"
+    }
+   },
+   {
+    "prop": "flap_board_nxt",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ]
+ },
+ "gate": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "flap_board_a01",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ]
+ },
  "ghana-visit": {
   "add": [
    {
@@ -1644,7 +1681,8 @@
     "#008026",
     "#004dff",
     "#750787"
-   ]
+   ],
+   "across": "body"
   }
  }
 }

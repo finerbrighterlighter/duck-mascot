@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 125 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 127 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 125 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 127 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -104,6 +104,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `sunglasses`, `coffee`, `laptop` | Holidays, breaks, work |
 | | `beanie`, `scarf`, `winter`, `crown` | Cold weather, winners |
 | | `home` | A small house beside the duck |
+| | `next-stop` | Suitcase and a flip board that reads NXT: travel, the next stop |
+| | `gate` | A flip board that reads A01: a plain departure board |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and database, tired eyes: data cleaning |
 | | `janitor` | Cap, mop and bucket, tired eyes |
@@ -246,7 +248,7 @@ The hashes cover SVG and JSON files only. PNG and ICO files follow from the SVG,
 | `explode` | Move each part along its explode vector, times this number |
 | `hide`, `only` | Remove parts, or keep only the listed parts |
 | `style` | `fill` (default), `outline` (blueprint lines) or `labels` (parts sheet) |
-| `split` | Cut the duck into vertical bands across its width. `{"palette": "ink"}`: two halves, the variant palette on the left and `ink` on the right. `{"bands": ["#e40303", "navy", ...]}`: equal bands, left to right; an entry is a palette name or a colour that tints the duck (plumage that colour, bill and feet a darker shade). Props follow each band. Band 1 and up prefix their group ids with `s1~`, `s2~`. Fill style only; no scroll SVG |
+| `split` | Cut the duck into vertical bands across its width. `{"palette": "ink"}`: two halves, the variant palette on the left and `ink` on the right. `{"bands": ["#e40303", "navy", ...]}`: equal bands, left to right; an entry is a palette name or a colour that tints the duck (plumage that colour, bill and feet a darker shade). Add `"across": "body"` to size the bands on the duck without its beak, so the last band is not a thin strip on the beak tip. Props follow each band. Band 1 and up prefix their group ids with `s1~`, `s2~`. Fill style only; no scroll SVG |
 
 A variant that leaves the 512 px canvas shrinks to fit. The master keeps its size. Bad variant data stops the build with a message that names the variant.
 
@@ -265,7 +267,7 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 4. Add a variant: `"scarf": {"add": [{"prop": "scarf", "at": "head.side"}]}`.
 5. Run the tests. A prop must touch its anchor part.
 
-For a flip departure board with other text, run `python3 tools/flap_board.py ABC [prop_name]`. It writes three flap cards with a 3x5 block font. The glyph list is in the script.
+For a flip departure board with other text, run `python3 tools/flap_board.py ABC [prop_name]`. It writes three flap cards with a 5-row block font. The glyph list is in the script.
 
 Ideas for more ducks are in [docs/ideas.md](docs/ideas.md).
 

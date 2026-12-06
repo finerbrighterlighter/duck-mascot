@@ -260,3 +260,17 @@ def test_split_colour_bands_tint_the_duck():
         assert tones(c, "plumage")["top0"] in body
     for (x, w), (nx, _) in zip(cuts, cuts[1:]):
         assert abs(x + w - nx) <= 0.5  # bands touch: no gap, no overlap
+
+
+def test_split_across_body_ignores_the_beak():
+    from duckgen.render import screen_bounds
+    from duckgen.model import Model
+    spec = {"split": {"bands": ["#c00000", "#00c000", "#0000c0"], "across": "body"}}
+    v = ap(spec)
+    assert spec["split"]["across"] == "body"  # the spec is not changed by the build
+    body = Model(v.model.unit, v.model.origin_px, {k: p for k, p in v.model.parts.items() if k != "beak" and k != "shadow"})
+    x1, _, x2, _ = screen_bounds(body)
+    cuts = [float(x) for x in re.findall(r'<clipPath id="band\d+"><rect x="([\d.]+)"', svg(v))]
+    assert abs(cuts[1] - (x1 + (x2 - x1) / 3)) <= 0.5 and abs(cuts[2] - (x1 + 2 * (x2 - x1) / 3)) <= 0.5
+    with pytest.raises(VariantError, match="across"):
+        ap({"split": {"bands": ["#c00000", "#00c000"], "across": "beak"}})

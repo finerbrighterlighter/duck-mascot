@@ -105,8 +105,11 @@
     "laptop_code",
     "usage_meter",
     "flap_board",
+    "flap_board_nxt",
+    "flap_board_a01",
     "can",
     "suitcase",
+    "suitcase-next-stop",
     "database",
     "book_stack",
     "book_cart",
@@ -201,6 +204,7 @@
   "usage_meter": "Usage meter",
   "can": "Energy drink",
   "suitcase": "Suitcase",
+  "suitcase-next-stop": "Suitcase (navy and yellow)",
   "database": "Database",
   "book_stack": "Stack of books",
   "book_cart": "Book cart",
@@ -253,7 +257,9 @@
   "mug": "Mug",
   "mop": "Mop",
   "conductor_cap": "Conductor cap",
-  "flap_board": "Departure board"
+  "flap_board": "Departure board (DUX)",
+  "flap_board_nxt": "Departure board (NXT)",
+  "flap_board_a01": "Departure board (A01)"
  },
  "faces": {
   "open": "Plain",

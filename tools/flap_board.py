@@ -1,5 +1,6 @@
 """Write a flap-board prop to model/parts_lib.json: a departure board on two legs with
-three flap cards. Each card shows one glyph of a 3x5 block font and a flap split line.
+three flap cards. Each card shows one glyph of a 5-row block font (3 columns; N has 4)
+and a flap split line.
 
 Usage: tools/flap_board.py TEXT [PROP_NAME]   (default prop name: flap_board)
 
@@ -15,7 +16,7 @@ FLAT = {"top": ["a", "top0", "top0"], "left": ["a", "left0", "left0"], "right": 
 GLYPHS = {
     "A": ["010", "101", "111", "101", "101"], "C": ["111", "100", "100", "100", "111"],
     "D": ["110", "101", "101", "101", "110"], "K": ["101", "101", "110", "101", "101"],
-    "N": ["101", "111", "111", "111", "101"], "P": ["110", "101", "110", "100", "100"],
+    "N": ["1001", "1101", "1011", "1001", "1001"], "P": ["110", "101", "110", "100", "100"],
     "Q": ["111", "101", "101", "111", "001"], "R": ["110", "101", "110", "101", "101"],
     "S": ["111", "100", "111", "001", "111"], "T": ["111", "010", "010", "010", "010"],
     "U": ["101", "101", "101", "101", "111"], "X": ["101", "101", "010", "101", "101"],
@@ -47,7 +48,7 @@ def board(text: str) -> dict:
         y1 = Y0 - GAP - i * (CARD_W + GAP)
         y0 = y1 - CARD_W
         boxes.append(box((X0 + PANEL_T, y0, Z0), (3, CARD_W, CARD_H), "prop_light"))
-        gy1, gz1 = y1 - (CARD_W - 3 * CELL) / 2, Z0 + (CARD_H + 5 * CELL) / 2
+        gy1, gz1 = y1 - (CARD_W - len(GLYPHS[ch][0]) * CELL) / 2, Z0 + (CARD_H + 5 * CELL) / 2
         for r, row in enumerate(GLYPHS[ch]):
             for c, bit in enumerate(row):
                 if bit == "1":

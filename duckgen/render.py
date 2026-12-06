@@ -137,10 +137,12 @@ def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") 
 
 
 def _split_render(model: Model, tones) -> str:
-    """The duck cut into equal vertical bands across its width, one palette per band.
+    """The duck cut into equal vertical bands across its width (or across split_parts), one palette per band.
     One clip path per band; the outer bands reach the canvas edges. Band i > 0 prefixes
     its group ids with 's<i>~', so ids stay unique."""
-    x1, _, x2, _ = screen_bounds(model)
+    span = model if model.split_parts is None else Model(
+        model.unit, model.origin_px, {k: v for k, v in model.parts.items() if k in model.split_parts})
+    x1, _, x2, _ = screen_bounds(span)
     n = len(model.split)
     cuts = [0.0] + [x1 + (x2 - x1) * i / n for i in range(1, n)] + [512.0]
     defs, groups = [], []

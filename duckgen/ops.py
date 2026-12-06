@@ -13,6 +13,9 @@ OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies"
 STYLES = ("fill", "outline", "labels")
 
 
+BODY_PARTS = ("head", "body", "tail", "foot_l", "foot_r", "eye_l", "eye_r")
+
+
 class VariantError(ValueError):
     """A variant spec is not valid. The message starts with "variant '<name>':"."""
 
@@ -248,7 +251,13 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
             need_part(p, "lines")
         model.lines = frozenset(spec["lines"])
     if "split" in spec:
-        model.split = _split_palettes(spec["split"], palette, palettes, style, fail)
+        sp = dict(spec["split"]) if isinstance(spec["split"], dict) else spec["split"]  # a copy: the spec stays as it is
+        across = sp.pop("across", "all") if isinstance(sp, dict) else "all"
+        if across not in ("all", "body"):
+            fail(f"split: across must be 'all' or 'body', got {across!r}")
+        model.split = _split_palettes(sp, palette, palettes, style, fail)
+        if across == "body":  # the duck without its beak, shadow and props: the beak no longer gets a thin band
+            model.split_parts = frozenset(BODY_PARTS) & frozenset(model.parts)
     return Variant(name, _fit(model) if fit else model, palette, style)
 
 

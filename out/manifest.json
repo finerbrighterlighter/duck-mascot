@@ -573,7 +573,7 @@
      "top": "views/tv-bars-top.svg"
     }
    },
-   "hash": "9ee2620e85b7080a"
+   "hash": "21649b4f61eac062"
   },
   "exploded": {
    "group": "Deconstruction",
@@ -2929,6 +2929,62 @@
    },
    "hash": "73db56f48345e06d"
   },
+  "next-stop": {
+   "group": "Props",
+   "role": "Next stop: a suitcase and a flip board that reads NXT",
+   "tags": [],
+   "files": {
+    "svg": "svg/next-stop.svg",
+    "png": {
+     "16": "png/next-stop-16.png",
+     "32": "png/next-stop-32.png",
+     "180": "png/next-stop-180.png",
+     "512": "png/next-stop-512.png"
+    },
+    "ico": "ico/next-stop.ico",
+    "blueprint": "svg/blueprint/next-stop.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/next-stop.svg",
+    "glb": "3d/next-stop.glb",
+    "obj": "3d/next-stop.obj",
+    "mtl": "3d/next-stop.mtl",
+    "stl": "3d/next-stop.stl",
+    "printStl": "3d/next-stop-print.stl",
+    "views": {
+     "front": "views/next-stop-front.svg",
+     "side": "views/next-stop-side.svg",
+     "top": "views/next-stop-top.svg"
+    }
+   },
+   "hash": "57e9cf18ed5cd9e1"
+  },
+  "gate": {
+   "group": "Props",
+   "role": "Departure gate: a flip board that reads A01",
+   "tags": [],
+   "files": {
+    "svg": "svg/gate.svg",
+    "png": {
+     "16": "png/gate-16.png",
+     "32": "png/gate-32.png",
+     "180": "png/gate-180.png",
+     "512": "png/gate-512.png"
+    },
+    "ico": "ico/gate.ico",
+    "blueprint": "svg/blueprint/gate.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/gate.svg",
+    "glb": "3d/gate.glb",
+    "obj": "3d/gate.obj",
+    "mtl": "3d/gate.mtl",
+    "stl": "3d/gate.stl",
+    "printStl": "3d/gate-print.stl",
+    "views": {
+     "front": "views/gate-front.svg",
+     "side": "views/gate-side.svg",
+     "top": "views/gate-top.svg"
+    }
+   },
+   "hash": "fa831f76adaf6dc5"
+  },
   "ghana-visit": {
    "group": "Places",
    "role": "Ghana: study visit",
@@ -3665,7 +3721,7 @@
      "top": "views/pride-top.svg"
     }
    },
-   "hash": "f79ff4568d84700d"
+   "hash": "b79cc4395ad62c86"
   }
  },
  "quack": {
@@ -3725,7 +3781,7 @@
   }
  },
  "kit": {
-  "count": 125,
-  "hash": "77e4c2aac5c9f3e7"
+  "count": 127,
+  "hash": "87f047db1fa8bf81"
  }
 }
