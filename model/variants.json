@@ -1619,6 +1619,66 @@
    }
   ]
  },
+ "sunny": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "sun_disc",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#ffc400",
+     "prop_extra": "#ff9f1c"
+    }
+   }
+  ]
+ },
+ "partly-cloudy": {
+  "add": [
+   {
+    "prop": "cloud_sun",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#eef1f4",
+     "prop_accent": "#ffc400",
+     "prop_extra": "#ff9f1c"
+    }
+   }
+  ]
+ },
+ "cloudy": {
+  "add": [
+   {
+    "prop": "cloud",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#b8bec7"
+    }
+   }
+  ]
+ },
+ "clear-night": {
+  "swap": {
+   "eye_l": "eye_l_closed",
+   "eye_r": "eye_r_closed"
+  },
+  "add": [
+   {
+    "prop": "moon_stars",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#ffd23f",
+     "prop_extra": "#5b8fd9"
+    }
+   }
+  ]
+ },
  "privacy": {
   "add": [
    {

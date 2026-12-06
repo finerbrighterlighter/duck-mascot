@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 163 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 167 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 163 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 167 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -116,6 +116,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `arrived`, `no-results` | Flip board with green flaps that read ARR: success; binoculars and sad eyes: empty search |
 | | `bike`, `motorcycle`, `manga`, `gamer` | A bike and a red motorcycle with goggles (flat side views); a manga volume; a game controller and focused eyes |
 | | `storm`, `haze`, `fog`, `sleet`, `windy`, `icy` | Cloud with a lightning bolt; face mask and smog; grey fog bands over the lower body; grey beanie, sleet and slush; umbrella hat blown inside out; ice patch and dizzy eyes |
+| | `sunny`, `partly-cloudy`, `cloudy`, `clear-night` | Sun and sunglasses; a cloud with the sun peeking out; a grey cloud; a crescent moon, stars and sleepy eyes |
 | | `hot`, `heat`, `cold` | Sweat drops and a red thermometer near the top; heat of 35° and up: dizzy eyes, heat waves and a melting ice cream; icicles under the beak and a blue thermometer near the bottom |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and database, tired eyes: data cleaning |

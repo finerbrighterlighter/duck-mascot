@@ -609,6 +609,22 @@
   "role": "Icy: a slippery ice patch under the feet, dizzy eyes",
   "tags": []
  },
+ "sunny": {
+  "role": "Sunny: a sun beside the head, sunglasses, happy eyes",
+  "tags": []
+ },
+ "partly-cloudy": {
+  "role": "Partly cloudy: a cloud with the sun peeking out",
+  "tags": []
+ },
+ "cloudy": {
+  "role": "Cloudy: a grey cloud over the head",
+  "tags": []
+ },
+ "clear-night": {
+  "role": "Clear night: a crescent moon and stars, sleepy eyes",
+  "tags": []
+ },
  "privacy": {
   "role": "Data privacy: a padlock on a database; responsible reuse of health data",
   "tags": [

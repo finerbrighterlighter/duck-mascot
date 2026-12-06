@@ -3525,6 +3525,118 @@
    },
    "hash": "c1cc4403edb5c6e3"
   },
+  "sunny": {
+   "group": "Props",
+   "role": "Sunny: a sun beside the head, sunglasses, happy eyes",
+   "tags": [],
+   "files": {
+    "svg": "svg/sunny.svg",
+    "png": {
+     "16": "png/sunny-16.png",
+     "32": "png/sunny-32.png",
+     "180": "png/sunny-180.png",
+     "512": "png/sunny-512.png"
+    },
+    "ico": "ico/sunny.ico",
+    "blueprint": "svg/blueprint/sunny.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sunny.svg",
+    "glb": "3d/sunny.glb",
+    "obj": "3d/sunny.obj",
+    "mtl": "3d/sunny.mtl",
+    "stl": "3d/sunny.stl",
+    "printStl": "3d/sunny-print.stl",
+    "views": {
+     "front": "views/sunny-front.svg",
+     "side": "views/sunny-side.svg",
+     "top": "views/sunny-top.svg"
+    }
+   },
+   "hash": "29e364132e1d6696"
+  },
+  "partly-cloudy": {
+   "group": "Props",
+   "role": "Partly cloudy: a cloud with the sun peeking out",
+   "tags": [],
+   "files": {
+    "svg": "svg/partly-cloudy.svg",
+    "png": {
+     "16": "png/partly-cloudy-16.png",
+     "32": "png/partly-cloudy-32.png",
+     "180": "png/partly-cloudy-180.png",
+     "512": "png/partly-cloudy-512.png"
+    },
+    "ico": "ico/partly-cloudy.ico",
+    "blueprint": "svg/blueprint/partly-cloudy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/partly-cloudy.svg",
+    "glb": "3d/partly-cloudy.glb",
+    "obj": "3d/partly-cloudy.obj",
+    "mtl": "3d/partly-cloudy.mtl",
+    "stl": "3d/partly-cloudy.stl",
+    "printStl": "3d/partly-cloudy-print.stl",
+    "views": {
+     "front": "views/partly-cloudy-front.svg",
+     "side": "views/partly-cloudy-side.svg",
+     "top": "views/partly-cloudy-top.svg"
+    }
+   },
+   "hash": "7fecd73daf2c272b"
+  },
+  "cloudy": {
+   "group": "Props",
+   "role": "Cloudy: a grey cloud over the head",
+   "tags": [],
+   "files": {
+    "svg": "svg/cloudy.svg",
+    "png": {
+     "16": "png/cloudy-16.png",
+     "32": "png/cloudy-32.png",
+     "180": "png/cloudy-180.png",
+     "512": "png/cloudy-512.png"
+    },
+    "ico": "ico/cloudy.ico",
+    "blueprint": "svg/blueprint/cloudy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/cloudy.svg",
+    "glb": "3d/cloudy.glb",
+    "obj": "3d/cloudy.obj",
+    "mtl": "3d/cloudy.mtl",
+    "stl": "3d/cloudy.stl",
+    "printStl": "3d/cloudy-print.stl",
+    "views": {
+     "front": "views/cloudy-front.svg",
+     "side": "views/cloudy-side.svg",
+     "top": "views/cloudy-top.svg"
+    }
+   },
+   "hash": "f309cf458dd0e37c"
+  },
+  "clear-night": {
+   "group": "Props",
+   "role": "Clear night: a crescent moon and stars, sleepy eyes",
+   "tags": [],
+   "files": {
+    "svg": "svg/clear-night.svg",
+    "png": {
+     "16": "png/clear-night-16.png",
+     "32": "png/clear-night-32.png",
+     "180": "png/clear-night-180.png",
+     "512": "png/clear-night-512.png"
+    },
+    "ico": "ico/clear-night.ico",
+    "blueprint": "svg/blueprint/clear-night.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/clear-night.svg",
+    "glb": "3d/clear-night.glb",
+    "obj": "3d/clear-night.obj",
+    "mtl": "3d/clear-night.mtl",
+    "stl": "3d/clear-night.stl",
+    "printStl": "3d/clear-night-print.stl",
+    "views": {
+     "front": "views/clear-night-front.svg",
+     "side": "views/clear-night-side.svg",
+     "top": "views/clear-night-top.svg"
+    }
+   },
+   "hash": "ba59f2b41e4f963e"
+  },
   "privacy": {
    "group": "Work",
    "role": "Data privacy: a padlock on a database; responsible reuse of health data",
@@ -4789,7 +4901,7 @@
   }
  },
  "kit": {
-  "count": 163,
-  "hash": "4a01c976107bdd9e"
+  "count": 167,
+  "hash": "8763a5a96f11a191"
  }
 }

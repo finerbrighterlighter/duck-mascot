@@ -195,7 +195,11 @@
     "storm_cloud",
     "haze",
     "sleet_drops",
-    "heat_waves"
+    "heat_waves",
+    "sun_disc",
+    "cloud_sun",
+    "cloud",
+    "moon_stars"
    ]
   }
  ],
@@ -341,7 +345,11 @@
   "beanie-sleet": "Beanie (grey)",
   "sleet_drops": "Sleet drops",
   "heat_waves": "Heat waves",
-  "ice_cream_melting": "Melting ice cream"
+  "ice_cream_melting": "Melting ice cream",
+  "sun_disc": "Sun",
+  "cloud_sun": "Cloud and sun",
+  "cloud": "Cloud",
+  "moon_stars": "Moon and stars"
  },
  "faces": {
   "open": "Plain",
