@@ -20,7 +20,7 @@ from .sort import CycleError
 from .raster import rasterize, write_ico
 from .manifest import BLUEPRINT_INKS, build_manifest, is_filled
 from .render import blueprint_svg, render
-from .sheet import contact_sheet
+from .sheet import contact_sheet, sheet_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZES = (16, 32, 180, 512)
@@ -155,6 +155,10 @@ def build(out: Path, variants_path: Path) -> None:
                     svg.write_text(quack_card_svg(cat, p, bg))
                     rasterize(svg, pdir / f"{p}-{bg}.png", CARD_W, CARD_H)
     (out / "index.html").write_text(contact_sheet(list(svgs)))
+    sheet, sw, sh = sheet_svg(svgs)  # the README picture
+    (out / "debug").mkdir(parents=True, exist_ok=True)  # the SVG is only a step: git ignores out/debug/
+    (out / "debug" / "contact-sheet.svg").write_text(sheet)
+    rasterize(out / "debug" / "contact-sheet.svg", out / "contact-sheet.png", sw, sh)
 
 
 def main(argv=None) -> int:

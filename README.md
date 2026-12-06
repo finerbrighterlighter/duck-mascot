@@ -20,7 +20,7 @@ A yellow low-poly isometric duck, kept as a 3D box model. A small generator turn
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
-![All variants on four backgrounds](out/contact-sheet.png)
+![Every duck in the kit](out/contact-sheet.png)
 
 ## Quick start
 
@@ -68,6 +68,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | `out/3d/<variant>.obj` + `.mtl`, `.stl`, `.glb`, `-print.stl` | 3D model per filled, unexploded variant: coloured OBJ and GLB, solid STL, one-piece print STL (see "3D and views") |
 | `out/views/<variant>-{front,side,top}.svg` | Orthographic views per filled, unexploded variant, at one shared scale |
 | `out/index.html` | Contact sheet: every variant on white, grey, navy and black |
+| `out/contact-sheet.png` | Every variant in one grid, 96 px each (the picture at the top of this README). The build makes it |
 | `out/stamp.json` | Stamp in format `stamp/1` (see `tools/STAMP.md`): one item per duck and one, `quack-files`, for `out/quack/` |
 
 ## Variants and use cases

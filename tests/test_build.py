@@ -170,3 +170,13 @@ def test_stamp_tools_match_the_master_copy():
         pytest.skip("duck_screens is not on this machine")
     for f in ("stamp.py", "STAMP.md"):
         assert (ROOT / "tools" / f).read_bytes() == (master / f).read_bytes(), f"tools/{f} differs from {master / f}: copy it again"
+
+
+def test_build_writes_the_contact_sheet(built):
+    """out/contact-sheet.png (the README picture): every duck in one grid, made by the build."""
+    from duckgen.sheet import SHEET_COLS, SHEET_TILE
+    data = (built / "contact-sheet.png").read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    w, h = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    assert (w, h) == (SHEET_COLS * SHEET_TILE, -(-len(VARIANTS) // SHEET_COLS) * SHEET_TILE)
+    assert not (built / "contact-sheet.svg").exists()  # the SVG step stays in out/debug/

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import re
 
 GROUPS = {
     "Master": ["duck"],
@@ -55,3 +56,37 @@ def contact_sheet(variants: list[str]) -> str:
         parts.append("</div></section>")
     parts.append("</body></html>\n")
     return "".join(parts)
+
+
+# The README picture: every duck in one grid (out/contact-sheet.svg, then .png). The build writes
+# it, so it never goes stale. Line drawings in light colours sit on navy, all others on light grey.
+SHEET_COLS, SHEET_TILE = 14, 96
+SHEET_LIGHT, SHEET_DARK = "#f2f2f2", "#00205b"
+ON_DARK = {"night", "blueprint-white", "blueprint-yellow"}
+
+
+def _prefix_ids(svg: str, p: str) -> str:
+    """Make the ids of one duck unique inside the sheet (clip paths of split ducks, group ids)."""
+    svg = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', svg)
+    return re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{p}{m.group(1)})", svg)
+
+
+def sheet_svg(svgs: dict[str, str]) -> tuple[str, int, int]:
+    """(svg text, width, height) of the grid, in contact-sheet group order."""
+    known = [v for names in GROUPS.values() for v in names if v in svgs]
+    order = known + [v for v in svgs if v not in known]
+    rows = -(-len(order) // SHEET_COLS)
+    w, h = SHEET_COLS * SHEET_TILE, rows * SHEET_TILE
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">']
+    for i, name in enumerate(order):
+        x, y = (i % SHEET_COLS) * SHEET_TILE, (i // SHEET_COLS) * SHEET_TILE
+        bg = SHEET_DARK if name in ON_DARK else SHEET_LIGHT
+        inner = svgs[name]
+        head_end, tail = inner.index(">") + 1, inner.rindex("</svg>")
+        attrs = re.search(r"<svg([^>]*)>", inner).group(1)
+        keep = " ".join(a for a in re.findall(r'\s(stroke[-\w]*="[^"]*"|fill="[^"]*")', attrs))
+        out.append(f'<rect x="{x}" y="{y}" width="{SHEET_TILE}" height="{SHEET_TILE}" fill="{bg}"/>'
+                   f'<svg x="{x + 4}" y="{y + 4}" width="{SHEET_TILE - 8}" height="{SHEET_TILE - 8}" viewBox="0 0 512 512" {keep}>'
+                   f"{_prefix_ids(inner[head_end:tail], f'd{i}-')}</svg>")
+    out.append("</svg>\n")
+    return "".join(out), w, h
