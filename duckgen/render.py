@@ -128,7 +128,22 @@ def _shapes(item: PlacedBox, flat: Flat | None, model: Model, tones, style: str 
     return out
 
 
+TILE_SCALE = 0.75
+
+
 def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") -> str:
+    svg = _render(model, tones, style)
+    if model.tile is None:
+        return svg
+    # A solid square first, behind every part (no stroke from the root). The duck sits at
+    # TILE_SCALE in the centre, so the tile shows a margin round it, as the site's Name tile does.
+    head_end, tail = svg.index(">") + 1, svg.rindex("</svg>")
+    off = _num(256 * (1 - TILE_SCALE))
+    return (svg[:head_end] + f'<rect width="512" height="512" fill="{model.tile}" stroke="none"/>'
+            f'<g transform="translate({off} {off}) scale({TILE_SCALE})">' + svg[head_end:tail] + "</g>" + svg[tail:])
+
+
+def _render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") -> str:
     if style == "outline":
         return blueprint_svg(model, tones["shadow"]["top0"])
     if model.split is not None and style == "fill":

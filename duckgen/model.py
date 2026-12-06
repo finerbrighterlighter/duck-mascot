@@ -65,6 +65,7 @@ class Model:
     lines: frozenset = frozenset()  # parts drawn as blueprint lines inside a filled render
     split: list | None = None  # one palette per vertical band, left to right, across the duck's width
     split_parts: frozenset | None = None  # the parts the bands span (None: every part)
+    tile: str | None = None  # solid square background colour behind the duck (None: transparent)
 
 
 def _vec(v, where: str, n: int = 3) -> tuple:

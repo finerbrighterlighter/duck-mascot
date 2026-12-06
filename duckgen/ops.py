@@ -9,7 +9,7 @@ from .render import screen_bounds
 from .model import Box, Flat, Model, ModelError, Part, parse_part
 
 OPS = ("palette", "recolour", "explode", "hide", "only", "swap", "add", "copies", "move", "lines", "mirror", "scale", "style",
-       "split")
+       "split", "tile")
 STYLES = ("fill", "outline", "labels")
 
 
@@ -250,6 +250,10 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
         for p in spec["lines"]:
             need_part(p, "lines")
         model.lines = frozenset(spec["lines"])
+    if "tile" in spec:
+        if not _is_hex(spec["tile"]):
+            fail(f"tile must be '#rrggbb', got {spec['tile']!r}")
+        model.tile = spec["tile"]
     if "split" in spec:
         sp = dict(spec["split"]) if isinstance(spec["split"], dict) else spec["split"]  # a copy: the spec stays as it is
         across = sp.pop("across", "all") if isinstance(sp, dict) else "all"

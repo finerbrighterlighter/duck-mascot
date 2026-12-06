@@ -671,6 +671,38 @@
    },
    "hash": "13f85dd92ca7d1d3"
   },
+  "name-tile": {
+   "group": "Deconstruction",
+   "role": "Name tile: faint line duck on a yellow square, as in the duck-station hero; avatars and previews",
+   "tags": [],
+   "files": {
+    "svg": "svg/name-tile.svg",
+    "png": {
+     "16": "png/name-tile-16.png",
+     "32": "png/name-tile-32.png",
+     "180": "png/name-tile-180.png",
+     "512": "png/name-tile-512.png"
+    },
+    "ico": "ico/name-tile.ico"
+   },
+   "hash": "7b37e882a79045b9"
+  },
+  "name-tile-navy": {
+   "group": "Deconstruction",
+   "role": "Name tile on navy: faint yellow line duck on a navy square",
+   "tags": [],
+   "files": {
+    "svg": "svg/name-tile-navy.svg",
+    "png": {
+     "16": "png/name-tile-navy-16.png",
+     "32": "png/name-tile-navy-32.png",
+     "180": "png/name-tile-navy-180.png",
+     "512": "png/name-tile-navy-512.png"
+    },
+    "ico": "ico/name-tile-navy.ico"
+   },
+   "hash": "ac0dc5ff8f22b0d0"
+  },
   "parts-sheet": {
    "group": "Deconstruction",
    "role": "Labelled parts, for documentation",
@@ -3781,7 +3813,7 @@
   }
  },
  "kit": {
-  "count": 127,
-  "hash": "87f047db1fa8bf81"
+  "count": 129,
+  "hash": "8be727db6d798027"
  }
 }

@@ -131,6 +131,20 @@
    "shadow": "#6e6e6e"
   }
  },
+ "name-tile": {
+  "style": "outline",
+  "recolour": {
+   "shadow": "#999124"
+  },
+  "tile": "#ffdc00"
+ },
+ "name-tile-navy": {
+  "style": "outline",
+  "recolour": {
+   "shadow": "#666b37"
+  },
+  "tile": "#00205b"
+ },
  "parts-sheet": {
   "palette": "classic",
   "style": "labels",

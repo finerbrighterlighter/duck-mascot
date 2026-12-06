@@ -101,6 +101,14 @@
   "role": "Grey line drawing: print and e-ink",
   "tags": []
  },
+ "name-tile": {
+  "role": "Name tile: faint line duck on a yellow square, as in the duck-station hero; avatars and previews",
+  "tags": []
+ },
+ "name-tile-navy": {
+  "role": "Name tile on navy: faint yellow line duck on a navy square",
+  "tags": []
+ },
  "parts-sheet": {
   "role": "Labelled parts, for documentation",
   "tags": []

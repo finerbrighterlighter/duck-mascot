@@ -114,7 +114,7 @@ def scroll_svg(name: str, base0: Model, lib: dict, palettes: dict, variants: dic
 
     line_colours = {}
     for name, v in variants.items():
-        if v.get("style") == "outline":
+        if v.get("style") == "outline" and "tile" not in v:  # a tile duck is a picture, not a line colour
             pal = palettes[v.get("palette", "classic")]
             line_colours[name] = v.get("recolour", {}).get("shadow", pal["shadow"]["base"]).lower()
     meta = {"viewBox": view,

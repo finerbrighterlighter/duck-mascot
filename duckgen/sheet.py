@@ -7,7 +7,7 @@ GROUPS = {
     "Master": ["duck"],
     "Colour": ["station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "green", "purple", "pink", "brown", "invert", "between", "between-navy", "tv-bars"],
     "Deconstruction": ["exploded", "blueprint", "blueprint-white", "blueprint-yellow", "blueprint-red",
-                       "blueprint-ink", "parts-sheet"],
+                       "blueprint-ink", "name-tile", "name-tile-navy", "parts-sheet"],
     "Expressions": ["blink", "quack", "sleep", "wink", "happy", "surprised", "dizzy", "angry", "sad", "love",
                     "thinking"],
     "Props": ["home", "headphones", "book", "suitcase", "next-stop", "gate", "grad-cap", "party-hat", "sunglasses", "beanie", "crown", "scarf",

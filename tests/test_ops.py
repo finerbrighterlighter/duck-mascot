@@ -274,3 +274,14 @@ def test_split_across_body_ignores_the_beak():
     assert abs(cuts[1] - (x1 + (x2 - x1) / 3)) <= 0.5 and abs(cuts[2] - (x1 + 2 * (x2 - x1) / 3)) <= 0.5
     with pytest.raises(VariantError, match="across"):
         ap({"split": {"bands": ["#c00000", "#00c000"], "across": "beak"}})
+
+
+def test_tile_draws_a_square_behind_an_inset_duck():
+    plain, tiled = svg(ap({})), svg(ap({"tile": "#ffdc00"}))
+    assert '<rect width="512" height="512" fill="#ffdc00" stroke="none"/>' in tiled
+    assert tiled.index("<rect") < tiled.index("<polygon")  # behind every part
+    assert 'scale(0.75)' in tiled and plain.count("<polygon") == tiled.count("<polygon")
+    out = svg(ap({"tile": "#00205b", "style": "outline"}))
+    assert out.index("<rect") < out.index("<path")
+    with pytest.raises(VariantError, match="tile"):
+        ap({"tile": "navy"})

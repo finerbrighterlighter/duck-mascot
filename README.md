@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 127 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 129 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 127 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 129 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -89,6 +89,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `green`, `purple`, `pink`, `brown` | More colours for yellow backgrounds; the holiday ducks use them |
 | Deconstruction | `exploded` | "How it is made": colophon, credits |
 | | `blueprint`, `-white`, `-yellow`, `-red`, `-ink` | Line drawings: docs, plans, under-construction pages. Pick a line colour that contrasts with the background |
+| | `name-tile`, `name-tile-navy` | Faint line duck on a yellow or navy square, as in the duck-station hero (navy or yellow lines at 40 %): avatars, previews |
 | | `parts-sheet` | Labelled parts, for documentation |
 | Expressions | `blink` | Idle frame |
 | | `quack` | 404 pages, easter eggs |
@@ -249,6 +250,7 @@ The hashes cover SVG and JSON files only. PNG and ICO files follow from the SVG,
 | `hide`, `only` | Remove parts, or keep only the listed parts |
 | `style` | `fill` (default), `outline` (blueprint lines) or `labels` (parts sheet) |
 | `split` | Cut the duck into vertical bands across its width. `{"palette": "ink"}`: two halves, the variant palette on the left and `ink` on the right. `{"bands": ["#e40303", "navy", ...]}`: equal bands, left to right; an entry is a palette name or a colour that tints the duck (plumage that colour, bill and feet a darker shade). Add `"across": "body"` to size the bands on the duck without its beak, so the last band is not a thin strip on the beak tip. Props follow each band. Band 1 and up prefix their group ids with `s1~`, `s2~`. Fill style only; no scroll SVG |
+| `tile` | Put the duck on a solid square: `"#ffdc00"`. The duck shrinks to 75 % in the centre, so the tile shows a margin. A tile duck is not a line colour for the scroll SVG |
 
 A variant that leaves the 512 px canvas shrinks to fit. The master keeps its size. Bad variant data stops the build with a message that names the variant.
 
