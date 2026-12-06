@@ -1420,6 +1420,55 @@
    }
   ]
  },
+ "hot": {
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "add": [
+   {
+    "prop": "sweat_drops",
+    "at": "head.side",
+    "colours": {
+     "prop_accent": "#5dade2"
+    }
+   },
+   {
+    "prop": "thermometer_hot",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#e8343a",
+     "prop_light": "#ffffff",
+     "prop_dark": "#555555"
+    }
+   }
+  ]
+ },
+ "cold": {
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  },
+  "add": [
+   {
+    "prop": "icicles",
+    "at": "beak.tip",
+    "colours": {
+     "prop_light": "#e6f4ff",
+     "prop_accent": "#a8d8f5"
+    }
+   },
+   {
+    "prop": "thermometer_cold",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#2e86de",
+     "prop_light": "#ffffff",
+     "prop_dark": "#555555"
+    }
+   }
+  ]
+ },
  "ghana-visit": {
   "add": [
    {

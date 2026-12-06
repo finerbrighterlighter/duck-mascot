@@ -1427,7 +1427,7 @@
      "top": "views/data-engineer-top.svg"
     }
    },
-   "hash": "4b286ecc7ac8d316"
+   "hash": "03ac58f5fc88325e"
   },
   "janitor": {
    "group": "Work",
@@ -1487,7 +1487,7 @@
      "top": "views/data-janitor-top.svg"
     }
    },
-   "hash": "7cfe71c171baa7e1"
+   "hash": "244ed38435ba4e9c"
   },
   "phd-student": {
    "group": "Work",
@@ -2598,7 +2598,7 @@
      "top": "views/sceptic-top.svg"
     }
    },
-   "hash": "f23b6ce2ddef21cd"
+   "hash": "b596feb88850f98f"
   },
   "counterfactual": {
    "group": "Poses",
@@ -3273,6 +3273,62 @@
    },
    "hash": "a66f746987c0822e"
   },
+  "hot": {
+   "group": "Props",
+   "role": "Hot: tired eyes, sweat drops and a thermometer with the red line near the top",
+   "tags": [],
+   "files": {
+    "svg": "svg/hot.svg",
+    "png": {
+     "16": "png/hot-16.png",
+     "32": "png/hot-32.png",
+     "180": "png/hot-180.png",
+     "512": "png/hot-512.png"
+    },
+    "ico": "ico/hot.ico",
+    "blueprint": "svg/blueprint/hot.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/hot.svg",
+    "glb": "3d/hot.glb",
+    "obj": "3d/hot.obj",
+    "mtl": "3d/hot.mtl",
+    "stl": "3d/hot.stl",
+    "printStl": "3d/hot-print.stl",
+    "views": {
+     "front": "views/hot-front.svg",
+     "side": "views/hot-side.svg",
+     "top": "views/hot-top.svg"
+    }
+   },
+   "hash": "7562728bdad2f0f4"
+  },
+  "cold": {
+   "group": "Props",
+   "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
+   "tags": [],
+   "files": {
+    "svg": "svg/cold.svg",
+    "png": {
+     "16": "png/cold-16.png",
+     "32": "png/cold-32.png",
+     "180": "png/cold-180.png",
+     "512": "png/cold-512.png"
+    },
+    "ico": "ico/cold.ico",
+    "blueprint": "svg/blueprint/cold.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/cold.svg",
+    "glb": "3d/cold.glb",
+    "obj": "3d/cold.obj",
+    "mtl": "3d/cold.mtl",
+    "stl": "3d/cold.stl",
+    "printStl": "3d/cold-print.stl",
+    "views": {
+     "front": "views/cold-front.svg",
+     "side": "views/cold-side.svg",
+     "top": "views/cold-top.svg"
+    }
+   },
+   "hash": "0945422d2eb6eda7"
+  },
   "ghana-visit": {
    "group": "Places",
    "role": "Ghana: study visit",
@@ -3614,7 +3670,7 @@
      "top": "views/russ-top.svg"
     }
    },
-   "hash": "9f84add464ff5ad5"
+   "hash": "8b0594af16c7ca2a"
   },
   "aurora": {
    "group": "Seasons",
@@ -3676,7 +3732,7 @@
      "top": "views/new-year-top.svg"
     }
    },
-   "hash": "71aeaf4ab639c461"
+   "hash": "1b19c0d735a4625f"
   },
   "lunar-new-year": {
    "group": "Seasons",
@@ -3919,7 +3975,7 @@
      "top": "views/thanksgiving-top.svg"
     }
    },
-   "hash": "614f4196de71b629"
+   "hash": "be6e7630b8b840f4"
   },
   "birthday": {
    "group": "Seasons",
@@ -4069,7 +4125,7 @@
   }
  },
  "kit": {
-  "count": 138,
-  "hash": "cb7118856f0c1ba5"
+  "count": 140,
+  "hash": "374f2402c30a8b16"
  }
 }

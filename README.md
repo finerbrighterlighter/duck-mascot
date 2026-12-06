@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 138 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 140 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 138 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 140 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -113,6 +113,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `moving` | Tired eyes and a stack of taped cartons: moving house |
 | | `vinyl` | Happy eyes and a turntable: listening to music |
 | | `rain`, `snow` | Umbrella hat and rain drops; snow on the head and snowflakes |
+| | `hot`, `cold` | Sweat drops and a red thermometer near the top; icicles under the beak and a blue thermometer near the bottom |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and database, tired eyes: data cleaning |
 | | `janitor` | Cap, mop and bucket, tired eyes |
@@ -275,7 +276,7 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 2. Give the coordinates relative to the anchor point. The anchor is (0, 0, 0).
 3. Use the roles `prop_dark`, `prop_light` and `prop_accent`, so palettes can colour the prop.
 4. Add a variant: `"scarf": {"add": [{"prop": "scarf", "at": "head.side"}]}`.
-5. Run the tests. A prop must touch its anchor part.
+5. Run the tests. A prop must touch its anchor part, but must not cut into a duck part: an overlap gives the depth sort two answers. A prop that wraps a part on purpose goes on the `CUTS_IN` list in `tests/test_all_variants.py`, with its reason.
 
 For a flip departure board with other text, run `python3 tools/flap_board.py ABC [prop_name]`. It writes three flap cards with a 5-row block font. The glyph list is in the script.
 
@@ -289,7 +290,7 @@ Ideas for more ducks are in [docs/ideas.md](docs/ideas.md).
 | `pytest -q -m "not build"` | The same without the full builds: the quick loop while you work on a duck | about 10 s |
 | `DUCKS=all pytest -q` | Everything, with the duck checks for every duck. Run it before a push | about 50 s |
 
-The duck checks are canvas and size budget, prop anchor, silhouette, blueprint, 3D print and scroll SVG. A normal run gives them only to the ducks whose SVG differs from git `HEAD`. An unchanged duck passed them when it was committed. An engine change alters the SVG of each affected duck, so those ducks get the checks too. The header line `duck checks: …` names the ducks in the run.
+The duck checks are canvas and size budget, prop anchor, no prop cutting into the duck, silhouette, blueprint, 3D print and scroll SVG. A normal run gives them only to the ducks whose SVG differs from git `HEAD`. An unchanged duck passed them when it was committed. An engine change alters the SVG of each affected duck, so those ducks get the checks too. The header line `duck checks: …` names the ducks in the run.
 
 `test_out_svg_is_up_to_date` fails when `out/svg` is older than the model. Run `python -m duckgen build` before each commit, and commit `out/` with the model change.
 

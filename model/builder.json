@@ -138,7 +138,9 @@
     "bonfire",
     "red_lantern",
     "beach_ball",
-    "mug"
+    "mug",
+    "thermometer_hot",
+    "thermometer_cold"
    ]
   },
   {
@@ -164,7 +166,9 @@
     "water",
     "blood_drop",
     "fire_balloon",
-    "aurora"
+    "aurora",
+    "sweat_drops",
+    "icicles"
    ]
   }
  ],
@@ -279,7 +283,11 @@
   "flap_board_dly": "Departure board (DLY)",
   "moving_boxes": "Moving boxes",
   "turntable": "Turntable",
-  "coffee-delayed": "Coffee (brown)"
+  "coffee-delayed": "Coffee (brown)",
+  "sweat_drops": "Sweat drops",
+  "icicles": "Icicles",
+  "thermometer_hot": "Thermometer (hot)",
+  "thermometer_cold": "Thermometer (cold)"
  },
  "faces": {
   "open": "Plain",

@@ -573,6 +573,14 @@
   "role": "Snow: snow on the head and snowflakes",
   "tags": []
  },
+ "hot": {
+  "role": "Hot: tired eyes, sweat drops and a thermometer with the red line near the top",
+  "tags": []
+ },
+ "cold": {
+  "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
+  "tags": []
+ },
  "ghana-visit": {
   "role": "Ghana: study visit",
   "tags": [

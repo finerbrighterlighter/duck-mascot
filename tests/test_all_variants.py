@@ -8,6 +8,7 @@ from duckgen.colour import load_palettes, palette_tones
 from duckgen.model import Model, load_model
 from duckgen.ops import apply_variant
 from duckgen.render import render, screen_bounds
+from duckgen.manifest import is_filled
 from duckgen.sheet import GROUPS
 from tests.conftest import checked, fresh_svgs, raster
 
@@ -95,3 +96,31 @@ def test_work_ducks_exist():
     for n in ("data-engineer", "data-janitor", "phd-student", "phd-defended", "epidemiologist", "doctor",
               "researcher", "reviewer-2", "deadline", "blood-donor"):
         assert n in VARIANTS and n in GROUPS["Work"]
+
+
+# Props that cut into a duck part on purpose. Any other overlap gives the depth sort two
+# answers: it can look right alone and break next to another prop (the conductor cap did).
+CUTS_IN = {
+    "viking_helmet": "wraps the head", "gaung_baung": "wraps the head", "beanie": "wraps the head",
+    "santa_hat": "wraps the head", "nisse_cap": "wraps the head", "face_mask": "covers the beak",
+    "scarf": "wraps the neck", "rice_ball_bowl": "held against the body", "pie": "held against the body",
+    "globe": "held against the body", "porridge": "held against the body", "skis": "under the feet",
+    "tucked_feet": "under the body", "heart_balloon": "the string runs up in front of the face",
+}
+
+
+@pytest.mark.parametrize("name", checked([n for n, s in VARIANTS.items() if s.get("add") and is_filled(s)]))
+def test_props_do_not_cut_into_the_duck(name):
+    m = apply_variant(name, VARIANTS[name], BASE, LIB, PALS, fit=False).model
+    duck = [p for p in BASE.parts if p in m.parts and p != "shadow"]
+    bad = []
+    for pn, part in m.parts.items():
+        if pn in BASE.parts or "~" in pn or pn in CUTS_IN:
+            continue
+        for dn in duck:
+            for a in part.boxes:
+                for b in m.parts[dn].boxes:
+                    depth = min(min(a.hi[i], b.hi[i]) - max(a.lo[i], b.lo[i]) for i in range(3))
+                    if depth > 0.5:
+                        bad.append(f"{pn} cuts {depth:.1f} into {dn}")
+    assert not bad, sorted(set(bad))
