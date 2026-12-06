@@ -4,3 +4,4 @@ __pycache__/
 docs/
 out/debug/
 out/station-*.png
+CLAUDE.md
