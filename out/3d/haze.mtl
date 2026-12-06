@@ -1,0 +1,58 @@
+# duck-mascot haze
+newmtl c_00205b
+Kd 0.0000 0.1255 0.3569
+illum 1
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_1ca7a9
+Kd 0.1098 0.6549 0.6627
+illum 1
+newmtl c_20bdbc
+Kd 0.1255 0.7412 0.7373
+illum 1
+newmtl c_7f776d
+Kd 0.4980 0.4667 0.4275
+illum 1
+newmtl c_86d6eb
+Kd 0.5255 0.8392 0.9216
+illum 1
+newmtl c_9f988f
+Kd 0.6235 0.5961 0.5608
+illum 1
+newmtl c_afdff2
+Kd 0.6863 0.8745 0.9490
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_cfe9f7
+Kd 0.8118 0.9137 0.9686
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1

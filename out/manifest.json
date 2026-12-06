@@ -1249,7 +1249,7 @@
      "top": "views/beanie-top.svg"
     }
    },
-   "hash": "89b858142f53c4f3"
+   "hash": "57ca0813723af5d8"
   },
   "crown": {
    "group": "Props",
@@ -1339,7 +1339,7 @@
      "top": "views/winter-top.svg"
     }
    },
-   "hash": "7bb79be111fb33f1"
+   "hash": "7b4ed02c00f31fe3"
   },
   "coffee": {
    "group": "Props",
@@ -2175,7 +2175,7 @@
      "top": "views/norway-winter-top.svg"
     }
    },
-   "hash": "de7d3e48e078c3e3"
+   "hash": "60678512eb3c67c6"
   },
   "viking": {
    "group": "Places",
@@ -3328,6 +3328,174 @@
     }
    },
    "hash": "0945422d2eb6eda7"
+  },
+  "storm": {
+   "group": "Props",
+   "role": "Storm: a dark cloud with a lightning bolt and rain, wide eyes",
+   "tags": [],
+   "files": {
+    "svg": "svg/storm.svg",
+    "png": {
+     "16": "png/storm-16.png",
+     "32": "png/storm-32.png",
+     "180": "png/storm-180.png",
+     "512": "png/storm-512.png"
+    },
+    "ico": "ico/storm.ico",
+    "blueprint": "svg/blueprint/storm.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/storm.svg",
+    "glb": "3d/storm.glb",
+    "obj": "3d/storm.obj",
+    "mtl": "3d/storm.mtl",
+    "stl": "3d/storm.stl",
+    "printStl": "3d/storm-print.stl",
+    "views": {
+     "front": "views/storm-front.svg",
+     "side": "views/storm-side.svg",
+     "top": "views/storm-top.svg"
+    }
+   },
+   "hash": "9956f7a7c3bf7693"
+  },
+  "haze": {
+   "group": "Props",
+   "role": "Haze and smoke: a face mask, grey smog streaks, tired eyes; poor air",
+   "tags": [],
+   "files": {
+    "svg": "svg/haze.svg",
+    "png": {
+     "16": "png/haze-16.png",
+     "32": "png/haze-32.png",
+     "180": "png/haze-180.png",
+     "512": "png/haze-512.png"
+    },
+    "ico": "ico/haze.ico",
+    "blueprint": "svg/blueprint/haze.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/haze.svg",
+    "glb": "3d/haze.glb",
+    "obj": "3d/haze.obj",
+    "mtl": "3d/haze.mtl",
+    "stl": "3d/haze.stl",
+    "printStl": "3d/haze-print.stl",
+    "views": {
+     "front": "views/haze-front.svg",
+     "side": "views/haze-side.svg",
+     "top": "views/haze-top.svg"
+    }
+   },
+   "hash": "73bbee5c5af56057"
+  },
+  "fog": {
+   "group": "Props",
+   "role": "Fog: grey fog bands hide the legs and the lower body",
+   "tags": [],
+   "files": {
+    "svg": "svg/fog.svg",
+    "png": {
+     "16": "png/fog-16.png",
+     "32": "png/fog-32.png",
+     "180": "png/fog-180.png",
+     "512": "png/fog-512.png"
+    },
+    "ico": "ico/fog.ico",
+    "blueprint": "svg/blueprint/fog.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/fog.svg",
+    "glb": "3d/fog.glb",
+    "obj": "3d/fog.obj",
+    "mtl": "3d/fog.mtl",
+    "stl": "3d/fog.stl",
+    "printStl": "3d/fog-print.stl",
+    "views": {
+     "front": "views/fog-front.svg",
+     "side": "views/fog-side.svg",
+     "top": "views/fog-top.svg"
+    }
+   },
+   "hash": "37ef07d29f93e99a"
+  },
+  "sleet": {
+   "group": "Props",
+   "role": "Sleet: a grey wet beanie, sleet drops and slush underfoot",
+   "tags": [],
+   "files": {
+    "svg": "svg/sleet.svg",
+    "png": {
+     "16": "png/sleet-16.png",
+     "32": "png/sleet-32.png",
+     "180": "png/sleet-180.png",
+     "512": "png/sleet-512.png"
+    },
+    "ico": "ico/sleet.ico",
+    "blueprint": "svg/blueprint/sleet.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/sleet.svg",
+    "glb": "3d/sleet.glb",
+    "obj": "3d/sleet.obj",
+    "mtl": "3d/sleet.mtl",
+    "stl": "3d/sleet.stl",
+    "printStl": "3d/sleet-print.stl",
+    "views": {
+     "front": "views/sleet-front.svg",
+     "side": "views/sleet-side.svg",
+     "top": "views/sleet-top.svg"
+    }
+   },
+   "hash": "516fbc381e1ac097"
+  },
+  "windy": {
+   "group": "Props",
+   "role": "Windy: an umbrella hat blown inside out and wind streaks",
+   "tags": [],
+   "files": {
+    "svg": "svg/windy.svg",
+    "png": {
+     "16": "png/windy-16.png",
+     "32": "png/windy-32.png",
+     "180": "png/windy-180.png",
+     "512": "png/windy-512.png"
+    },
+    "ico": "ico/windy.ico",
+    "blueprint": "svg/blueprint/windy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/windy.svg",
+    "glb": "3d/windy.glb",
+    "obj": "3d/windy.obj",
+    "mtl": "3d/windy.mtl",
+    "stl": "3d/windy.stl",
+    "printStl": "3d/windy-print.stl",
+    "views": {
+     "front": "views/windy-front.svg",
+     "side": "views/windy-side.svg",
+     "top": "views/windy-top.svg"
+    }
+   },
+   "hash": "a913f3c6e8b0133c"
+  },
+  "icy": {
+   "group": "Props",
+   "role": "Icy: a slippery ice patch under the feet, dizzy eyes",
+   "tags": [],
+   "files": {
+    "svg": "svg/icy.svg",
+    "png": {
+     "16": "png/icy-16.png",
+     "32": "png/icy-32.png",
+     "180": "png/icy-180.png",
+     "512": "png/icy-512.png"
+    },
+    "ico": "ico/icy.ico",
+    "blueprint": "svg/blueprint/icy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/icy.svg",
+    "glb": "3d/icy.glb",
+    "obj": "3d/icy.obj",
+    "mtl": "3d/icy.mtl",
+    "stl": "3d/icy.stl",
+    "printStl": "3d/icy-print.stl",
+    "views": {
+     "front": "views/icy-front.svg",
+     "side": "views/icy-side.svg",
+     "top": "views/icy-top.svg"
+    }
+   },
+   "hash": "c1cc4403edb5c6e3"
   },
   "privacy": {
    "group": "Work",
@@ -4593,7 +4761,7 @@
   }
  },
  "kit": {
-  "count": 156,
-  "hash": "25ec6210e738bc5a"
+  "count": 162,
+  "hash": "86ee27df702e9fed"
  }
 }

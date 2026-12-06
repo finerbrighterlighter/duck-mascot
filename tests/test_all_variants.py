@@ -17,7 +17,7 @@ BASE = load_model(ROOT / "model" / "duck.json")
 PALS = load_palettes(ROOT / "model" / "palettes.json")
 LIB = json.loads((ROOT / "model" / "parts_lib.json").read_text())
 VARIANTS = json.loads((ROOT / "model" / "variants.json").read_text())
-FLOATING = {"zzz", "water", "fire_balloon", "aurora", "low_sun"}  # props that float near the duck on purpose
+FLOATING = {"zzz", "water", "fire_balloon", "aurora", "low_sun", "storm_cloud", "haze", "sleet_drops"}  # props that float near the duck on purpose
 NEW_SHAPE = {"bust", "tall", "pancake", "chonk", "left", "sitting"}  # change the silhouette on purpose
 
 
@@ -101,7 +101,7 @@ def test_work_ducks_exist():
 # Props that cut into a duck part on purpose. Any other overlap gives the depth sort two
 # answers: it can look right alone and break next to another prop (the conductor cap did).
 CUTS_IN = {
-    "viking_helmet": "wraps the head", "gaung_baung": "wraps the head", "beanie": "wraps the head",
+    "viking_helmet": "wraps the head", "gaung_baung": "wraps the head",
     "santa_hat": "wraps the head", "nisse_cap": "wraps the head", "face_mask": "covers the beak",
     "scarf": "wraps the neck", "rice_ball_bowl": "held against the body", "pie": "held against the body",
     "globe": "held against the body", "porridge": "held against the body", "skis": "under the feet",

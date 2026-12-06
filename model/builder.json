@@ -24,7 +24,9 @@
     "conductor_cap",
     "ice_pack",
     "umbrella_hat",
-    "snow_cap"
+    "snow_cap",
+    "umbrella_inside_out",
+    "beanie-sleet"
    ]
   },
   {
@@ -156,7 +158,10 @@
     "bike",
     "motorcycle",
     "chinlone",
-    "paper_stack"
+    "paper_stack",
+    "fog_bank",
+    "slush",
+    "ice_patch"
    ]
   },
   {
@@ -185,7 +190,10 @@
     "aurora",
     "sweat_drops",
     "icicles",
-    "low_sun"
+    "low_sun",
+    "storm_cloud",
+    "haze",
+    "sleet_drops"
    ]
   }
  ],
@@ -321,7 +329,15 @@
   "low_sun": "Low sun",
   "paper_stack": "Pile of papers",
   "locked_database": "Locked database",
-  "motorcycle": "Motorcycle"
+  "motorcycle": "Motorcycle",
+  "storm_cloud": "Storm cloud",
+  "haze": "Haze",
+  "fog_bank": "Fog",
+  "slush": "Slush",
+  "ice_patch": "Ice patch",
+  "umbrella_inside_out": "Umbrella, inside out",
+  "beanie-sleet": "Beanie (grey)",
+  "sleet_drops": "Sleet drops"
  },
  "faces": {
   "open": "Plain",

@@ -1469,6 +1469,125 @@
    }
   ]
  },
+ "storm": {
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  },
+  "add": [
+   {
+    "prop": "storm_cloud",
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#5b6270",
+     "prop_accent": "#ffd400",
+     "prop_extra": "#5dade2"
+    }
+   }
+  ]
+ },
+ "haze": {
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "add": [
+   {
+    "prop": "face_mask",
+    "at": "beak.tip",
+    "colours": {
+     "prop_light": "#cfe9f7"
+    }
+   },
+   {
+    "prop": "haze",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#a8a29a"
+    }
+   }
+  ]
+ },
+ "fog": {
+  "add": [
+   {
+    "prop": "fog_bank",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#e8ebee",
+     "prop_extra": "#d6dbe0"
+    }
+   }
+  ]
+ },
+ "sleet": {
+  "swap": {
+   "eye_l": "eye_l_sad",
+   "eye_r": "eye_r_sad"
+  },
+  "add": [
+   {
+    "prop": "beanie",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#9aa3ad",
+     "prop_accent": "#6b7280"
+    }
+   },
+   {
+    "prop": "slush",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#cfd5dc",
+     "prop_extra": "#f2f4f6"
+    }
+   },
+   {
+    "prop": "sleet_drops",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#7fa7c9"
+    }
+   }
+  ],
+  "recolour": {
+   "prop_light": "#7cc4ff"
+  }
+ },
+ "windy": {
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  },
+  "add": [
+   {
+    "prop": "umbrella_inside_out",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#2e86de",
+     "prop_light": "#ffffff",
+     "prop_dark": "#333333",
+     "prop_extra": "#9aa3ad"
+    }
+   }
+  ]
+ },
+ "icy": {
+  "swap": {
+   "eye_l": "eye_l_dizzy",
+   "eye_r": "eye_r_dizzy"
+  },
+  "add": [
+   {
+    "prop": "ice_patch",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#cfe9f7",
+     "prop_extra": "#ffffff"
+    }
+   }
+  ]
+ },
  "privacy": {
   "add": [
    {

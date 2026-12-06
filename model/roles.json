@@ -581,6 +581,30 @@
   "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
   "tags": []
  },
+ "storm": {
+  "role": "Storm: a dark cloud with a lightning bolt and rain, wide eyes",
+  "tags": []
+ },
+ "haze": {
+  "role": "Haze and smoke: a face mask, grey smog streaks, tired eyes; poor air",
+  "tags": []
+ },
+ "fog": {
+  "role": "Fog: grey fog bands hide the legs and the lower body",
+  "tags": []
+ },
+ "sleet": {
+  "role": "Sleet: a grey wet beanie, sleet drops and slush underfoot",
+  "tags": []
+ },
+ "windy": {
+  "role": "Windy: an umbrella hat blown inside out and wind streaks",
+  "tags": []
+ },
+ "icy": {
+  "role": "Icy: a slippery ice patch under the feet, dizzy eyes",
+  "tags": []
+ },
  "privacy": {
   "role": "Data privacy: a padlock on a database; responsible reuse of health data",
   "tags": [
