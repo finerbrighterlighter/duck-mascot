@@ -41,3 +41,34 @@ def test_job_tags_on_work_ducks():
         if n in ("deadline", "popcorn", "blood-donor", "conference"):  # events, not jobs
             continue
         assert any(t.startswith("job:") for t in ROLES[n]["tags"]), n
+
+
+def _kit(tmp_path, svgs: dict, roles=None):
+    from duckgen.manifest import build_manifest
+    (tmp_path / "svg").mkdir(exist_ok=True)
+    for n, body in svgs.items():
+        (tmp_path / "svg" / f"{n}.svg").write_text(body)
+    spec = {n: {"style": "outline"} for n in svgs}  # outline: only files.svg is hashed
+    return build_manifest(tmp_path, spec, roles or {})
+
+
+def test_kit_hash_tracks_add_replace_remove(tmp_path):
+    a = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"})
+    assert a["kit"]["count"] == 2 and len(a["kit"]["hash"]) == 16
+    assert _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"})["kit"] == a["kit"]  # same kit, same hash
+    replaced = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>N</svg>"})
+    assert replaced["kit"]["count"] == 2 and replaced["kit"]["hash"] != a["kit"]["hash"]
+    assert replaced["variants"]["duck"]["hash"] == a["variants"]["duck"]["hash"]  # only the changed duck differs
+    assert replaced["variants"]["navy"]["hash"] != a["variants"]["navy"]["hash"]
+    added = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>", "red": "<svg>r</svg>"})
+    assert added["kit"]["count"] == 3 and added["kit"]["hash"] != a["kit"]["hash"]
+    renamed_role = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"}, {"navy": {"role": "x", "tags": []}})
+    assert renamed_role["kit"]["hash"] != a["kit"]["hash"]
+
+
+def test_built_manifest_hashes_match_files():
+    from duckgen.manifest import variant_hash
+    m = json.loads((ROOT / "out" / "manifest.json").read_text())
+    assert m["kit"]["count"] == len(VARIANTS) == len(m["variants"])
+    for name in ("duck", "between", "tv-bars"):
+        assert m["variants"][name]["hash"] == variant_hash(ROOT / "out", m["variants"][name])

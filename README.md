@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 123 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 124 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 123 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 124 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -60,7 +60,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 |---|---|
 | `out/svg/<variant>.svg` | One SVG per variant, 512 × 512 |
 | `out/svg/blueprint/<variant>.svg`, `out/svg/blueprint-yellow/<variant>.svg` | Blueprint line drawing of every filled variant: navy `#00205b` or site yellow `#ffdc00` lines |
-| `out/manifest.json` | Every variant with its group, role, tags and file paths |
+| `out/manifest.json` | Every variant with its group, role, tags, file paths and `hash`; `kit` holds the variant count and one hash for the whole kit (see [Change detection](#change-detection)) |
 | `out/png/<variant>-<size>.png` | 16, 32, 180 and 512 px |
 | `out/ico/<variant>.ico` | One ICO per variant: 16, 32, 48 and 256 px |
 | `out/favicon/` | `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, all from the master |
@@ -195,6 +195,22 @@ Example CSS, with `--p` from 0 (assembled) to 1 (exploded):
 ```
 
 On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are correct at any drawn size.
+
+## Change detection
+
+A site that copies ducks from `out/manifest.json` can see when the kit changed:
+
+| Field | Changes when |
+|---|---|
+| `kit.hash` | A duck is added, removed, replaced, reordered or gets a new role, tags or group; the quack files change |
+| `kit.count` | A duck is added or removed (a replaced duck keeps the count) |
+| `variants.<name>.hash` | That duck's role, tags, group or SVG/JSON files change |
+
+1. Store `kit.hash` when you sync.
+2. Compare it with the current `kit.hash`. A different value means: run the sync again.
+3. Compare the variant hashes to list what was added, removed or replaced.
+
+The hashes cover SVG and JSON files only. PNG and ICO files follow from the SVG, and their bytes depend on the rasterizer version. The build is deterministic, so the same model gives the same hashes.
 
 ## Model files
 
