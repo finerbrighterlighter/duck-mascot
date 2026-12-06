@@ -511,6 +511,12 @@
    "job:archivist"
   ]
  },
+ "station-master": {
+  "role": "Station master: conductor cap and a flip departure board that reads DUX",
+  "tags": [
+   "job:station-master"
+  ]
+ },
  "ghana-visit": {
   "role": "Ghana: study visit",
   "tags": [

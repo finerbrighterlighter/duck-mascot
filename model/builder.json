@@ -20,7 +20,8 @@
     "nisse_cap",
     "russ_cap",
     "bunny_ears",
-    "pilgrim_hat"
+    "pilgrim_hat",
+    "conductor_cap"
    ]
   },
   {
@@ -103,6 +104,7 @@
     "laptop",
     "laptop_code",
     "usage_meter",
+    "flap_board",
     "can",
     "suitcase",
     "database",
@@ -249,7 +251,9 @@
   "fire_balloon": "Fire balloon",
   "aurora": "Northern lights",
   "mug": "Mug",
-  "mop": "Mop"
+  "mop": "Mop",
+  "conductor_cap": "Conductor cap",
+  "flap_board": "Departure board"
  },
  "faces": {
   "open": "Plain",

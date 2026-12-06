@@ -1180,6 +1180,29 @@
    }
   ]
  },
+ "station-master": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "flap_board",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ]
+ },
  "ghana-visit": {
   "add": [
    {

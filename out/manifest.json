@@ -2899,6 +2899,36 @@
    },
    "hash": "54ed84c35e762d96"
   },
+  "station-master": {
+   "group": "Work",
+   "role": "Station master: conductor cap and a flip departure board that reads DUX",
+   "tags": [
+    "job:station-master"
+   ],
+   "files": {
+    "svg": "svg/station-master.svg",
+    "png": {
+     "16": "png/station-master-16.png",
+     "32": "png/station-master-32.png",
+     "180": "png/station-master-180.png",
+     "512": "png/station-master-512.png"
+    },
+    "ico": "ico/station-master.ico",
+    "blueprint": "svg/blueprint/station-master.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/station-master.svg",
+    "glb": "3d/station-master.glb",
+    "obj": "3d/station-master.obj",
+    "mtl": "3d/station-master.mtl",
+    "stl": "3d/station-master.stl",
+    "printStl": "3d/station-master-print.stl",
+    "views": {
+     "front": "views/station-master-front.svg",
+     "side": "views/station-master-side.svg",
+     "top": "views/station-master-top.svg"
+    }
+   },
+   "hash": "73db56f48345e06d"
+  },
   "ghana-visit": {
    "group": "Places",
    "role": "Ghana: study visit",
@@ -3695,7 +3725,7 @@
   }
  },
  "kit": {
-  "count": 124,
-  "hash": "b3117fbda97d204c"
+  "count": 125,
+  "hash": "77e4c2aac5c9f3e7"
  }
 }

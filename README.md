@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 124 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 125 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 124 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 125 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -129,6 +129,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `web-builder` | Laptop with `</>` on the screen |
 | | `usage-meter` | Wide eyes and a panel with rising green, yellow and orange bars: usage limits, quotas |
 | | `archivist` | Glasses and an open archive box with files: archives, old versions |
+| | `station-master` | Conductor cap and a flip departure board that reads DUX: the duck-station site |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
 | | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |
@@ -263,6 +264,10 @@ A variant that leaves the 512 px canvas shrinks to fit. The master keeps its siz
 3. Use the roles `prop_dark`, `prop_light` and `prop_accent`, so palettes can colour the prop.
 4. Add a variant: `"scarf": {"add": [{"prop": "scarf", "at": "head.side"}]}`.
 5. Run the tests. A prop must touch its anchor part.
+
+For a flip departure board with other text, run `python3 tools/flap_board.py ABC [prop_name]`. It writes three flap cards with a 3x5 block font. The glyph list is in the script.
+
+Ideas for more ducks are in [docs/ideas.md](docs/ideas.md).
 
 ## Tests
 
