@@ -1,0 +1,58 @@
+# duck-mascot chinlone
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_5c2c25
+Kd 0.3608 0.1725 0.1451
+illum 1
+newmtl c_68432a
+Kd 0.4078 0.2627 0.1647
+illum 1
+newmtl c_6b4a2b
+Kd 0.4196 0.2902 0.1686
+illum 1
+newmtl c_a65639
+Kd 0.6510 0.3373 0.2235
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_be6143
+Kd 0.7451 0.3804 0.2627
+illum 1
+newmtl c_c38552
+Kd 0.7647 0.5216 0.3216
+illum 1
+newmtl c_c6935a
+Kd 0.7765 0.5765 0.3529
+illum 1
+newmtl c_c9a063
+Kd 0.7882 0.6275 0.3882
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1

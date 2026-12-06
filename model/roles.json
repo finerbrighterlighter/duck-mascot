@@ -581,6 +581,86 @@
   "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
   "tags": []
  },
+ "privacy": {
+  "role": "Data privacy: a padlock on a database; responsible reuse of health data",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "survival": {
+  "role": "Survival analysis: glasses and a Kaplan-Meier curve on a clipboard",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "grant": {
+  "role": "Grant season: tired eyes, a pile of papers and a money bag",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "arrived": {
+  "role": "Arrived: happy eyes and a flip board with green flaps that read ARR; success, done",
+  "tags": []
+ },
+ "no-results": {
+  "role": "No results: sad eyes and binoculars; an empty search",
+  "tags": []
+ },
+ "lusekofte": {
+  "role": "Norway: a navy and white lusekofte knit sweater",
+  "tags": [
+   "country:no"
+  ]
+ },
+ "brunost": {
+  "role": "Norway: brown cheese on a board with a cheese slicer",
+  "tags": [
+   "country:no"
+  ]
+ },
+ "polar-night": {
+  "role": "Norway: polar night, a navy duck with a lantern",
+  "tags": [
+   "country:no"
+  ]
+ },
+ "midnight-sun": {
+  "role": "Norway: midnight sun, sunglasses and a low sun on the horizon",
+  "tags": [
+   "country:no"
+  ]
+ },
+ "bike": {
+  "role": "Cycling: a bike beside the duck",
+  "tags": []
+ },
+ "mohinga": {
+  "role": "Myanmar: a bowl of mohinga, fish noodle soup",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "chinlone": {
+  "role": "Myanmar: a woven cane chinlone ball",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ "mango-sticky-rice": {
+  "role": "Thailand: mango with sticky rice",
+  "tags": [
+   "country:th"
+  ]
+ },
+ "manga": {
+  "role": "Reading manga: a small volume",
+  "tags": []
+ },
+ "gamer": {
+  "role": "Games: a controller and focused eyes",
+  "tags": []
+ },
  "ghana-visit": {
   "role": "Ghana: study visit",
   "tags": [

@@ -1,0 +1,55 @@
+# duck-mascot lusekofte
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_0e2630
+Kd 0.0549 0.1490 0.1882
+illum 1
+newmtl c_102d37
+Kd 0.0627 0.1765 0.2157
+illum 1
+newmtl c_183550
+Kd 0.0941 0.2078 0.3137
+illum 1
+newmtl c_1b375b
+Kd 0.1059 0.2157 0.3569
+illum 1
+newmtl c_1f3a68
+Kd 0.1216 0.2275 0.4078
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_beb5a6
+Kd 0.7451 0.7098 0.6510
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e7e6de
+Kd 0.9059 0.9020 0.8706
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1

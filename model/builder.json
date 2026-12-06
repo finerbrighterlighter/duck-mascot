@@ -62,7 +62,8 @@
     "rosette_side",
     "bandage",
     "necktie",
-    "swim_ring"
+    "swim_ring",
+    "lusekofte"
    ]
   },
   {
@@ -99,7 +100,13 @@
     "pie",
     "cake",
     "boarding_pass",
-    "ticket_punch"
+    "ticket_punch",
+    "clipboard_km",
+    "binoculars",
+    "mohinga",
+    "mango_rice",
+    "manga",
+    "controller"
    ]
   },
   {
@@ -140,7 +147,15 @@
     "beach_ball",
     "mug",
     "thermometer_hot",
-    "thermometer_cold"
+    "thermometer_cold",
+    "locked_database",
+    "money_bag",
+    "flap_board_arr",
+    "brunost",
+    "lantern",
+    "bike",
+    "chinlone",
+    "paper_stack"
    ]
   },
   {
@@ -168,7 +183,8 @@
     "fire_balloon",
     "aurora",
     "sweat_drops",
-    "icicles"
+    "icicles",
+    "low_sun"
    ]
   }
  ],
@@ -287,7 +303,23 @@
   "sweat_drops": "Sweat drops",
   "icicles": "Icicles",
   "thermometer_hot": "Thermometer (hot)",
-  "thermometer_cold": "Thermometer (cold)"
+  "thermometer_cold": "Thermometer (cold)",
+  "money_bag": "Money bag",
+  "flap_board_arr": "Departure board (ARR)",
+  "brunost": "Brown cheese",
+  "lantern": "Lantern",
+  "bike": "Bike",
+  "chinlone": "Chinlone ball",
+  "clipboard_km": "Survival curve",
+  "binoculars": "Binoculars",
+  "mohinga": "Mohinga",
+  "mango_rice": "Mango sticky rice",
+  "manga": "Manga",
+  "controller": "Game controller",
+  "lusekofte": "Lusekofte",
+  "low_sun": "Low sun",
+  "paper_stack": "Pile of papers",
+  "locked_database": "Locked database"
  },
  "faces": {
   "open": "Plain",

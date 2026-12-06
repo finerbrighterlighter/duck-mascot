@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 140 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 155 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 140 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 155 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -113,6 +113,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `moving` | Tired eyes and a stack of taped cartons: moving house |
 | | `vinyl` | Happy eyes and a turntable: listening to music |
 | | `rain`, `snow` | Umbrella hat and rain drops; snow on the head and snowflakes |
+| | `arrived`, `no-results` | Flip board with green flaps that read ARR: success; binoculars and sad eyes: empty search |
+| | `bike`, `manga`, `gamer` | A bike (flat side view); a manga volume; a game controller and focused eyes |
 | | `hot`, `cold` | Sweat drops and a red thermometer near the top; icicles under the beak and a blue thermometer near the bottom |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and database, tired eyes: data cleaning |
@@ -142,6 +144,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `station-master` | Conductor cap and a flip departure board that reads DUX: the duck-station site |
 | | `ticket-inspector` | Conductor cap and a ticket punch: checks, admin |
 | | `migraine` | An ice pack on the head, eyes shut: migraine research |
+| | `privacy`, `survival`, `grant` | A padlock on a database; a Kaplan-Meier curve on a clipboard; papers and a money bag |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
 | | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |
@@ -151,6 +154,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `norway` | Norway: the Norwegian flag |
 | | `norway-winter` | Norway in winter: hat, scarf and flag |
 | | `viking` | Norway, for fun |
+| | `lusekofte`, `brunost`, `polar-night`, `midnight-sun` | Norway: knit sweater; brown cheese and slicer; navy duck with a lantern; low sun on the horizon |
+| | `mohinga`, `chinlone`, `mango-sticky-rice` | Myanmar: fish noodle soup; cane ball. Thailand: mango with sticky rice |
 | | `ghana-visit` | Ghana: the Ghana flag (study visit) |
 | Seasons | `thingyan` | Myanmar water festival: padauk flowers and water |
 | | `songkran` | Thai water festival: water gun and sunglasses |

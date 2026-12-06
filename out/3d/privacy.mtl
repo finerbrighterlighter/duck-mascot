@@ -1,0 +1,85 @@
+# duck-mascot privacy
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_17556a
+Kd 0.0902 0.3333 0.4157
+illum 1
+newmtl c_196277
+Kd 0.0980 0.3843 0.4667
+illum 1
+newmtl c_1f1f1f
+Kd 0.1216 0.1216 0.1216
+illum 1
+newmtl c_2571ab
+Kd 0.1451 0.4431 0.6706
+illum 1
+newmtl c_2a76c4
+Kd 0.1647 0.4627 0.7686
+illum 1
+newmtl c_333232
+Kd 0.2000 0.1961 0.1961
+illum 1
+newmtl c_3a7bd5
+Kd 0.2275 0.4824 0.8353
+illum 1
+newmtl c_5b6c70
+Kd 0.3569 0.4235 0.4392
+illum 1
+newmtl c_677b7f
+Kd 0.4039 0.4824 0.4980
+illum 1
+newmtl c_82919a
+Kd 0.5098 0.5686 0.6039
+illum 1
+newmtl c_8e9aa4
+Kd 0.5569 0.6039 0.6431
+illum 1
+newmtl c_9aa3ad
+Kd 0.6039 0.6392 0.6784
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_c64e00
+Kd 0.7765 0.3059 0.0000
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e55500
+Kd 0.8980 0.3333 0.0000
+illum 1
+newmtl c_e68700
+Kd 0.9020 0.5294 0.0000
+illum 1
+newmtl c_e69800
+Kd 0.9020 0.5961 0.0000
+illum 1
+newmtl c_e6a800
+Kd 0.9020 0.6588 0.0000
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1

@@ -1,0 +1,82 @@
+# duck-mascot mohinga
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_163e50
+Kd 0.0863 0.2431 0.3137
+illum 1
+newmtl c_19485a
+Kd 0.0980 0.2824 0.3529
+illum 1
+newmtl c_235381
+Kd 0.1373 0.3255 0.5059
+illum 1
+newmtl c_285794
+Kd 0.1569 0.3412 0.5804
+illum 1
+newmtl c_2e5aa8
+Kd 0.1804 0.3529 0.6588
+illum 1
+newmtl c_a8a8a8
+Kd 0.6588 0.6588 0.6588
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_bebebe
+Kd 0.7451 0.7451 0.7451
+illum 1
+newmtl c_bf9a7f
+Kd 0.7490 0.6039 0.4980
+illum 1
+newmtl c_cfb19e
+Kd 0.8118 0.6941 0.6196
+illum 1
+newmtl c_d9822b
+Kd 0.8510 0.5098 0.1686
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e2e2e2
+Kd 0.8863 0.8863 0.8863
+illum 1
+newmtl c_e3d8c6
+Kd 0.8902 0.8471 0.7765
+illum 1
+newmtl c_ece6da
+Kd 0.9255 0.9020 0.8549
+illum 1
+newmtl c_f0f0f0
+Kd 0.9412 0.9412 0.9412
+illum 1
+newmtl c_f7f5ef
+Kd 0.9686 0.9608 0.9373
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1
+newmtl c_ffffff
+Kd 1.0000 1.0000 1.0000
+illum 1

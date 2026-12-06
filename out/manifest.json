@@ -3015,7 +3015,7 @@
      "top": "views/gate-top.svg"
     }
    },
-   "hash": "fa831f76adaf6dc5"
+   "hash": "348a5cc5bb1db25c"
   },
   "cancelled": {
    "group": "Props",
@@ -3328,6 +3328,446 @@
     }
    },
    "hash": "0945422d2eb6eda7"
+  },
+  "privacy": {
+   "group": "Work",
+   "role": "Data privacy: a padlock on a database; responsible reuse of health data",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/privacy.svg",
+    "png": {
+     "16": "png/privacy-16.png",
+     "32": "png/privacy-32.png",
+     "180": "png/privacy-180.png",
+     "512": "png/privacy-512.png"
+    },
+    "ico": "ico/privacy.ico",
+    "blueprint": "svg/blueprint/privacy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/privacy.svg",
+    "glb": "3d/privacy.glb",
+    "obj": "3d/privacy.obj",
+    "mtl": "3d/privacy.mtl",
+    "stl": "3d/privacy.stl",
+    "printStl": "3d/privacy-print.stl",
+    "views": {
+     "front": "views/privacy-front.svg",
+     "side": "views/privacy-side.svg",
+     "top": "views/privacy-top.svg"
+    }
+   },
+   "hash": "0501b6ceafe53ad2"
+  },
+  "survival": {
+   "group": "Work",
+   "role": "Survival analysis: glasses and a Kaplan-Meier curve on a clipboard",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/survival.svg",
+    "png": {
+     "16": "png/survival-16.png",
+     "32": "png/survival-32.png",
+     "180": "png/survival-180.png",
+     "512": "png/survival-512.png"
+    },
+    "ico": "ico/survival.ico",
+    "blueprint": "svg/blueprint/survival.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/survival.svg",
+    "glb": "3d/survival.glb",
+    "obj": "3d/survival.obj",
+    "mtl": "3d/survival.mtl",
+    "stl": "3d/survival.stl",
+    "printStl": "3d/survival-print.stl",
+    "views": {
+     "front": "views/survival-front.svg",
+     "side": "views/survival-side.svg",
+     "top": "views/survival-top.svg"
+    }
+   },
+   "hash": "3aa15af23181232e"
+  },
+  "grant": {
+   "group": "Work",
+   "role": "Grant season: tired eyes, a pile of papers and a money bag",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/grant.svg",
+    "png": {
+     "16": "png/grant-16.png",
+     "32": "png/grant-32.png",
+     "180": "png/grant-180.png",
+     "512": "png/grant-512.png"
+    },
+    "ico": "ico/grant.ico",
+    "blueprint": "svg/blueprint/grant.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/grant.svg",
+    "glb": "3d/grant.glb",
+    "obj": "3d/grant.obj",
+    "mtl": "3d/grant.mtl",
+    "stl": "3d/grant.stl",
+    "printStl": "3d/grant-print.stl",
+    "views": {
+     "front": "views/grant-front.svg",
+     "side": "views/grant-side.svg",
+     "top": "views/grant-top.svg"
+    }
+   },
+   "hash": "2040f683883b457f"
+  },
+  "arrived": {
+   "group": "Props",
+   "role": "Arrived: happy eyes and a flip board with green flaps that read ARR; success, done",
+   "tags": [],
+   "files": {
+    "svg": "svg/arrived.svg",
+    "png": {
+     "16": "png/arrived-16.png",
+     "32": "png/arrived-32.png",
+     "180": "png/arrived-180.png",
+     "512": "png/arrived-512.png"
+    },
+    "ico": "ico/arrived.ico",
+    "blueprint": "svg/blueprint/arrived.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/arrived.svg",
+    "glb": "3d/arrived.glb",
+    "obj": "3d/arrived.obj",
+    "mtl": "3d/arrived.mtl",
+    "stl": "3d/arrived.stl",
+    "printStl": "3d/arrived-print.stl",
+    "views": {
+     "front": "views/arrived-front.svg",
+     "side": "views/arrived-side.svg",
+     "top": "views/arrived-top.svg"
+    }
+   },
+   "hash": "71cbd357fb683474"
+  },
+  "no-results": {
+   "group": "Props",
+   "role": "No results: sad eyes and binoculars; an empty search",
+   "tags": [],
+   "files": {
+    "svg": "svg/no-results.svg",
+    "png": {
+     "16": "png/no-results-16.png",
+     "32": "png/no-results-32.png",
+     "180": "png/no-results-180.png",
+     "512": "png/no-results-512.png"
+    },
+    "ico": "ico/no-results.ico",
+    "blueprint": "svg/blueprint/no-results.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/no-results.svg",
+    "glb": "3d/no-results.glb",
+    "obj": "3d/no-results.obj",
+    "mtl": "3d/no-results.mtl",
+    "stl": "3d/no-results.stl",
+    "printStl": "3d/no-results-print.stl",
+    "views": {
+     "front": "views/no-results-front.svg",
+     "side": "views/no-results-side.svg",
+     "top": "views/no-results-top.svg"
+    }
+   },
+   "hash": "a594dfe3b4b89b43"
+  },
+  "lusekofte": {
+   "group": "Places",
+   "role": "Norway: a navy and white lusekofte knit sweater",
+   "tags": [
+    "country:no"
+   ],
+   "files": {
+    "svg": "svg/lusekofte.svg",
+    "png": {
+     "16": "png/lusekofte-16.png",
+     "32": "png/lusekofte-32.png",
+     "180": "png/lusekofte-180.png",
+     "512": "png/lusekofte-512.png"
+    },
+    "ico": "ico/lusekofte.ico",
+    "blueprint": "svg/blueprint/lusekofte.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/lusekofte.svg",
+    "glb": "3d/lusekofte.glb",
+    "obj": "3d/lusekofte.obj",
+    "mtl": "3d/lusekofte.mtl",
+    "stl": "3d/lusekofte.stl",
+    "printStl": "3d/lusekofte-print.stl",
+    "views": {
+     "front": "views/lusekofte-front.svg",
+     "side": "views/lusekofte-side.svg",
+     "top": "views/lusekofte-top.svg"
+    }
+   },
+   "hash": "fbad45cdc6c3bd2c"
+  },
+  "brunost": {
+   "group": "Places",
+   "role": "Norway: brown cheese on a board with a cheese slicer",
+   "tags": [
+    "country:no"
+   ],
+   "files": {
+    "svg": "svg/brunost.svg",
+    "png": {
+     "16": "png/brunost-16.png",
+     "32": "png/brunost-32.png",
+     "180": "png/brunost-180.png",
+     "512": "png/brunost-512.png"
+    },
+    "ico": "ico/brunost.ico",
+    "blueprint": "svg/blueprint/brunost.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/brunost.svg",
+    "glb": "3d/brunost.glb",
+    "obj": "3d/brunost.obj",
+    "mtl": "3d/brunost.mtl",
+    "stl": "3d/brunost.stl",
+    "printStl": "3d/brunost-print.stl",
+    "views": {
+     "front": "views/brunost-front.svg",
+     "side": "views/brunost-side.svg",
+     "top": "views/brunost-top.svg"
+    }
+   },
+   "hash": "1efc235864f5e05a"
+  },
+  "polar-night": {
+   "group": "Places",
+   "role": "Norway: polar night, a navy duck with a lantern",
+   "tags": [
+    "country:no"
+   ],
+   "files": {
+    "svg": "svg/polar-night.svg",
+    "png": {
+     "16": "png/polar-night-16.png",
+     "32": "png/polar-night-32.png",
+     "180": "png/polar-night-180.png",
+     "512": "png/polar-night-512.png"
+    },
+    "ico": "ico/polar-night.ico",
+    "blueprint": "svg/blueprint/polar-night.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/polar-night.svg",
+    "glb": "3d/polar-night.glb",
+    "obj": "3d/polar-night.obj",
+    "mtl": "3d/polar-night.mtl",
+    "stl": "3d/polar-night.stl",
+    "printStl": "3d/polar-night-print.stl",
+    "views": {
+     "front": "views/polar-night-front.svg",
+     "side": "views/polar-night-side.svg",
+     "top": "views/polar-night-top.svg"
+    }
+   },
+   "hash": "9ca44798c2ee5d72"
+  },
+  "midnight-sun": {
+   "group": "Places",
+   "role": "Norway: midnight sun, sunglasses and a low sun on the horizon",
+   "tags": [
+    "country:no"
+   ],
+   "files": {
+    "svg": "svg/midnight-sun.svg",
+    "png": {
+     "16": "png/midnight-sun-16.png",
+     "32": "png/midnight-sun-32.png",
+     "180": "png/midnight-sun-180.png",
+     "512": "png/midnight-sun-512.png"
+    },
+    "ico": "ico/midnight-sun.ico",
+    "blueprint": "svg/blueprint/midnight-sun.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/midnight-sun.svg",
+    "glb": "3d/midnight-sun.glb",
+    "obj": "3d/midnight-sun.obj",
+    "mtl": "3d/midnight-sun.mtl",
+    "stl": "3d/midnight-sun.stl",
+    "printStl": "3d/midnight-sun-print.stl",
+    "views": {
+     "front": "views/midnight-sun-front.svg",
+     "side": "views/midnight-sun-side.svg",
+     "top": "views/midnight-sun-top.svg"
+    }
+   },
+   "hash": "57b5b17ae044aeae"
+  },
+  "bike": {
+   "group": "Props",
+   "role": "Cycling: a bike beside the duck",
+   "tags": [],
+   "files": {
+    "svg": "svg/bike.svg",
+    "png": {
+     "16": "png/bike-16.png",
+     "32": "png/bike-32.png",
+     "180": "png/bike-180.png",
+     "512": "png/bike-512.png"
+    },
+    "ico": "ico/bike.ico",
+    "blueprint": "svg/blueprint/bike.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/bike.svg",
+    "glb": "3d/bike.glb",
+    "obj": "3d/bike.obj",
+    "mtl": "3d/bike.mtl",
+    "stl": "3d/bike.stl",
+    "printStl": "3d/bike-print.stl",
+    "views": {
+     "front": "views/bike-front.svg",
+     "side": "views/bike-side.svg",
+     "top": "views/bike-top.svg"
+    }
+   },
+   "hash": "47732186e8460c48"
+  },
+  "mohinga": {
+   "group": "Places",
+   "role": "Myanmar: a bowl of mohinga, fish noodle soup",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/mohinga.svg",
+    "png": {
+     "16": "png/mohinga-16.png",
+     "32": "png/mohinga-32.png",
+     "180": "png/mohinga-180.png",
+     "512": "png/mohinga-512.png"
+    },
+    "ico": "ico/mohinga.ico",
+    "blueprint": "svg/blueprint/mohinga.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/mohinga.svg",
+    "glb": "3d/mohinga.glb",
+    "obj": "3d/mohinga.obj",
+    "mtl": "3d/mohinga.mtl",
+    "stl": "3d/mohinga.stl",
+    "printStl": "3d/mohinga-print.stl",
+    "views": {
+     "front": "views/mohinga-front.svg",
+     "side": "views/mohinga-side.svg",
+     "top": "views/mohinga-top.svg"
+    }
+   },
+   "hash": "377815f62cdd20d9"
+  },
+  "chinlone": {
+   "group": "Places",
+   "role": "Myanmar: a woven cane chinlone ball",
+   "tags": [
+    "country:mm"
+   ],
+   "files": {
+    "svg": "svg/chinlone.svg",
+    "png": {
+     "16": "png/chinlone-16.png",
+     "32": "png/chinlone-32.png",
+     "180": "png/chinlone-180.png",
+     "512": "png/chinlone-512.png"
+    },
+    "ico": "ico/chinlone.ico",
+    "blueprint": "svg/blueprint/chinlone.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/chinlone.svg",
+    "glb": "3d/chinlone.glb",
+    "obj": "3d/chinlone.obj",
+    "mtl": "3d/chinlone.mtl",
+    "stl": "3d/chinlone.stl",
+    "printStl": "3d/chinlone-print.stl",
+    "views": {
+     "front": "views/chinlone-front.svg",
+     "side": "views/chinlone-side.svg",
+     "top": "views/chinlone-top.svg"
+    }
+   },
+   "hash": "a49c3af3460e6c29"
+  },
+  "mango-sticky-rice": {
+   "group": "Places",
+   "role": "Thailand: mango with sticky rice",
+   "tags": [
+    "country:th"
+   ],
+   "files": {
+    "svg": "svg/mango-sticky-rice.svg",
+    "png": {
+     "16": "png/mango-sticky-rice-16.png",
+     "32": "png/mango-sticky-rice-32.png",
+     "180": "png/mango-sticky-rice-180.png",
+     "512": "png/mango-sticky-rice-512.png"
+    },
+    "ico": "ico/mango-sticky-rice.ico",
+    "blueprint": "svg/blueprint/mango-sticky-rice.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/mango-sticky-rice.svg",
+    "glb": "3d/mango-sticky-rice.glb",
+    "obj": "3d/mango-sticky-rice.obj",
+    "mtl": "3d/mango-sticky-rice.mtl",
+    "stl": "3d/mango-sticky-rice.stl",
+    "printStl": "3d/mango-sticky-rice-print.stl",
+    "views": {
+     "front": "views/mango-sticky-rice-front.svg",
+     "side": "views/mango-sticky-rice-side.svg",
+     "top": "views/mango-sticky-rice-top.svg"
+    }
+   },
+   "hash": "219028637643b602"
+  },
+  "manga": {
+   "group": "Props",
+   "role": "Reading manga: a small volume",
+   "tags": [],
+   "files": {
+    "svg": "svg/manga.svg",
+    "png": {
+     "16": "png/manga-16.png",
+     "32": "png/manga-32.png",
+     "180": "png/manga-180.png",
+     "512": "png/manga-512.png"
+    },
+    "ico": "ico/manga.ico",
+    "blueprint": "svg/blueprint/manga.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/manga.svg",
+    "glb": "3d/manga.glb",
+    "obj": "3d/manga.obj",
+    "mtl": "3d/manga.mtl",
+    "stl": "3d/manga.stl",
+    "printStl": "3d/manga-print.stl",
+    "views": {
+     "front": "views/manga-front.svg",
+     "side": "views/manga-side.svg",
+     "top": "views/manga-top.svg"
+    }
+   },
+   "hash": "3aeaf56b71925f7b"
+  },
+  "gamer": {
+   "group": "Props",
+   "role": "Games: a controller and focused eyes",
+   "tags": [],
+   "files": {
+    "svg": "svg/gamer.svg",
+    "png": {
+     "16": "png/gamer-16.png",
+     "32": "png/gamer-32.png",
+     "180": "png/gamer-180.png",
+     "512": "png/gamer-512.png"
+    },
+    "ico": "ico/gamer.ico",
+    "blueprint": "svg/blueprint/gamer.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/gamer.svg",
+    "glb": "3d/gamer.glb",
+    "obj": "3d/gamer.obj",
+    "mtl": "3d/gamer.mtl",
+    "stl": "3d/gamer.stl",
+    "printStl": "3d/gamer-print.stl",
+    "views": {
+     "front": "views/gamer-front.svg",
+     "side": "views/gamer-side.svg",
+     "top": "views/gamer-top.svg"
+    }
+   },
+   "hash": "b6d2fe292bafa5a5"
   },
   "ghana-visit": {
    "group": "Places",
@@ -4125,7 +4565,7 @@
   }
  },
  "kit": {
-  "count": 140,
-  "hash": "374f2402c30a8b16"
+  "count": 155,
+  "hash": "3e550c0cb31768fe"
  }
 }

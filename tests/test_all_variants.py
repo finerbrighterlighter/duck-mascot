@@ -17,7 +17,7 @@ BASE = load_model(ROOT / "model" / "duck.json")
 PALS = load_palettes(ROOT / "model" / "palettes.json")
 LIB = json.loads((ROOT / "model" / "parts_lib.json").read_text())
 VARIANTS = json.loads((ROOT / "model" / "variants.json").read_text())
-FLOATING = {"zzz", "water", "fire_balloon", "aurora"}  # props that float near the duck on purpose
+FLOATING = {"zzz", "water", "fire_balloon", "aurora", "low_sun"}  # props that float near the duck on purpose
 NEW_SHAPE = {"bust", "tall", "pancake", "chonk", "left", "sitting"}  # change the silhouette on purpose
 
 

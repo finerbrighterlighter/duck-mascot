@@ -1469,6 +1469,264 @@
    }
   ]
  },
+ "privacy": {
+  "add": [
+   {
+    "prop": "locked_database",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#3a7bd5",
+     "prop_accent": "#e6a800",
+     "prop_light": "#9aa3ad",
+     "prop_extra": "#222222"
+    }
+   }
+  ]
+ },
+ "survival": {
+  "add": [
+   {
+    "prop": "glasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "clipboard_km",
+    "at": "body.front",
+    "colours": {
+     "prop_extra": "#a0703c",
+     "prop_light": "#ffffff",
+     "prop_dark": "#333333",
+     "prop_accent": "#c8102e"
+    }
+   }
+  ]
+ },
+ "grant": {
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "add": [
+   {
+    "prop": "paper_stack",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#fbfaf3",
+     "prop_dark": "#9a9a9a"
+    }
+   },
+   {
+    "prop": "money_bag",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#c8a26a",
+     "prop_dark": "#5a3a22",
+     "prop_accent": "#2f8f3f"
+    }
+   }
+  ]
+ },
+ "arrived": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "flap_board_arr",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#3ddc84"
+    }
+   }
+  ]
+ },
+ "no-results": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_sad",
+   "eye_r": "eye_r_sad"
+  },
+  "add": [
+   {
+    "prop": "binoculars",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_extra": "#333333",
+     "prop_light": "#7cc4ff"
+    }
+   }
+  ]
+ },
+ "lusekofte": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "lusekofte",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#1f3a68",
+     "prop_light": "#f4f4f0"
+    }
+   }
+  ]
+ },
+ "brunost": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "brunost",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_extra": "#c8a26a",
+     "prop_accent": "#a0522d",
+     "prop_light": "#d9dde2",
+     "prop_dark": "#333333"
+    }
+   }
+  ]
+ },
+ "polar-night": {
+  "palette": "navy",
+  "add": [
+   {
+    "prop": "lantern",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#2b2b2b",
+     "prop_light": "#ffe28a",
+     "prop_accent": "#ffb000"
+    }
+   }
+  ]
+ },
+ "midnight-sun": {
+  "add": [
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "low_sun",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#ff8c1a",
+     "prop_dark": "#9aa3ad"
+    }
+   }
+  ]
+ },
+ "bike": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "bike",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#222222",
+     "prop_accent": "#c8102e",
+     "prop_light": "#9aa3ad"
+    }
+   }
+  ]
+ },
+ "mohinga": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "mohinga",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#2e5aa8",
+     "prop_accent": "#d9822b",
+     "prop_light": "#f7f5ef",
+     "prop_extra": "#ffffff"
+    }
+   }
+  ]
+ },
+ "chinlone": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "chinlone",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#c9a063",
+     "prop_dark": "#6b4a2b"
+    }
+   }
+  ]
+ },
+ "mango-sticky-rice": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "mango_rice",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#ffffff",
+     "prop_extra": "#f4f1e6",
+     "prop_accent": "#ffb000",
+     "prop_dark": "#e8dcc0"
+    }
+   }
+  ]
+ },
+ "manga": {
+  "add": [
+   {
+    "prop": "manga",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#f7f7f5",
+     "prop_dark": "#1a1a1a",
+     "prop_extra": "#e8e8e8",
+     "prop_accent": "#d7263d"
+    }
+   }
+  ]
+ },
+ "gamer": {
+  "swap": {
+   "eye_l": "eye_l_angry",
+   "eye_r": "eye_r_angry"
+  },
+  "add": [
+   {
+    "prop": "controller",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#2b2f36",
+     "prop_light": "#d0d4da",
+     "prop_accent": "#e8343a",
+     "prop_extra": "#3ddc84"
+    }
+   }
+  ]
+ },
  "ghana-visit": {
   "add": [
    {
