@@ -525,6 +525,12 @@
    "job:station-master"
   ]
  },
+ "station-master-dark": {
+  "role": "Station master for dark backgrounds: a lighter blue cap and a light board frame",
+  "tags": [
+   "job:station-master"
+  ]
+ },
  "next-stop": {
   "role": "Next stop: a suitcase and a flip board that reads NXT",
   "tags": []

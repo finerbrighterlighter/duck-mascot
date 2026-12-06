@@ -22,6 +22,7 @@
     "bunny_ears",
     "pilgrim_hat",
     "conductor_cap",
+    "conductor_cap-station-master-dark",
     "ice_pack",
     "umbrella_hat",
     "snow_cap",
@@ -121,6 +122,7 @@
     "laptop_code",
     "usage_meter",
     "flap_board",
+    "flap_board-station-master-dark",
     "flap_board_nxt",
     "flap_board_a01",
     "flap_board_cnl",
@@ -349,7 +351,9 @@
   "sun_disc": "Sun",
   "cloud_sun": "Cloud and sun",
   "cloud": "Cloud",
-  "moon_stars": "Moon and stars"
+  "moon_stars": "Moon and stars",
+  "conductor_cap-station-master-dark": "Conductor cap (light blue)",
+  "flap_board-station-master-dark": "Departure board (DUX, light frame)"
  },
  "faces": {
   "open": "Plain",

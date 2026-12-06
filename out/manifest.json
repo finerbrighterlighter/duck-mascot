@@ -2961,6 +2961,36 @@
    },
    "hash": "1066f353f7cd9054"
   },
+  "station-master-dark": {
+   "group": "Work",
+   "role": "Station master for dark backgrounds: a lighter blue cap and a light board frame",
+   "tags": [
+    "job:station-master"
+   ],
+   "files": {
+    "svg": "svg/station-master-dark.svg",
+    "png": {
+     "16": "png/station-master-dark-16.png",
+     "32": "png/station-master-dark-32.png",
+     "180": "png/station-master-dark-180.png",
+     "512": "png/station-master-dark-512.png"
+    },
+    "ico": "ico/station-master-dark.ico",
+    "blueprint": "svg/blueprint/station-master-dark.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/station-master-dark.svg",
+    "glb": "3d/station-master-dark.glb",
+    "obj": "3d/station-master-dark.obj",
+    "mtl": "3d/station-master-dark.mtl",
+    "stl": "3d/station-master-dark.stl",
+    "printStl": "3d/station-master-dark-print.stl",
+    "views": {
+     "front": "views/station-master-dark-front.svg",
+     "side": "views/station-master-dark-side.svg",
+     "top": "views/station-master-dark-top.svg"
+    }
+   },
+   "hash": "a4e7e8efb93519fb"
+  },
   "next-stop": {
    "group": "Props",
    "role": "Next stop: a suitcase and a flip board that reads NXT",
@@ -4901,7 +4931,7 @@
   }
  },
  "kit": {
-  "count": 167,
-  "hash": "8763a5a96f11a191"
+  "count": 168,
+  "hash": "465a44d0a57c50ab"
  }
 }

@@ -1218,6 +1218,29 @@
    }
   ]
  },
+ "station-master-dark": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#3d6bc4",
+     "prop_dark": "#6f86b3",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "flap_board",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#7d8ba3",
+     "prop_light": "#26324a",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ]
+ },
  "next-stop": {
   "palette": "station",
   "add": [
