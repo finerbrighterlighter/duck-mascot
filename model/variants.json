@@ -1444,6 +1444,37 @@
    }
   ]
  },
+ "heat": {
+  "swap": {
+   "eye_l": "eye_l_dizzy",
+   "eye_r": "eye_r_dizzy"
+  },
+  "add": [
+   {
+    "prop": "sweat_drops",
+    "at": "head.side",
+    "colours": {
+     "prop_accent": "#5dade2"
+    }
+   },
+   {
+    "prop": "heat_waves",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#ff5a1f"
+    }
+   },
+   {
+    "prop": "ice_cream_melting",
+    "at": "body.front",
+    "colours": {
+     "prop_extra": "#d9a35b",
+     "prop_accent": "#ff8fb1",
+     "prop_dark": "#a8743a"
+    }
+   }
+  ]
+ },
  "cold": {
   "swap": {
    "eye_l": "eye_l_wide",

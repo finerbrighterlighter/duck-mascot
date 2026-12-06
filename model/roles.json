@@ -577,6 +577,10 @@
   "role": "Hot: tired eyes, sweat drops and a thermometer with the red line near the top",
   "tags": []
  },
+ "heat": {
+  "role": "Heat, 35 degrees and up: dizzy eyes, sweat, heat waves and a melting ice cream",
+  "tags": []
+ },
  "cold": {
   "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
   "tags": []

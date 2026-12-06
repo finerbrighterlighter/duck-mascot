@@ -108,7 +108,8 @@
     "mohinga",
     "mango_rice",
     "manga",
-    "controller"
+    "controller",
+    "ice_cream_melting"
    ]
   },
   {
@@ -193,7 +194,8 @@
     "low_sun",
     "storm_cloud",
     "haze",
-    "sleet_drops"
+    "sleet_drops",
+    "heat_waves"
    ]
   }
  ],
@@ -337,7 +339,9 @@
   "ice_patch": "Ice patch",
   "umbrella_inside_out": "Umbrella, inside out",
   "beanie-sleet": "Beanie (grey)",
-  "sleet_drops": "Sleet drops"
+  "sleet_drops": "Sleet drops",
+  "heat_waves": "Heat waves",
+  "ice_cream_melting": "Melting ice cream"
  },
  "faces": {
   "open": "Plain",

@@ -3301,6 +3301,34 @@
    },
    "hash": "7562728bdad2f0f4"
   },
+  "heat": {
+   "group": "Props",
+   "role": "Heat, 35 degrees and up: dizzy eyes, sweat, heat waves and a melting ice cream",
+   "tags": [],
+   "files": {
+    "svg": "svg/heat.svg",
+    "png": {
+     "16": "png/heat-16.png",
+     "32": "png/heat-32.png",
+     "180": "png/heat-180.png",
+     "512": "png/heat-512.png"
+    },
+    "ico": "ico/heat.ico",
+    "blueprint": "svg/blueprint/heat.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/heat.svg",
+    "glb": "3d/heat.glb",
+    "obj": "3d/heat.obj",
+    "mtl": "3d/heat.mtl",
+    "stl": "3d/heat.stl",
+    "printStl": "3d/heat-print.stl",
+    "views": {
+     "front": "views/heat-front.svg",
+     "side": "views/heat-side.svg",
+     "top": "views/heat-top.svg"
+    }
+   },
+   "hash": "318a7ff2e5928986"
+  },
   "cold": {
    "group": "Props",
    "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
@@ -4761,7 +4789,7 @@
   }
  },
  "kit": {
-  "count": 162,
-  "hash": "86ee27df702e9fed"
+  "count": 163,
+  "hash": "4a01c976107bdd9e"
  }
 }

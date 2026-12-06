@@ -10,7 +10,7 @@ GROUPS = {
                        "blueprint-ink", "name-tile", "name-tile-navy", "parts-sheet"],
     "Expressions": ["blink", "quack", "sleep", "wink", "happy", "surprised", "dizzy", "angry", "sad", "love",
                     "thinking"],
-    "Props": ["home", "headphones", "book", "suitcase", "next-stop", "gate", "cancelled", "delayed", "boarding", "moving", "vinyl", "rain", "snow", "hot", "cold", "storm", "haze", "fog", "sleet", "windy", "icy", "arrived", "no-results", "bike", "motorcycle", "manga", "gamer", "grad-cap", "party-hat", "sunglasses", "beanie", "crown", "scarf",
+    "Props": ["home", "headphones", "book", "suitcase", "next-stop", "gate", "cancelled", "delayed", "boarding", "moving", "vinyl", "rain", "snow", "hot", "heat", "cold", "storm", "haze", "fog", "sleet", "windy", "icy", "arrived", "no-results", "bike", "motorcycle", "manga", "gamer", "grad-cap", "party-hat", "sunglasses", "beanie", "crown", "scarf",
               "winter", "coffee", "laptop"],
     "Work": ["data-engineer", "data-janitor", "janitor", "phd-student", "phd-defended", "epidemiologist", "doctor", "dentist", "researcher", "lab",
              "reviewer-2", "deadline", "blood-donor", "photographer", "popcorn", "writer",
