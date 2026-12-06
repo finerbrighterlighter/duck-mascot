@@ -1643,6 +1643,28 @@
    }
   ]
  },
+ "motorcycle": {
+  "add": [
+   {
+    "prop": "goggles",
+    "at": "head.top",
+    "colours": {
+     "prop_dark": "#2b2b2b",
+     "prop_extra": "#bfe6f5"
+    }
+   },
+   {
+    "prop": "motorcycle",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#1a1a1a",
+     "prop_light": "#c0c6cc",
+     "prop_extra": "#6b7280",
+     "prop_accent": "#c8102e"
+    }
+   }
+  ]
+ },
  "mohinga": {
   "swap": {
    "eye_l": "eye_l_happy",

@@ -154,6 +154,7 @@
     "brunost",
     "lantern",
     "bike",
+    "motorcycle",
     "chinlone",
     "paper_stack"
    ]
@@ -319,7 +320,8 @@
   "lusekofte": "Lusekofte",
   "low_sun": "Low sun",
   "paper_stack": "Pile of papers",
-  "locked_database": "Locked database"
+  "locked_database": "Locked database",
+  "motorcycle": "Motorcycle"
  },
  "faces": {
   "open": "Plain",

@@ -3623,6 +3623,34 @@
    },
    "hash": "47732186e8460c48"
   },
+  "motorcycle": {
+   "group": "Props",
+   "role": "Motorcycle: goggles and a red motorbike (flat side view)",
+   "tags": [],
+   "files": {
+    "svg": "svg/motorcycle.svg",
+    "png": {
+     "16": "png/motorcycle-16.png",
+     "32": "png/motorcycle-32.png",
+     "180": "png/motorcycle-180.png",
+     "512": "png/motorcycle-512.png"
+    },
+    "ico": "ico/motorcycle.ico",
+    "blueprint": "svg/blueprint/motorcycle.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/motorcycle.svg",
+    "glb": "3d/motorcycle.glb",
+    "obj": "3d/motorcycle.obj",
+    "mtl": "3d/motorcycle.mtl",
+    "stl": "3d/motorcycle.stl",
+    "printStl": "3d/motorcycle-print.stl",
+    "views": {
+     "front": "views/motorcycle-front.svg",
+     "side": "views/motorcycle-side.svg",
+     "top": "views/motorcycle-top.svg"
+    }
+   },
+   "hash": "87f8667cbd80d5d9"
+  },
   "mohinga": {
    "group": "Places",
    "role": "Myanmar: a bowl of mohinga, fish noodle soup",
@@ -4565,7 +4593,7 @@
   }
  },
  "kit": {
-  "count": 155,
-  "hash": "3e550c0cb31768fe"
+  "count": 156,
+  "hash": "25ec6210e738bc5a"
  }
 }
