@@ -42,6 +42,29 @@ def _ico_images(svg: Path, tmpdir: Path, sizes) -> list[bytes]:
     return images
 
 
+def _stamp_module():
+    """tools/stamp.py (format stamp/1, tools/STAMP.md): a copy kept the same in each repo, so it is loaded by path."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("stamp", ROOT / "tools" / "stamp.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+QUACK_ITEM = "quack-files"  # one stamp item for out/quack/ (a duck is already called "quack")
+
+
+def write_kit_stamp(out: Path, manifest: dict) -> dict:
+    """out/stamp.json: one item per duck (its manifest hash) and one for the quack files."""
+    st = _stamp_module()
+    items = {name: v["hash"] for name, v in manifest["variants"].items()}
+    qdir = out / "quack"
+    if qdir.is_dir():
+        data = b"".join(f.name.encode() + b"\0" + f.read_bytes() + b"\0" for f in sorted(qdir.iterdir()) if f.is_file())
+        items[QUACK_ITEM] = st.item_hash(data)
+    return st.write_stamp(out / "stamp.json", "duck-mascot", items)
+
+
 class BuildError(ValueError):
     """The variants file cannot be read."""
 
@@ -105,7 +128,9 @@ def build(out: Path, variants_path: Path) -> None:
             for folder, ink in BLUEPRINT_INKS.items():
                 (out / "svg" / folder / f"{name}.svg").write_text(blueprint_svg(model, ink))
     roles = json.loads((ROOT / "model/roles.json").read_text())
-    (out / "manifest.json").write_text(json.dumps(build_manifest(out, variants, roles), indent=1, ensure_ascii=False) + "\n")
+    manifest = build_manifest(out, variants, roles)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+    write_kit_stamp(out, manifest)
     if all(p in variants for p in ("duck", "navy")):  # the builder needs the base colours
         bdir = out / "builder"
         bdir.mkdir(parents=True, exist_ok=True)

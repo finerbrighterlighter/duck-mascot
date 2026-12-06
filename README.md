@@ -68,6 +68,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | `out/3d/<variant>.obj` + `.mtl`, `.stl`, `.glb`, `-print.stl` | 3D model per filled, unexploded variant: coloured OBJ and GLB, solid STL, one-piece print STL (see "3D and views") |
 | `out/views/<variant>-{front,side,top}.svg` | Orthographic views per filled, unexploded variant, at one shared scale |
 | `out/index.html` | Contact sheet: every variant on white, grey, navy and black |
+| `out/stamp.json` | Stamp in format `stamp/1` (see `tools/STAMP.md`): one item per duck and one, `quack-files`, for `out/quack/` |
 
 ## Variants and use cases
 
@@ -229,6 +230,8 @@ A site that copies ducks from `out/manifest.json` can see when the kit changed:
 1. Store `kit.hash` when you sync.
 2. Compare it with the current `kit.hash`. A different value means: run the sync again.
 3. Compare the variant hashes to list what was added, removed or replaced.
+
+The build also writes `out/stamp.json` in the shared format `stamp/1` (`tools/STAMP.md`, `tools/stamp.py`). Its items are the variant hashes plus `quack-files`, the hash of the files in `out/quack/`. A consumer keeps a copy of the stamp as a lock and runs `stamp.py check` on it. The manifest `kit` block stays for now.
 
 The hashes cover SVG and JSON files only. PNG and ICO files follow from the SVG, and their bytes depend on the rasterizer version. The build is deterministic, so the same model gives the same hashes.
 

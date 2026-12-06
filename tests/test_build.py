@@ -147,3 +147,16 @@ def test_build_writes_the_builder(built):
         assert (b / f).is_file(), f
     cat = json.loads((b / "catalog.json").read_text())
     assert cat["head"].startswith("<svg") and cat["groups"] and cat["starts"]
+
+
+def test_build_writes_a_stamp(built):
+    """out/stamp.json, format stamp/1 (tools/STAMP.md): one item per duck and one for the quack files."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import stamp
+    s = json.loads((built / "stamp.json").read_text())
+    m = json.loads((built / "manifest.json").read_text())
+    assert s["format"] == "stamp/1" and s["source"] == "duck-mascot" and s["inputs"] == {}
+    assert {n: h for n, h in s["items"].items() if n != "quack-files"} == {n: v["hash"] for n, v in m["variants"].items()}
+    assert "quack-files" in s["items"] and s["count"] == len(m["variants"]) + 1
+    assert s["hash"] == stamp.stamp_hash(s["items"], {})
+    assert stamp.read_stamp(built / "stamp.json")["hash"] == s["hash"]
