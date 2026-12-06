@@ -456,7 +456,7 @@ The page sends `noindex` (header and meta tag), so search engines do not list it
 
 ### Quack
 
-The Quack! button opens the beak of the current duck and plays a quack (three overlapping voices, so fast presses stack). Under reduced motion the sound plays and the beak stays still. The button is off while an item sits on the beak (face mask, magnifier).
+The Quack! button opens the beak of the current duck and plays a quack (three overlapping voices, so fast presses stack). Under reduced motion the sound plays and the beak stays still. The button is off while an item sits on the whole beak (face mask, magnifier). An item that hangs under the lower beak (icicles) turns with it: `JAW_RIDERS` in `duckgen/builder.py` lists those, and the catalog names their layers in `quack.riders`.
 
 The quacking duck downloads as a GIF or a video (main row, next to PNG), or as an animated SVG (More → "Vector (SVG)", next to the still SVG). All show a double quack on a 1.6 s loop:
 

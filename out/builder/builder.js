@@ -37,7 +37,7 @@ function quackLayers(cat, sel) {
 function quackBody(cat, layers, deg, show) {
   const [hx, hy] = cat.quack.hinge;
   return layers.map((l) => {
-    if (l.id === "beak-lower") return `<g id="beak-lower" transform="rotate(${deg} ${hx} ${hy})">${l.svg}</g>`;
+    if (l.id === "beak-lower" || (cat.quack.riders || []).includes(l.id)) return `<g id="${l.id}" transform="rotate(${deg} ${hx} ${hy})">${l.svg}</g>`;
     if (l.id === "beak-mouth" || l.id === "sound") return `<g id="${l.id}" opacity="${show ? 1 : 0}">${l.svg}</g>`;
     return `<g id="${l.id}">${l.svg}</g>`;
   }).join("");
@@ -140,9 +140,11 @@ function quackSvg(cat, sel, deg, show, bg, smil) {
     const rot = keys.map(([, d]) => `${d} ${hx} ${hy}`).join(";");
     const op = keys.map(([, d]) => (d / open).toFixed(2)).join(";");
     const anim = () => `dur="${cycle / 1000}s" repeatCount="indefinite" keyTimes="${kt}" values="VALUES" calcMode="linear"`;
-    body = body.replace(/(<g id="beak-lower" transform="[^"]*">)/, `$1<animateTransform attributeName="transform" type="rotate" ${anim().replace("VALUES", rot)}/>`)
-      .replace(/(<g id="(beak-mouth|sound)" opacity="0">)/g, `$1<animate attributeName="opacity" ${anim().replace("VALUES", op)}/>`);
-    body = body.replace(/(<g id="beak-lower") transform="[^"]*"/, "$1");  // the animation owns the transform
+    for (const id of ["beak-lower"].concat(cat.quack.riders || [])) {  // the lower beak and what hangs under it
+      body = body.replace(new RegExp(`(<g id="${id}" transform="[^"]*">)`), `$1<animateTransform attributeName="transform" type="rotate" ${anim().replace("VALUES", rot)}/>`)
+        .replace(new RegExp(`(<g id="${id}") transform="[^"]*"`), "$1");  // the animation owns the transform
+    }
+    body = body.replace(/(<g id="(beak-mouth|sound)" opacity="0">)/g, `$1<animate attributeName="opacity" ${anim().replace("VALUES", op)}/>`);
   }
   return `${head}${rect}<g${flip}>${body}</g></svg>`;
 }

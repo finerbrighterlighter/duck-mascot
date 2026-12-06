@@ -144,6 +144,7 @@ QUACK_SELS = [
     {"palette": "duck", "face": "open", "beak": "closed", "picks": {}},
     {"palette": "navy", "face": "happy", "beak": "open", "picks": {"hat": ["santa_hat"], "ground": ["house"]}},
     {"palette": "mallard", "face": "wink", "beak": "closed", "picks": {"holding": ["book"], "flag": ["norway_flag"]}},
+    {"palette": "duck", "face": "wide", "beak": "closed", "picks": {"extras": ["icicles"]}},  # icicles turn with the lower beak
 ]
 
 
@@ -153,8 +154,16 @@ def test_quack_catalog(cat):
     for p in cat["palettes"]:
         assert [l["id"] for l in q["layers"][p]] == ["beak-mouth", "beak-lower", "beak-upper", "sound"]
     assert {"face_mask", "magnifier"} <= set(q["blocks"])
+    assert q["riders"] == ["icicles"] and "icicles" not in q["blocks"]  # hangs under the lower beak: may quack
     keys = q["timeline"]["keys"]
     assert keys[0] == [0, 0] and keys[-1][0] == q["timeline"]["cycle"] and max(d for _, d in keys) == q["openDeg"]
+
+
+def test_icicles_turn_with_the_lower_beak(cat):
+    sel = {"palette": "duck", "face": "open", "beak": "closed", "picks": {"extras": ["icicles"]}}
+    svg = compose_quack(cat, sel, cat["quack"]["openDeg"], True)
+    turn = re.findall(r'<g id="(beak-lower|icicles)" transform="(rotate\([^)]*\))">', svg)
+    assert [i for i, _ in turn] == ["icicles", "beak-lower"] and turn[0][1] == turn[1][1]  # one hinge, one angle
 
 
 @pytest.mark.parametrize("i", range(len(QUACK_SELS)))

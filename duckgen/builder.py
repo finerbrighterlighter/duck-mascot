@@ -35,6 +35,7 @@ DUCK = ["shadow", "foot_r", "foot_l", "body", "tail", "head", "beak", "eye_l", "
 Z = {p: 10 * i for i, p in enumerate(DUCK)}
 FACE_PARTS = ("eye_l", "eye_r", "beak")
 # quack: beak layers replace the beak; z keeps them between the head (50) and the eyes (70)
+JAW_RIDERS = {"icicles"}  # beak props that hang under the lower beak and turn with it
 QUACK_Z = {"beak-mouth": 59.97, "beak-lower": 59.98, "beak-upper": 60, "sound": 99}
 # one cycle: open, hold, close, wait, open, hold, close, rest (ms, degrees)
 _O, _H, _C, _GAP = TIMING["openMs"], TIMING["holdMs"], TIMING["closeMs"], 80
@@ -230,7 +231,7 @@ def build_catalog(base, lib, pals, variants, curated) -> dict:
             spec["swap"] = {**spec.get("swap", {}), **swap}
             svg, m = _render_on(canvas, p, spec, base, lib, pals)
             cat["beaks"][beak]["layers"][p] = _layers(svg, m, lambda g, part: part == "beak", factor)
-    cat["quack"] = {"openDeg": OPEN_DEG, "timeline": QUACK_TIMELINE, "layers": {}, "blocks": []}
+    cat["quack"] = {"openDeg": OPEN_DEG, "timeline": QUACK_TIMELINE, "layers": {}, "blocks": [], "riders": []}
     for p in curated["palettes"]:
         v = apply_variant(p, variants[p], base, lib, pals, fit=False)
         v.model.unit, v.model.origin_px = canvas["unit"], tuple(canvas["origin"])
@@ -257,7 +258,10 @@ def build_catalog(base, lib, pals, variants, curated) -> dict:
             layers = _layers(svg, m, lambda gid, part, prop=prop: part == prop, factor, r=(gi + 1) * 100 + oi)
             group["options"].append({"id": oid, "label": curated["labels"][oid], "add": o["add"], "layers": layers})
             if o["add"]["at"].startswith("beak."):
-                cat["quack"]["blocks"].append(oid)
+                if prop in JAW_RIDERS:  # hangs under the lower beak: turns with it when the duck quacks
+                    cat["quack"]["riders"] += sorted({l["id"] for l in layers} - set(cat["quack"]["riders"]))
+                else:  # sits on the whole beak: the quack would cut through it
+                    cat["quack"]["blocks"].append(oid)
         cat["groups"].append(group)
     cat["starts"], cat["excluded"] = _starts(variants, cat["palettes"], cat["faces"], cat["beaks"], keys,
                                              group_of, singles, base, lib, pals)
@@ -298,8 +302,8 @@ def compose_quack(cat: dict, sel: dict, deg: float, show: bool) -> str:
     hx, hy = q["hinge"]
     body = []
     for l in lay:
-        if l["id"] == "beak-lower":
-            body.append(f'<g id="beak-lower" transform="rotate({deg:g} {hx:g} {hy:g})">{l["svg"]}</g>')
+        if l["id"] == "beak-lower" or l["id"] in q.get("riders", ()):
+            body.append(f'<g id="{l["id"]}" transform="rotate({deg:g} {hx:g} {hy:g})">{l["svg"]}</g>')
         elif l["id"] in ("beak-mouth", "sound"):
             body.append(f'<g id="{l["id"]}" opacity="{1 if show else 0}">{l["svg"]}</g>')
         else:
