@@ -2959,7 +2959,7 @@
      "top": "views/station-master-top.svg"
     }
    },
-   "hash": "73db56f48345e06d"
+   "hash": "1066f353f7cd9054"
   },
   "next-stop": {
    "group": "Props",
@@ -3016,6 +3016,262 @@
     }
    },
    "hash": "fa831f76adaf6dc5"
+  },
+  "cancelled": {
+   "group": "Props",
+   "role": "Cancelled: sad eyes and a flip board with red flaps that read CNL; 404 pages",
+   "tags": [],
+   "files": {
+    "svg": "svg/cancelled.svg",
+    "png": {
+     "16": "png/cancelled-16.png",
+     "32": "png/cancelled-32.png",
+     "180": "png/cancelled-180.png",
+     "512": "png/cancelled-512.png"
+    },
+    "ico": "ico/cancelled.ico",
+    "blueprint": "svg/blueprint/cancelled.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/cancelled.svg",
+    "glb": "3d/cancelled.glb",
+    "obj": "3d/cancelled.obj",
+    "mtl": "3d/cancelled.mtl",
+    "stl": "3d/cancelled.stl",
+    "printStl": "3d/cancelled-print.stl",
+    "views": {
+     "front": "views/cancelled-front.svg",
+     "side": "views/cancelled-side.svg",
+     "top": "views/cancelled-top.svg"
+    }
+   },
+   "hash": "ec98e3f306d93ad0"
+  },
+  "delayed": {
+   "group": "Props",
+   "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; maintenance, slow loads",
+   "tags": [],
+   "files": {
+    "svg": "svg/delayed.svg",
+    "png": {
+     "16": "png/delayed-16.png",
+     "32": "png/delayed-32.png",
+     "180": "png/delayed-180.png",
+     "512": "png/delayed-512.png"
+    },
+    "ico": "ico/delayed.ico",
+    "blueprint": "svg/blueprint/delayed.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/delayed.svg",
+    "glb": "3d/delayed.glb",
+    "obj": "3d/delayed.obj",
+    "mtl": "3d/delayed.mtl",
+    "stl": "3d/delayed.stl",
+    "printStl": "3d/delayed-print.stl",
+    "views": {
+     "front": "views/delayed-front.svg",
+     "side": "views/delayed-side.svg",
+     "top": "views/delayed-top.svg"
+    }
+   },
+   "hash": "08bb3c6074bf862f"
+  },
+  "boarding": {
+   "group": "Props",
+   "role": "Boarding: happy eyes and a boarding pass; loading, new things",
+   "tags": [],
+   "files": {
+    "svg": "svg/boarding.svg",
+    "png": {
+     "16": "png/boarding-16.png",
+     "32": "png/boarding-32.png",
+     "180": "png/boarding-180.png",
+     "512": "png/boarding-512.png"
+    },
+    "ico": "ico/boarding.ico",
+    "blueprint": "svg/blueprint/boarding.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/boarding.svg",
+    "glb": "3d/boarding.glb",
+    "obj": "3d/boarding.obj",
+    "mtl": "3d/boarding.mtl",
+    "stl": "3d/boarding.stl",
+    "printStl": "3d/boarding-print.stl",
+    "views": {
+     "front": "views/boarding-front.svg",
+     "side": "views/boarding-side.svg",
+     "top": "views/boarding-top.svg"
+    }
+   },
+   "hash": "3bc87a7dd8b78d4e"
+  },
+  "ticket-inspector": {
+   "group": "Work",
+   "role": "Ticket inspector: conductor cap and a ticket punch; checks, admin",
+   "tags": [
+    "job:ticket-inspector"
+   ],
+   "files": {
+    "svg": "svg/ticket-inspector.svg",
+    "png": {
+     "16": "png/ticket-inspector-16.png",
+     "32": "png/ticket-inspector-32.png",
+     "180": "png/ticket-inspector-180.png",
+     "512": "png/ticket-inspector-512.png"
+    },
+    "ico": "ico/ticket-inspector.ico",
+    "blueprint": "svg/blueprint/ticket-inspector.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/ticket-inspector.svg",
+    "glb": "3d/ticket-inspector.glb",
+    "obj": "3d/ticket-inspector.obj",
+    "mtl": "3d/ticket-inspector.mtl",
+    "stl": "3d/ticket-inspector.stl",
+    "printStl": "3d/ticket-inspector-print.stl",
+    "views": {
+     "front": "views/ticket-inspector-front.svg",
+     "side": "views/ticket-inspector-side.svg",
+     "top": "views/ticket-inspector-top.svg"
+    }
+   },
+   "hash": "aae3e294bf2a55e5"
+  },
+  "migraine": {
+   "group": "Work",
+   "role": "Migraine: an ice pack on the head, eyes shut; migraine research",
+   "tags": [
+    "job:researcher"
+   ],
+   "files": {
+    "svg": "svg/migraine.svg",
+    "png": {
+     "16": "png/migraine-16.png",
+     "32": "png/migraine-32.png",
+     "180": "png/migraine-180.png",
+     "512": "png/migraine-512.png"
+    },
+    "ico": "ico/migraine.ico",
+    "blueprint": "svg/blueprint/migraine.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/migraine.svg",
+    "glb": "3d/migraine.glb",
+    "obj": "3d/migraine.obj",
+    "mtl": "3d/migraine.mtl",
+    "stl": "3d/migraine.stl",
+    "printStl": "3d/migraine-print.stl",
+    "views": {
+     "front": "views/migraine-front.svg",
+     "side": "views/migraine-side.svg",
+     "top": "views/migraine-top.svg"
+    }
+   },
+   "hash": "e1e83d451d19b542"
+  },
+  "moving": {
+   "group": "Props",
+   "role": "Moving: tired eyes and a stack of taped cartons",
+   "tags": [],
+   "files": {
+    "svg": "svg/moving.svg",
+    "png": {
+     "16": "png/moving-16.png",
+     "32": "png/moving-32.png",
+     "180": "png/moving-180.png",
+     "512": "png/moving-512.png"
+    },
+    "ico": "ico/moving.ico",
+    "blueprint": "svg/blueprint/moving.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/moving.svg",
+    "glb": "3d/moving.glb",
+    "obj": "3d/moving.obj",
+    "mtl": "3d/moving.mtl",
+    "stl": "3d/moving.stl",
+    "printStl": "3d/moving-print.stl",
+    "views": {
+     "front": "views/moving-front.svg",
+     "side": "views/moving-side.svg",
+     "top": "views/moving-top.svg"
+    }
+   },
+   "hash": "8a2107f367225296"
+  },
+  "vinyl": {
+   "group": "Props",
+   "role": "Vinyl: happy eyes and a turntable; listening to music",
+   "tags": [],
+   "files": {
+    "svg": "svg/vinyl.svg",
+    "png": {
+     "16": "png/vinyl-16.png",
+     "32": "png/vinyl-32.png",
+     "180": "png/vinyl-180.png",
+     "512": "png/vinyl-512.png"
+    },
+    "ico": "ico/vinyl.ico",
+    "blueprint": "svg/blueprint/vinyl.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/vinyl.svg",
+    "glb": "3d/vinyl.glb",
+    "obj": "3d/vinyl.obj",
+    "mtl": "3d/vinyl.mtl",
+    "stl": "3d/vinyl.stl",
+    "printStl": "3d/vinyl-print.stl",
+    "views": {
+     "front": "views/vinyl-front.svg",
+     "side": "views/vinyl-side.svg",
+     "top": "views/vinyl-top.svg"
+    }
+   },
+   "hash": "ad7b8660535346dc"
+  },
+  "rain": {
+   "group": "Props",
+   "role": "Rain: an umbrella hat and rain drops, eyes up",
+   "tags": [],
+   "files": {
+    "svg": "svg/rain.svg",
+    "png": {
+     "16": "png/rain-16.png",
+     "32": "png/rain-32.png",
+     "180": "png/rain-180.png",
+     "512": "png/rain-512.png"
+    },
+    "ico": "ico/rain.ico",
+    "blueprint": "svg/blueprint/rain.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/rain.svg",
+    "glb": "3d/rain.glb",
+    "obj": "3d/rain.obj",
+    "mtl": "3d/rain.mtl",
+    "stl": "3d/rain.stl",
+    "printStl": "3d/rain-print.stl",
+    "views": {
+     "front": "views/rain-front.svg",
+     "side": "views/rain-side.svg",
+     "top": "views/rain-top.svg"
+    }
+   },
+   "hash": "c5d37aa82bc0b738"
+  },
+  "snow": {
+   "group": "Props",
+   "role": "Snow: snow on the head and snowflakes",
+   "tags": [],
+   "files": {
+    "svg": "svg/snow.svg",
+    "png": {
+     "16": "png/snow-16.png",
+     "32": "png/snow-32.png",
+     "180": "png/snow-180.png",
+     "512": "png/snow-512.png"
+    },
+    "ico": "ico/snow.ico",
+    "blueprint": "svg/blueprint/snow.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/snow.svg",
+    "glb": "3d/snow.glb",
+    "obj": "3d/snow.obj",
+    "mtl": "3d/snow.mtl",
+    "stl": "3d/snow.stl",
+    "printStl": "3d/snow-print.stl",
+    "views": {
+     "front": "views/snow-front.svg",
+     "side": "views/snow-side.svg",
+     "top": "views/snow-top.svg"
+    }
+   },
+   "hash": "a66f746987c0822e"
   },
   "ghana-visit": {
    "group": "Places",
@@ -3813,7 +4069,7 @@
   }
  },
  "kit": {
-  "count": 129,
-  "hash": "8be727db6d798027"
+  "count": 138,
+  "hash": "cb7118856f0c1ba5"
  }
 }

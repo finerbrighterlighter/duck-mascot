@@ -21,7 +21,10 @@
     "russ_cap",
     "bunny_ears",
     "pilgrim_hat",
-    "conductor_cap"
+    "conductor_cap",
+    "ice_pack",
+    "umbrella_hat",
+    "snow_cap"
    ]
   },
   {
@@ -71,6 +74,7 @@
     "journal",
     "notebook",
     "coffee",
+    "coffee-delayed",
     "coffee_big",
     "camera",
     "popcorn",
@@ -93,7 +97,9 @@
     "bouquet",
     "egg_basket",
     "pie",
-    "cake"
+    "cake",
+    "boarding_pass",
+    "ticket_punch"
    ]
   },
   {
@@ -107,6 +113,10 @@
     "flap_board",
     "flap_board_nxt",
     "flap_board_a01",
+    "flap_board_cnl",
+    "flap_board_dly",
+    "moving_boxes",
+    "turntable",
     "can",
     "suitcase",
     "suitcase-next-stop",
@@ -259,7 +269,17 @@
   "conductor_cap": "Conductor cap",
   "flap_board": "Departure board (DUX)",
   "flap_board_nxt": "Departure board (NXT)",
-  "flap_board_a01": "Departure board (A01)"
+  "flap_board_a01": "Departure board (A01)",
+  "ice_pack": "Ice pack",
+  "umbrella_hat": "Umbrella hat",
+  "snow_cap": "Snow on the head",
+  "boarding_pass": "Boarding pass",
+  "ticket_punch": "Ticket punch",
+  "flap_board_cnl": "Departure board (CNL)",
+  "flap_board_dly": "Departure board (DLY)",
+  "moving_boxes": "Moving boxes",
+  "turntable": "Turntable",
+  "coffee-delayed": "Coffee (brown)"
  },
  "faces": {
   "open": "Plain",

@@ -533,6 +533,46 @@
   "role": "Departure gate: a flip board that reads A01",
   "tags": []
  },
+ "cancelled": {
+  "role": "Cancelled: sad eyes and a flip board with red flaps that read CNL; 404 pages",
+  "tags": []
+ },
+ "delayed": {
+  "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; maintenance, slow loads",
+  "tags": []
+ },
+ "boarding": {
+  "role": "Boarding: happy eyes and a boarding pass; loading, new things",
+  "tags": []
+ },
+ "ticket-inspector": {
+  "role": "Ticket inspector: conductor cap and a ticket punch; checks, admin",
+  "tags": [
+   "job:ticket-inspector"
+  ]
+ },
+ "migraine": {
+  "role": "Migraine: an ice pack on the head, eyes shut; migraine research",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ "moving": {
+  "role": "Moving: tired eyes and a stack of taped cartons",
+  "tags": []
+ },
+ "vinyl": {
+  "role": "Vinyl: happy eyes and a turntable; listening to music",
+  "tags": []
+ },
+ "rain": {
+  "role": "Rain: an umbrella hat and rain drops, eyes up",
+  "tags": []
+ },
+ "snow": {
+  "role": "Snow: snow on the head and snowflakes",
+  "tags": []
+ },
  "ghana-visit": {
   "role": "Ghana: study visit",
   "tags": [

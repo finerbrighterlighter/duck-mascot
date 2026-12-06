@@ -1,0 +1,55 @@
+# duck-mascot boarding
+newmtl c_00204c
+Kd 0.0000 0.1255 0.2980
+illum 1
+newmtl c_00205b
+Kd 0.0000 0.1255 0.3569
+illum 1
+newmtl c_a8a8a8
+Kd 0.6588 0.6588 0.6588
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_bebebe
+Kd 0.7451 0.7451 0.7451
+illum 1
+newmtl c_de7500
+Kd 0.8706 0.4588 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e2e2e2
+Kd 0.8863 0.8863 0.8863
+illum 1
+newmtl c_f0f0f0
+Kd 0.9412 0.9412 0.9412
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8304
+Kd 1.0000 0.5137 0.0157
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ffb700
+Kd 1.0000 0.7176 0.0000
+illum 1
+newmtl c_ffca00
+Kd 1.0000 0.7922 0.0000
+illum 1
+newmtl c_ffdc00
+Kd 1.0000 0.8627 0.0000
+illum 1
+newmtl c_ffe804
+Kd 1.0000 0.9098 0.0157
+illum 1
+newmtl c_ffffff
+Kd 1.0000 1.0000 1.0000
+illum 1

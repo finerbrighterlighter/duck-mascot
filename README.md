@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 129 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 138 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 129 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 138 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -107,6 +107,12 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `home` | A small house beside the duck |
 | | `next-stop` | Suitcase and a flip board that reads NXT: travel, the next stop |
 | | `gate` | A flip board that reads A01: a plain departure board |
+| | `cancelled` | Sad eyes, flip board with red flaps that read CNL: 404 pages |
+| | `delayed` | Dizzy eyes, coffee, flip board with orange flaps that read DLY: maintenance, slow loads |
+| | `boarding` | Happy eyes and a boarding pass: loading, new things |
+| | `moving` | Tired eyes and a stack of taped cartons: moving house |
+| | `vinyl` | Happy eyes and a turntable: listening to music |
+| | `rain`, `snow` | Umbrella hat and rain drops; snow on the head and snowflakes |
 | Work | `data-engineer` | Hard hat and a database stack |
 | | `data-janitor` | Cap, mop and database, tired eyes: data cleaning |
 | | `janitor` | Cap, mop and bucket, tired eyes |
@@ -133,6 +139,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `usage-meter` | Wide eyes and a panel with rising green, yellow and orange bars: usage limits, quotas |
 | | `archivist` | Glasses and an open archive box with files: archives, old versions |
 | | `station-master` | Conductor cap and a flip departure board that reads DUX: the duck-station site |
+| | `ticket-inspector` | Conductor cap and a ticket punch: checks, admin |
+| | `migraine` | An ice pack on the head, eyes shut: migraine research |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |
 | | `burmese-longyi` | Myanmar, full outfit with a longyi |
 | | `myanmar-flag` | Myanmar: the current flag (yellow, green and red, white star) |

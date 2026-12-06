@@ -1254,6 +1254,172 @@
    }
   ]
  },
+ "cancelled": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_sad",
+   "eye_r": "eye_r_sad"
+  },
+  "add": [
+   {
+    "prop": "flap_board_cnl",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ff4b3e"
+    }
+   }
+  ]
+ },
+ "delayed": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_dizzy",
+   "eye_r": "eye_r_dizzy"
+  },
+  "add": [
+   {
+    "prop": "coffee",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#f2f2f2",
+     "prop_dark": "#5a3a22"
+    }
+   },
+   {
+    "prop": "flap_board_dly",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ff9f1c"
+    }
+   }
+  ]
+ },
+ "boarding": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "boarding_pass",
+    "at": "body.front",
+    "colours": {
+     "prop_light": "#ffffff",
+     "prop_dark": "#00205b",
+     "prop_accent": "#ffdc00"
+    }
+   }
+  ]
+ },
+ "ticket-inspector": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "ticket_punch",
+    "at": "body.front",
+    "colours": {
+     "prop_accent": "#c8102e",
+     "prop_extra": "#9aa3ad",
+     "prop_light": "#ffffff"
+    }
+   }
+  ]
+ },
+ "migraine": {
+  "swap": {
+   "eye_l": "eye_l_closed",
+   "eye_r": "eye_r_closed"
+  },
+  "add": [
+   {
+    "prop": "ice_pack",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#9fd3f5",
+     "prop_accent": "#2e86de"
+    }
+   }
+  ]
+ },
+ "moving": {
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "add": [
+   {
+    "prop": "moving_boxes",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#c8a26a",
+     "prop_dark": "#e8d9b0",
+     "prop_accent": "#c8102e"
+    }
+   }
+  ]
+ },
+ "vinyl": {
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "turntable",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#6b4a2b",
+     "prop_extra": "#1a1a1a",
+     "prop_accent": "#c8102e",
+     "prop_light": "#c0c6cc"
+    }
+   }
+  ]
+ },
+ "rain": {
+  "swap": {
+   "eye_l": "eye_l_up",
+   "eye_r": "eye_r_up"
+  },
+  "add": [
+   {
+    "prop": "umbrella_hat",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#2e86de",
+     "prop_light": "#ffffff",
+     "prop_dark": "#333333",
+     "prop_extra": "#5dade2"
+    }
+   }
+  ]
+ },
+ "snow": {
+  "add": [
+   {
+    "prop": "snow_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#ffffff",
+     "prop_accent": "#7fb8e6"
+    }
+   }
+  ]
+ },
  "ghana-visit": {
   "add": [
    {

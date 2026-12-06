@@ -1,0 +1,94 @@
+# duck-mascot vinyl
+newmtl c_070606
+Kd 0.0275 0.0235 0.0235
+illum 1
+newmtl c_0d0d0d
+Kd 0.0510 0.0510 0.0510
+illum 1
+newmtl c_101010
+Kd 0.0627 0.0627 0.0627
+illum 1
+newmtl c_161616
+Kd 0.0863 0.0863 0.0863
+illum 1
+newmtl c_181818
+Kd 0.0941 0.0941 0.0941
+illum 1
+newmtl c_1a1a1a
+Kd 0.1020 0.1020 0.1020
+illum 1
+newmtl c_4f2720
+Kd 0.3098 0.1529 0.1255
+illum 1
+newmtl c_5c2c25
+Kd 0.3608 0.1725 0.1451
+illum 1
+newmtl c_653d28
+Kd 0.3961 0.2392 0.1569
+illum 1
+newmtl c_68432a
+Kd 0.4078 0.2627 0.1647
+illum 1
+newmtl c_6b4a2b
+Kd 0.4196 0.2902 0.1686
+illum 1
+newmtl c_6f8589
+Kd 0.4353 0.5216 0.5373
+illum 1
+newmtl c_7d0a44
+Kd 0.4902 0.0392 0.2667
+illum 1
+newmtl c_82969a
+Kd 0.5098 0.5882 0.6039
+illum 1
+newmtl c_8f0b50
+Kd 0.5608 0.0431 0.3137
+illum 1
+newmtl c_a5b0b6
+Kd 0.6471 0.6902 0.7137
+illum 1
+newmtl c_af0e3f
+Kd 0.6863 0.0549 0.2471
+illum 1
+newmtl c_b3bbc1
+Kd 0.7020 0.7333 0.7569
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_bb0f37
+Kd 0.7333 0.0588 0.2157
+illum 1
+newmtl c_c0c6cc
+Kd 0.7529 0.7765 0.8000
+illum 1
+newmtl c_c8102e
+Kd 0.7843 0.0627 0.1804
+illum 1
+newmtl c_dd5e00
+Kd 0.8667 0.3686 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff9d00
+Kd 1.0000 0.6157 0.0000
+illum 1
+newmtl c_ffb000
+Kd 1.0000 0.6902 0.0000
+illum 1
+newmtl c_ffc200
+Kd 1.0000 0.7608 0.0000
+illum 1
+newmtl c_ffce00
+Kd 1.0000 0.8078 0.0000
+illum 1
