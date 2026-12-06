@@ -3,12 +3,10 @@
 A site reads it to find ducks by name, role or tag. The kit holds no dates: which duck
 shows when is the site's rule.
 
-Change detection: each variant has a "hash" of its metadata and its SVG/JSON files, and
-"kit" holds the variant count and one hash over all variant hashes (in manifest order)
-and the quack files. A site keeps the "kit.hash" it last synced; a different value means
-a duck was added, removed, replaced or reordered. Compare the variant hashes to see which.
-PNG and ICO files are left out: they follow from the SVG, and their bytes depend on the
-rasterizer version.
+Change detection: each variant has a "hash" of its metadata and its SVG/JSON files. The build
+writes these hashes, plus one for the quack files, to out/stamp.json (format stamp/1,
+tools/STAMP.md); a site checks that stamp. PNG and ICO files are left out: they follow from
+the SVG, and their bytes depend on the rasterizer version.
 """
 from __future__ import annotations
 
@@ -61,11 +59,7 @@ def build_manifest(out: Path, variants: dict, roles: dict) -> dict:
     result = {"canvas": {"width": 512, "height": 512, "viewBox": "0 0 512 512"},
               "lineColours": dict(BLUEPRINT_INKS),
               "variants": entries}
-    kit = hashlib.sha256("".join(f"{n}:{e['hash']}\n" for n, e in entries.items()).encode())
     q = out / "quack" / "quack.json"
     if q.is_file():  # the quack duck: beak groups a page opens with CSS (duckgen/quack.py)
         result["quack"] = json.loads(q.read_text())
-        for f in sorted((out / "quack").glob("*.svg")) + [q]:
-            kit.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
-    result["kit"] = {"count": len(entries), "hash": kit.hexdigest()[:16]}
     return result

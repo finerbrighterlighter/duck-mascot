@@ -52,23 +52,19 @@ def _kit(tmp_path, svgs: dict, roles=None):
     return build_manifest(tmp_path, spec, roles or {})
 
 
-def test_kit_hash_tracks_add_replace_remove(tmp_path):
+def test_variant_hash_tracks_files_and_role(tmp_path):
     a = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"})
-    assert a["kit"]["count"] == 2 and len(a["kit"]["hash"]) == 16
-    assert _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"})["kit"] == a["kit"]  # same kit, same hash
-    replaced = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>N</svg>"})
-    assert replaced["kit"]["count"] == 2 and replaced["kit"]["hash"] != a["kit"]["hash"]
-    assert replaced["variants"]["duck"]["hash"] == a["variants"]["duck"]["hash"]  # only the changed duck differs
-    assert replaced["variants"]["navy"]["hash"] != a["variants"]["navy"]["hash"]
-    added = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>", "red": "<svg>r</svg>"})
-    assert added["kit"]["count"] == 3 and added["kit"]["hash"] != a["kit"]["hash"]
-    renamed_role = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"}, {"navy": {"role": "x", "tags": []}})
-    assert renamed_role["kit"]["hash"] != a["kit"]["hash"]
+    assert "kit" not in a  # out/stamp.json carries the kit hash (format stamp/1)
+    b = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>N</svg>"})
+    assert b["variants"]["duck"]["hash"] == a["variants"]["duck"]["hash"]  # only the changed duck differs
+    assert b["variants"]["navy"]["hash"] != a["variants"]["navy"]["hash"]
+    c = _kit(tmp_path, {"duck": "<svg/>", "navy": "<svg>n</svg>"}, {"navy": {"role": "x", "tags": []}})
+    assert c["variants"]["navy"]["hash"] != a["variants"]["navy"]["hash"]
 
 
 def test_built_manifest_hashes_match_files():
     from duckgen.manifest import variant_hash
     m = json.loads((ROOT / "out" / "manifest.json").read_text())
-    assert m["kit"]["count"] == len(VARIANTS) == len(m["variants"])
+    assert len(VARIANTS) == len(m["variants"]) and "kit" not in m
     for name in ("duck", "between", "tv-bars"):
         assert m["variants"][name]["hash"] == variant_hash(ROOT / "out", m["variants"][name])
