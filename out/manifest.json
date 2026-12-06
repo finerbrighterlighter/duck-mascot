@@ -502,6 +502,60 @@
     }
    }
   },
+  "between-navy": {
+   "group": "Colour",
+   "role": "Two voices: the left half in colour, the right half navy",
+   "tags": [],
+   "files": {
+    "svg": "svg/between-navy.svg",
+    "png": {
+     "16": "png/between-navy-16.png",
+     "32": "png/between-navy-32.png",
+     "180": "png/between-navy-180.png",
+     "512": "png/between-navy-512.png"
+    },
+    "ico": "ico/between-navy.ico",
+    "blueprint": "svg/blueprint/between-navy.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/between-navy.svg",
+    "glb": "3d/between-navy.glb",
+    "obj": "3d/between-navy.obj",
+    "mtl": "3d/between-navy.mtl",
+    "stl": "3d/between-navy.stl",
+    "printStl": "3d/between-navy-print.stl",
+    "views": {
+     "front": "views/between-navy-front.svg",
+     "side": "views/between-navy-side.svg",
+     "top": "views/between-navy-top.svg"
+    }
+   }
+  },
+  "tv-bars": {
+   "group": "Colour",
+   "role": "Test card: the duck in the seven 75% TV colour bars, left to right",
+   "tags": [],
+   "files": {
+    "svg": "svg/tv-bars.svg",
+    "png": {
+     "16": "png/tv-bars-16.png",
+     "32": "png/tv-bars-32.png",
+     "180": "png/tv-bars-180.png",
+     "512": "png/tv-bars-512.png"
+    },
+    "ico": "ico/tv-bars.ico",
+    "blueprint": "svg/blueprint/tv-bars.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/tv-bars.svg",
+    "glb": "3d/tv-bars.glb",
+    "obj": "3d/tv-bars.obj",
+    "mtl": "3d/tv-bars.mtl",
+    "stl": "3d/tv-bars.stl",
+    "printStl": "3d/tv-bars-print.stl",
+    "views": {
+     "front": "views/tv-bars-front.svg",
+     "side": "views/tv-bars-side.svg",
+     "top": "views/tv-bars-top.svg"
+    }
+   }
+  },
   "exploded": {
    "group": "Deconstruction",
    "role": "How it is made: colophon, credits",
@@ -3427,6 +3481,35 @@
      "front": "views/summer-front.svg",
      "side": "views/summer-side.svg",
      "top": "views/summer-top.svg"
+    }
+   }
+  },
+  "pride": {
+   "group": "Seasons",
+   "role": "Pride Month: the duck in the six rainbow flag stripes",
+   "tags": [
+    "event"
+   ],
+   "files": {
+    "svg": "svg/pride.svg",
+    "png": {
+     "16": "png/pride-16.png",
+     "32": "png/pride-32.png",
+     "180": "png/pride-180.png",
+     "512": "png/pride-512.png"
+    },
+    "ico": "ico/pride.ico",
+    "blueprint": "svg/blueprint/pride.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/pride.svg",
+    "glb": "3d/pride.glb",
+    "obj": "3d/pride.obj",
+    "mtl": "3d/pride.mtl",
+    "stl": "3d/pride.stl",
+    "printStl": "3d/pride-print.stl",
+    "views": {
+     "front": "views/pride-front.svg",
+     "side": "views/pride-side.svg",
+     "top": "views/pride-top.svg"
     }
    }
   }

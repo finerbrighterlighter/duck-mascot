@@ -248,19 +248,44 @@ def apply_variant(name: str, spec: dict, base: Model, lib: dict, palettes: dict,
             need_part(p, "lines")
         model.lines = frozenset(spec["lines"])
     if "split" in spec:
-        sp = spec["split"]
-        if not (isinstance(sp, dict) and set(sp) == {"palette"}):
-            fail('split must be {"palette": <name>}')
-        if sp["palette"] not in palettes:
-            fail(f"split: unknown palette '{sp['palette']}'")
-        if style != "fill":
-            fail("split needs the fill style")
-        right = copy.deepcopy(palettes[sp["palette"]])
-        for role in palette:  # private roles ("<prop>:<role>", "c1:<role>") take the right palette's base role
-            if role not in right:
-                right[role] = copy.deepcopy(right.get(role.split(":")[-1], palette[role]))
-        model.split = right
+        model.split = _split_palettes(spec["split"], palette, palettes, style, fail)
     return Variant(name, _fit(model) if fit else model, palette, style)
+
+
+def _shade(colour: str, k: float) -> str:
+    return "#" + "".join(f"{round(int(colour[i:i + 2], 16) * k):02x}" for i in (1, 3, 5))
+
+
+def _split_palettes(sp, palette: dict, palettes: dict, style: str, fail) -> list[dict]:
+    """Palettes of the vertical bands, left to right. {"palette": p}: two halves, the variant
+    palette and p. {"bands": [...]}: equal bands; an entry is a palette name, or a colour that
+    tints the variant palette (plumage that colour, bill and feet a darker shade)."""
+    if style != "fill":
+        fail("split needs the fill style")
+    if isinstance(sp, dict) and set(sp) == {"palette"}:
+        entries = [None, sp["palette"]]
+    elif isinstance(sp, dict) and set(sp) == {"bands"} and isinstance(sp["bands"], list) and len(sp["bands"]) >= 2:
+        entries = sp["bands"]
+    else:
+        fail('split must be {"palette": <name>} or {"bands": [<palette or #rrggbb>, ...]} (2 or more)')
+    out = []
+    for e in entries:
+        if e is None:
+            out.append(palette)
+            continue
+        if _is_hex(e):
+            band = copy.deepcopy(palette)
+            band["plumage"]["base"] = e
+            band["bill"]["base"] = band["feet"]["base"] = _shade(e, 0.62)
+        elif isinstance(e, str) and e in palettes:
+            band = copy.deepcopy(palettes[e])
+        else:
+            fail(f"split: unknown palette '{e}'")
+        for role in palette:  # private roles ("<prop>:<role>", "c1:<role>") take the band's base role
+            if role not in band:
+                band[role] = copy.deepcopy(band.get(role.split(":")[-1], palette[role]))
+        out.append(band)
+    return out
 
 
 def _fit(model: Model, size: float = 512, margin: float = 8) -> Model:

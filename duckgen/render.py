@@ -1,6 +1,8 @@
 """SVG writer."""
 from __future__ import annotations
 
+import re
+
 from .colour import palette_tones
 from .geometry import box_faces, project, split_face
 from .model import Box, Flat, Model
@@ -135,15 +137,32 @@ def render(model: Model, tones: dict[str, dict[str, str]], style: str = "fill") 
 
 
 def _split_render(model: Model, tones) -> str:
-    """The duck cut along a vertical line at its centre: left half in the variant palette,
-    right half in the split palette. Two clip paths; the right copy's group ids end in '~r'."""
+    """The duck cut into equal vertical bands across its width, one palette per band.
+    One clip path per band; the outer bands reach the canvas edges. Band i > 0 prefixes
+    its group ids with 's<i>~', so ids stay unique."""
     x1, _, x2, _ = screen_bounds(model)
-    cx = _num((x1 + x2) / 2)
-    left = _body(model, tones, "fill")
-    right = _body(model, palette_tones(model.split), "fill").replace('<g id="', '<g id="r~')
-    return (HEAD + f'<defs><clipPath id="split-l"><rect width="{cx}" height="512"/></clipPath>'
-            f'<clipPath id="split-r"><rect x="{cx}" width="{_num(512 - float(cx))}" height="512"/></clipPath></defs>'
-            f'<g clip-path="url(#split-l)">{left}</g><g clip-path="url(#split-r)">{right}</g></svg>\n')
+    n = len(model.split)
+    cuts = [0.0] + [x1 + (x2 - x1) * i / n for i in range(1, n)] + [512.0]
+    defs, groups = [], []
+    for i, pal in enumerate(model.split):
+        lo, hi = _num(cuts[i]), _num(cuts[i + 1])
+        defs.append(f'<clipPath id="band{i}"><rect x="{lo}" width="{_num(float(hi) - float(lo))}" height="512"/></clipPath>')
+        body = _cull(_body(model, palette_tones(pal), "fill"), float(lo), float(hi))
+        if i:
+            body = body.replace('<g id="', f'<g id="s{i}~')
+        groups.append(f'<g clip-path="url(#band{i})">{body}</g>')
+    return HEAD + "<defs>" + "".join(defs) + "</defs>" + "".join(groups) + "</svg>\n"
+
+
+_POLY = re.compile(r'<polygon points="([^"]*)"[^>]*/>')
+
+
+def _cull(body: str, lo: float, hi: float) -> str:
+    """Drop the polygons that lie fully outside the band [lo, hi], then the empty groups."""
+    def keep(m):
+        xs = [float(pt.split(",")[0]) for pt in m.group(1).split()]
+        return m.group(0) if max(xs) > lo and min(xs) < hi else ""
+    return re.sub(r'<g id="[^"]*"></g>', "", _POLY.sub(keep, body))
 
 
 def _body(model: Model, tones, style: str) -> str:

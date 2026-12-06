@@ -5,7 +5,7 @@ import html
 
 GROUPS = {
     "Master": ["duck"],
-    "Colour": ["station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "green", "purple", "pink", "brown", "invert", "between"],
+    "Colour": ["station", "navy", "red", "ink", "night", "pastel", "white", "mallard", "gold", "mint", "green", "purple", "pink", "brown", "invert", "between", "between-navy", "tv-bars"],
     "Deconstruction": ["exploded", "blueprint", "blueprint-white", "blueprint-yellow", "blueprint-red",
                        "blueprint-ink", "parts-sheet"],
     "Expressions": ["blink", "quack", "sleep", "wink", "happy", "surprised", "dizzy", "angry", "sad", "love",
@@ -19,7 +19,7 @@ GROUPS = {
     "Places": ["burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
                "norway-winter", "viking", "ghana-visit"],
     "Seasons": ["thingyan", "songkran", "syttende-mai", "santa", "halloween",
-                "thadingyut", "tazaungdaing", "htamane", "mont-lone-yay-baw", "nisse", "paaske", "sankthans", "russ", "aurora", "new-year", "lunar-new-year", "valentine", "womens-day", "earth-day", "mothers-day", "fathers-day", "easter", "thanksgiving", "birthday", "summer"],
+                "thadingyut", "tazaungdaing", "htamane", "mont-lone-yay-baw", "nisse", "paaske", "sankthans", "russ", "aurora", "new-year", "lunar-new-year", "valentine", "womens-day", "earth-day", "mothers-day", "fathers-day", "easter", "thanksgiving", "birthday", "summer", "pride"],
     "Poses": ["left", "sitting", "chonk", "bust", "tall", "pancake", "swimming", "flying", "sceptic", "counterfactual", "family"],
 }
 BACKGROUNDS = ["#ffffff", "#f2f2f2", "#00205b", "#000000"]

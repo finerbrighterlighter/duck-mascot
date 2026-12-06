@@ -71,6 +71,24 @@
    "palette": "ink"
   }
  },
+ "between-navy": {
+  "split": {
+   "palette": "navy"
+  }
+ },
+ "tv-bars": {
+  "split": {
+   "bands": [
+    "#c0c0c0",
+    "#c0c000",
+    "#00c0c0",
+    "#00c000",
+    "#c000c0",
+    "#c00000",
+    "#0000c0"
+   ]
+  }
+ },
  "exploded": {
   "palette": "classic",
   "explode": 1.0
@@ -1593,5 +1611,17 @@
     }
    }
   ]
+ },
+ "pride": {
+  "split": {
+   "bands": [
+    "#e40303",
+    "#ff8c00",
+    "#ffed00",
+    "#008026",
+    "#004dff",
+    "#750787"
+   ]
+  }
  }
 }

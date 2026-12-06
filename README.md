@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 120 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 123 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 120 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 123 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -84,7 +84,8 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `mallard` | A mallard: green head, white neck ring, grey-brown body |
 | | `gold` | Awards, trophies |
 | | `mint`, `invert` | Playful colour swaps |
-| | `between` | Two voices: the left half in colour, the right half in greyscale (`split`) |
+| | `between`, `between-navy` | Two voices: the left half in colour, the right half greyscale or navy (`split`) |
+| | `tv-bars` | Test card: the seven 75% TV colour bars (`split` bands) |
 | | `green`, `purple`, `pink`, `brown` | More colours for yellow backgrounds; the holiday ducks use them |
 | Deconstruction | `exploded` | "How it is made": colophon, credits |
 | | `blueprint`, `-white`, `-yellow`, `-red`, `-ink` | Line drawings: docs, plans, under-construction pages. Pick a line colour that contrasts with the background |
@@ -149,6 +150,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `new-year`, `lunar-new-year` | Party hat and sparkler; red envelope and red lantern |
 | | `valentine`, `womens-day`, `mothers-day`, `fathers-day` | Heart balloon; mimosa; flowers; necktie and mug |
 | | `earth-day`, `easter`, `thanksgiving`, `birthday`, `summer` | Globe; bunny ears and eggs; pilgrim hat and pie; cake; swim ring and beach ball |
+| | `pride` | Pride Month: the six rainbow flag stripes (`split` bands) |
 
 Every Seasons duck uses a non-yellow palette, so it stays visible on a yellow tile.
 | Poses | `left` | Faces left, for a placement at the right edge (the light stays on the right) |
@@ -227,7 +229,7 @@ On SVG elements, CSS `px` in a transform are viewBox units, so the offsets are c
 | `explode` | Move each part along its explode vector, times this number |
 | `hide`, `only` | Remove parts, or keep only the listed parts |
 | `style` | `fill` (default), `outline` (blueprint lines) or `labels` (parts sheet) |
-| `split` | Cut the duck along a vertical line at its centre. The left half uses the variant palette, the right half uses this palette: `{"palette": "ink"}`. Props follow each half. The right copy's group ids start with `r~`. Fill style only; no scroll SVG |
+| `split` | Cut the duck into vertical bands across its width. `{"palette": "ink"}`: two halves, the variant palette on the left and `ink` on the right. `{"bands": ["#e40303", "navy", ...]}`: equal bands, left to right; an entry is a palette name or a colour that tints the duck (plumage that colour, bill and feet a darker shade). Props follow each band. Band 1 and up prefix their group ids with `s1~`, `s2~`. Fill style only; no scroll SVG |
 
 A variant that leaves the 512 px canvas shrinks to fit. The master keeps its size. Bad variant data stops the build with a message that names the variant.
 

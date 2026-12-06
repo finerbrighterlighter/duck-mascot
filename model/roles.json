@@ -69,6 +69,14 @@
   "role": "Two voices: the left half in colour, the right half in greyscale",
   "tags": []
  },
+ "between-navy": {
+  "role": "Two voices: the left half in colour, the right half navy",
+  "tags": []
+ },
+ "tv-bars": {
+  "role": "Test card: the duck in the seven 75% TV colour bars, left to right",
+  "tags": []
+ },
  "exploded": {
   "role": "How it is made: colophon, credits",
   "tags": []
@@ -657,6 +665,12 @@
   "role": "Summer: a swim ring, a beach ball and sunglasses",
   "tags": [
    "season"
+  ]
+ },
+ "pride": {
+  "role": "Pride Month: the duck in the six rainbow flag stripes",
+  "tags": [
+   "event"
   ]
  }
 }

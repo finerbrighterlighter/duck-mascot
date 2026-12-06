@@ -222,22 +222,41 @@ def test_move_is_checked(spec, needle):
     ("ink", "split must be"),
     ({"palette": "plaid"}, "plaid"),
     ({"palette": "ink", "side": "left"}, "split must be"),
+    ({"bands": ["#ff0000"]}, "split must be"),
+    ({"bands": ["#ff0000", "plaid"]}, "plaid"),
 ])
 def test_split_errors(split, needle):
     with pytest.raises(VariantError, match=needle):
         ap({"split": split})
 
 
+def _bands(s):
+    parts = re.split(r'<g clip-path="url\(#band\d+\)">', s)[1:]
+    cuts = [tuple(map(float, m)) for m in re.findall(r'<clipPath id="band\d+"><rect x="([\d.]+)" width="([\d.]+)"', s)]
+    return parts, cuts
+
+
 def test_split_halves_use_two_palettes():
     from duckgen.render import screen_bounds
     v = ap({"split": {"palette": "ink"}, "add": [{"prop": "cube", "at": "head.top"}]})
     s = svg(v)
+    (left, right), cuts = _bands(s)
     x1, _, x2, _ = screen_bounds(v.model)
-    cut = re.search(r'<clipPath id="split-l"><rect width="([\d.]+)"', s)
-    assert cut and abs(float(cut.group(1)) - (x1 + x2) / 2) <= 0.5
-    left, right = s.split('clip-path="url(#split-r)"')
+    assert cuts[0][0] == 0 and abs(cuts[1][0] - (x1 + x2) / 2) <= 0.5 and cuts[1][0] + cuts[1][1] == 512
     ink, classic = palette_tones(PALS["ink"]), palette_tones(PALS["classic"])
     assert classic["plumage"]["top0"] in left and classic["plumage"]["top0"] not in right
     assert ink["plumage"]["top0"] in right
-    assert ink["prop_accent"]["top0"] in right  # props follow the right palette too
-    assert len(re.findall(r'<g id="head"', s)) == 1 and '<g id="r~head"' in s  # ids stay unique
+    assert ink["prop_accent"]["top0"] in right  # props follow the band palette too
+    assert len(re.findall(r'<g id="head"', s)) == 1 and '<g id="s1~head"' in s  # ids stay unique
+
+
+def test_split_colour_bands_tint_the_duck():
+    from duckgen.colour import tones
+    cols = ["#c00000", "#00c000", "#0000c0"]
+    s = svg(ap({"split": {"bands": cols}}))
+    parts, cuts = _bands(s)
+    assert len(parts) == 3 and len(cuts) == 3
+    for body, c in zip(parts, cols):
+        assert tones(c, "plumage")["top0"] in body
+    for (x, w), (nx, _) in zip(cuts, cuts[1:]):
+        assert abs(x + w - nx) <= 0.5  # bands touch: no gap, no overlap
