@@ -1,8 +1,8 @@
 """Write a flap-board prop to model/parts_lib.json: a departure board on two legs with
-three flap cards. Each card shows one glyph of a 5-row block font (3 columns; N has 4)
+two or three flap cards. Each card shows one glyph of a 5-row block font (3 columns; M and N have 4)
 and a flap split line.
 
-Usage: tools/flap_board.py TEXT [PROP_NAME]   (default prop name: flap_board)
+Usage: tools/flap_board.py TEXT [PROP_NAME]   (TEXT: 2 or 3 glyphs)   (default prop name: flap_board)
 
 The board stands on the ground beside the duck (anchor foot_l.base), facing the
 viewer's right. Roles: prop_dark = frame and legs, prop_light = cards, prop_accent = glyphs.
@@ -15,8 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 FLAT = {"top": ["a", "top0", "top0"], "left": ["a", "left0", "left0"], "right": ["a", "right0", "right0"]}
 GLYPHS = {
     "A": ["111", "101", "111", "101", "101"], "C": ["111", "100", "100", "100", "111"],
-    "D": ["110", "101", "101", "101", "110"], "K": ["101", "101", "110", "101", "101"], "L": ["100", "100", "100", "100", "111"],
-    "N": ["1001", "1101", "1011", "1001", "1001"], "P": ["110", "101", "110", "100", "100"],
+    "D": ["110", "101", "101", "101", "110"], "E": ["111", "100", "110", "100", "111"], "K": ["101", "101", "110", "101", "101"], "L": ["100", "100", "100", "100", "111"],
+    "M": ["1001", "1111", "1111", "1001", "1001"], "N": ["1001", "1101", "1011", "1001", "1001"],
+    "O": ["111", "101", "101", "101", "111"], "P": ["110", "101", "110", "100", "100"],
     "Q": ["111", "101", "101", "111", "001"], "R": ["110", "101", "110", "101", "101"],
     "S": ["111", "100", "111", "001", "111"], "T": ["111", "010", "010", "010", "010"],
     "U": ["101", "101", "101", "101", "111"], "X": ["101", "101", "010", "101", "101"], "Y": ["101", "101", "010", "010", "010"],
@@ -37,9 +38,9 @@ def xrect(x, y0, y1, z0, z1, role):
 
 
 def board(text: str) -> dict:
-    if len(text) != 3 or any(ch not in GLYPHS for ch in text):
-        raise SystemExit(f"text must be 3 of: {''.join(GLYPHS)}")
-    width = 3 * (CARD_W + GAP) + GAP
+    if len(text) not in (2, 3) or any(ch not in GLYPHS for ch in text):
+        raise SystemExit(f"text must be 2 or 3 of: {''.join(GLYPHS)}")
+    width = len(text) * (CARD_W + GAP) + GAP
     boxes = [box((X0 + 2, Y0 - 14, 0), (4, 4, Z0), "prop_dark"),
              box((X0 + 2, Y0 - width + 10, 0), (4, 4, Z0), "prop_dark"),
              box((X0, Y0 - width, Z0 - 6), (PANEL_T, width, CARD_H + 12), "prop_dark")]

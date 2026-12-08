@@ -2528,5 +2528,69 @@
     }
    }
   ]
+ },
+ "on-time": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "sunglasses",
+    "at": "head.top"
+   },
+   {
+    "prop": "flap_board_ok",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#3ddc84"
+    }
+   }
+  ]
+ },
+ "departed": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_closed"
+  },
+  "add": [
+   {
+    "prop": "flap_board_dep",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ffffff"
+    }
+   }
+  ]
+ },
+ "maintenance": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "hard_hat",
+    "at": "head.top",
+    "colours": {
+     "prop_light": "#f4f4f4"
+    }
+   },
+   {
+    "prop": "traffic_cone",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#ff6a13",
+     "prop_light": "#ffffff"
+    }
+   },
+   {
+    "prop": "flap_board_mnt",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#0b1220",
+     "prop_light": "#1b2436",
+     "prop_accent": "#ffc400"
+    }
+   }
+  ]
  }
 }

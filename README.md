@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 172 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 175 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 172 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 175 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -110,12 +110,14 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `next-stop` | Suitcase and a flip board that reads NXT: travel, the next stop |
 | | `gate` | A flip board that reads A01: a plain departure board |
 | | `cancelled` | Sad eyes, flip board with red flaps that read CNL: 404 pages |
-| | `delayed` | Dizzy eyes, coffee, flip board with orange flaps that read DLY: maintenance, slow loads |
+| | `delayed` | Dizzy eyes, coffee, flip board with orange flaps that read DLY: slow loads |
+| | `maintenance` | White hard hat, traffic cone, flip board with amber flaps that read MNT: planned downtime |
 | | `boarding` | Happy eyes and a boarding pass: loading, new things |
 | | `moving` | Tired eyes and a stack of taped cartons: moving house |
 | | `vinyl` | Happy eyes and a turntable: listening to music |
 | | `rain`, `snow` | Umbrella hat and rain drops; snow on the head and snowflakes |
 | | `arrived`, `no-results` | Flip board with green flaps that read ARR: success; binoculars and sad eyes: empty search |
+| | `on-time`, `departed` | Sunglasses and green flaps that read OK: running fine; a wink and white flaps that read DEP: sent, shipped |
 | | `signal-go`, `signal-stop` | Rail signal with the green lamp lit: all clear, status OK; red lamp lit and wide eyes: stop, error |
 | | `train-spotter` | Green beanie, binoculars and a passing steam locomotive: hobbies, watching |
 | | `bike`, `motorcycle`, `manga`, `gamer` | A bike and a red motorcycle with goggles (flat side views); a manga volume; a game controller and focused eyes |

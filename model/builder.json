@@ -158,6 +158,9 @@
     "locked_database",
     "money_bag",
     "flap_board_arr",
+    "flap_board_ok",
+    "flap_board_dep",
+    "flap_board_mnt",
     "brunost",
     "lantern",
     "bike",
@@ -169,7 +172,8 @@
     "ice_patch",
     "locomotive",
     "rail_signal",
-    "rail_signal-signal-stop"
+    "rail_signal-signal-stop",
+    "traffic_cone"
    ]
   },
   {
@@ -363,7 +367,11 @@
   "locomotive": "Steam locomotive",
   "rail_signal": "Rail signal",
   "beanie-train-spotter": "Beanie (green)",
-  "rail_signal-signal-stop": "Rail signal (red)"
+  "rail_signal-signal-stop": "Rail signal (red)",
+  "flap_board_ok": "Departure board (OK)",
+  "flap_board_dep": "Departure board (DEP)",
+  "flap_board_mnt": "Departure board (MNT)",
+  "traffic_cone": "Traffic cone"
  },
  "faces": {
   "open": "Plain",

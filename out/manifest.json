@@ -3077,7 +3077,7 @@
   },
   "delayed": {
    "group": "Props",
-   "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; maintenance, slow loads",
+   "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; slow loads",
    "tags": [],
    "files": {
     "svg": "svg/delayed.svg",
@@ -3101,7 +3101,7 @@
      "top": "views/delayed-top.svg"
     }
    },
-   "hash": "08bb3c6074bf862f"
+   "hash": "4d47b31dd0b3d0d8"
   },
   "boarding": {
    "group": "Props",
@@ -4986,6 +4986,90 @@
     }
    },
    "hash": "81bf9fa08aa7b0cc"
+  },
+  "on-time": {
+   "group": "Props",
+   "role": "On time: sunglasses and a flip board with green flaps that read OK; running fine, no news",
+   "tags": [],
+   "files": {
+    "svg": "svg/on-time.svg",
+    "png": {
+     "16": "png/on-time-16.png",
+     "32": "png/on-time-32.png",
+     "180": "png/on-time-180.png",
+     "512": "png/on-time-512.png"
+    },
+    "ico": "ico/on-time.ico",
+    "blueprint": "svg/blueprint/on-time.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/on-time.svg",
+    "glb": "3d/on-time.glb",
+    "obj": "3d/on-time.obj",
+    "mtl": "3d/on-time.mtl",
+    "stl": "3d/on-time.stl",
+    "printStl": "3d/on-time-print.stl",
+    "views": {
+     "front": "views/on-time-front.svg",
+     "side": "views/on-time-side.svg",
+     "top": "views/on-time-top.svg"
+    }
+   },
+   "hash": "5d9ae73b77431976"
+  },
+  "departed": {
+   "group": "Props",
+   "role": "Departed: a wink and a flip board with white flaps that read DEP; sent, gone, shipped",
+   "tags": [],
+   "files": {
+    "svg": "svg/departed.svg",
+    "png": {
+     "16": "png/departed-16.png",
+     "32": "png/departed-32.png",
+     "180": "png/departed-180.png",
+     "512": "png/departed-512.png"
+    },
+    "ico": "ico/departed.ico",
+    "blueprint": "svg/blueprint/departed.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/departed.svg",
+    "glb": "3d/departed.glb",
+    "obj": "3d/departed.obj",
+    "mtl": "3d/departed.mtl",
+    "stl": "3d/departed.stl",
+    "printStl": "3d/departed-print.stl",
+    "views": {
+     "front": "views/departed-front.svg",
+     "side": "views/departed-side.svg",
+     "top": "views/departed-top.svg"
+    }
+   },
+   "hash": "d6bf23840ecb7229"
+  },
+  "maintenance": {
+   "group": "Props",
+   "role": "Maintenance: white hard hat, a traffic cone and a flip board with amber flaps that read MNT; planned downtime",
+   "tags": [],
+   "files": {
+    "svg": "svg/maintenance.svg",
+    "png": {
+     "16": "png/maintenance-16.png",
+     "32": "png/maintenance-32.png",
+     "180": "png/maintenance-180.png",
+     "512": "png/maintenance-512.png"
+    },
+    "ico": "ico/maintenance.ico",
+    "blueprint": "svg/blueprint/maintenance.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/maintenance.svg",
+    "glb": "3d/maintenance.glb",
+    "obj": "3d/maintenance.obj",
+    "mtl": "3d/maintenance.mtl",
+    "stl": "3d/maintenance.stl",
+    "printStl": "3d/maintenance-print.stl",
+    "views": {
+     "front": "views/maintenance-front.svg",
+     "side": "views/maintenance-side.svg",
+     "top": "views/maintenance-top.svg"
+    }
+   },
+   "hash": "efd7d33cd6e21408"
   }
  },
  "quack": {

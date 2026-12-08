@@ -544,7 +544,7 @@
   "tags": []
  },
  "delayed": {
-  "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; maintenance, slow loads",
+  "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; slow loads",
   "tags": []
  },
  "boarding": {
@@ -893,6 +893,18 @@
  },
  "signal-stop": {
   "role": "Signal at red: wide eyes and a rail signal with the red lamp lit; stop, error, outage",
+  "tags": []
+ },
+ "on-time": {
+  "role": "On time: sunglasses and a flip board with green flaps that read OK; running fine, no news",
+  "tags": []
+ },
+ "departed": {
+  "role": "Departed: a wink and a flip board with white flaps that read DEP; sent, gone, shipped",
+  "tags": []
+ },
+ "maintenance": {
+  "role": "Maintenance: white hard hat, a traffic cone and a flip board with amber flaps that read MNT; planned downtime",
   "tags": []
  }
 }
