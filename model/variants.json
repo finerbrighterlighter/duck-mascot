@@ -2426,5 +2426,107 @@
    ],
    "across": "body"
   }
+ },
+ "train-driver": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "driver_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#2c4f9e",
+     "prop_light": "#e8edf5",
+     "prop_dark": "#1a2a4f"
+    }
+   },
+   {
+    "prop": "locomotive",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#c8102e",
+     "prop_dark": "#222222",
+     "prop_extra": "#e6b800",
+     "prop_light": "#ffe28a"
+    }
+   }
+  ]
+ },
+ "train-spotter": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "beanie",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#2f5d50",
+     "prop_light": "#f2f2f2"
+    }
+   },
+   {
+    "prop": "binoculars",
+    "at": "body.front",
+    "colours": {
+     "prop_dark": "#00205b",
+     "prop_extra": "#333333",
+     "prop_light": "#7cc4ff"
+    }
+   },
+   {
+    "prop": "locomotive",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_accent": "#c8102e",
+     "prop_dark": "#222222",
+     "prop_extra": "#e6b800",
+     "prop_light": "#ffe28a"
+    }
+   }
+  ],
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  }
+ },
+ "signal-go": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "rail_signal",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#2b2f36",
+     "prop_accent": "#4a1c1f",
+     "prop_extra": "#4a3a14",
+     "prop_light": "#2ee06a"
+    }
+   }
+  ]
+ },
+ "signal-stop": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_wide",
+   "eye_r": "eye_r_wide"
+  },
+  "add": [
+   {
+    "prop": "rail_signal",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#2b2f36",
+     "prop_accent": "#ff3b30",
+     "prop_extra": "#4a3a14",
+     "prop_light": "#173d24"
+    }
+   }
+  ]
  }
 }

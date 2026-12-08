@@ -4872,6 +4872,120 @@
     }
    },
    "hash": "b79cc4395ad62c86"
+  },
+  "train-driver": {
+   "group": "Work",
+   "role": "Train driver: striped driver cap, happy eyes and a red steam locomotive; trains, travel",
+   "tags": [
+    "job:train-driver"
+   ],
+   "files": {
+    "svg": "svg/train-driver.svg",
+    "png": {
+     "16": "png/train-driver-16.png",
+     "32": "png/train-driver-32.png",
+     "180": "png/train-driver-180.png",
+     "512": "png/train-driver-512.png"
+    },
+    "ico": "ico/train-driver.ico",
+    "blueprint": "svg/blueprint/train-driver.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/train-driver.svg",
+    "glb": "3d/train-driver.glb",
+    "obj": "3d/train-driver.obj",
+    "mtl": "3d/train-driver.mtl",
+    "stl": "3d/train-driver.stl",
+    "printStl": "3d/train-driver-print.stl",
+    "views": {
+     "front": "views/train-driver-front.svg",
+     "side": "views/train-driver-side.svg",
+     "top": "views/train-driver-top.svg"
+    }
+   },
+   "hash": "f8e07ce64a885aa9"
+  },
+  "train-spotter": {
+   "group": "Props",
+   "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",
+   "tags": [],
+   "files": {
+    "svg": "svg/train-spotter.svg",
+    "png": {
+     "16": "png/train-spotter-16.png",
+     "32": "png/train-spotter-32.png",
+     "180": "png/train-spotter-180.png",
+     "512": "png/train-spotter-512.png"
+    },
+    "ico": "ico/train-spotter.ico",
+    "blueprint": "svg/blueprint/train-spotter.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/train-spotter.svg",
+    "glb": "3d/train-spotter.glb",
+    "obj": "3d/train-spotter.obj",
+    "mtl": "3d/train-spotter.mtl",
+    "stl": "3d/train-spotter.stl",
+    "printStl": "3d/train-spotter-print.stl",
+    "views": {
+     "front": "views/train-spotter-front.svg",
+     "side": "views/train-spotter-side.svg",
+     "top": "views/train-spotter-top.svg"
+    }
+   },
+   "hash": "555dce631e641975"
+  },
+  "signal-go": {
+   "group": "Props",
+   "role": "Signal at green: happy eyes and a rail signal with the green lamp lit; all clear, status OK",
+   "tags": [],
+   "files": {
+    "svg": "svg/signal-go.svg",
+    "png": {
+     "16": "png/signal-go-16.png",
+     "32": "png/signal-go-32.png",
+     "180": "png/signal-go-180.png",
+     "512": "png/signal-go-512.png"
+    },
+    "ico": "ico/signal-go.ico",
+    "blueprint": "svg/blueprint/signal-go.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/signal-go.svg",
+    "glb": "3d/signal-go.glb",
+    "obj": "3d/signal-go.obj",
+    "mtl": "3d/signal-go.mtl",
+    "stl": "3d/signal-go.stl",
+    "printStl": "3d/signal-go-print.stl",
+    "views": {
+     "front": "views/signal-go-front.svg",
+     "side": "views/signal-go-side.svg",
+     "top": "views/signal-go-top.svg"
+    }
+   },
+   "hash": "8f6ce017de6f894f"
+  },
+  "signal-stop": {
+   "group": "Props",
+   "role": "Signal at red: wide eyes and a rail signal with the red lamp lit; stop, error, outage",
+   "tags": [],
+   "files": {
+    "svg": "svg/signal-stop.svg",
+    "png": {
+     "16": "png/signal-stop-16.png",
+     "32": "png/signal-stop-32.png",
+     "180": "png/signal-stop-180.png",
+     "512": "png/signal-stop-512.png"
+    },
+    "ico": "ico/signal-stop.ico",
+    "blueprint": "svg/blueprint/signal-stop.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/signal-stop.svg",
+    "glb": "3d/signal-stop.glb",
+    "obj": "3d/signal-stop.obj",
+    "mtl": "3d/signal-stop.mtl",
+    "stl": "3d/signal-stop.stl",
+    "printStl": "3d/signal-stop-print.stl",
+    "views": {
+     "front": "views/signal-stop-front.svg",
+     "side": "views/signal-stop-side.svg",
+     "top": "views/signal-stop-top.svg"
+    }
+   },
+   "hash": "81bf9fa08aa7b0cc"
   }
  },
  "quack": {

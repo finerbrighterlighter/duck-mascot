@@ -23,11 +23,13 @@
     "pilgrim_hat",
     "conductor_cap",
     "conductor_cap-station-master-dark",
+    "driver_cap",
     "ice_pack",
     "umbrella_hat",
     "snow_cap",
     "umbrella_inside_out",
-    "beanie-sleet"
+    "beanie-sleet",
+    "beanie-train-spotter"
    ]
   },
   {
@@ -164,7 +166,10 @@
     "paper_stack",
     "fog_bank",
     "slush",
-    "ice_patch"
+    "ice_patch",
+    "locomotive",
+    "rail_signal",
+    "rail_signal-signal-stop"
    ]
   },
   {
@@ -353,7 +358,12 @@
   "cloud": "Cloud",
   "moon_stars": "Moon and stars",
   "conductor_cap-station-master-dark": "Conductor cap (light blue)",
-  "flap_board-station-master-dark": "Departure board (DUX, light frame)"
+  "flap_board-station-master-dark": "Departure board (DUX, light frame)",
+  "driver_cap": "Train driver cap",
+  "locomotive": "Steam locomotive",
+  "rail_signal": "Rail signal",
+  "beanie-train-spotter": "Beanie (green)",
+  "rail_signal-signal-stop": "Rail signal (red)"
  },
  "faces": {
   "open": "Plain",

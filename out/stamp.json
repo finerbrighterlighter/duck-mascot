@@ -1,8 +1,8 @@
 {
  "format": "stamp/1",
  "source": "duck-mascot",
- "hash": "236f1666be46b8a6",
- "count": 169,
+ "hash": "a9e32101ed2dd1c1",
+ "count": 173,
  "items": {
   "angry": "ba3dcd8b7c07cc89",
   "archivist": "54ed84c35e762d96",
@@ -134,6 +134,8 @@
   "santa": "600bc33a6481524d",
   "scarf": "1a26d3442bb982ce",
   "sceptic": "b596feb88850f98f",
+  "signal-go": "8f6ce017de6f894f",
+  "signal-stop": "81bf9fa08aa7b0cc",
   "sitting": "aa01dfae02452f31",
   "sleep": "ef44b42ec7fa0afd",
   "sleet": "516fbc381e1ac097",
@@ -161,6 +163,8 @@
   "thingyan": "afd31ee2c37994f7",
   "thinking": "d33408fd7c002d21",
   "ticket-inspector": "aae3e294bf2a55e5",
+  "train-driver": "f8e07ce64a885aa9",
+  "train-spotter": "555dce631e641975",
   "tv-bars": "21649b4f61eac062",
   "usage-meter": "409d2d39c683ff0d",
   "valentine": "266d1755a29943e9",

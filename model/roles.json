@@ -876,5 +876,23 @@
   "tags": [
    "event"
   ]
+ },
+ "train-driver": {
+  "role": "Train driver: striped driver cap, happy eyes and a red steam locomotive; trains, travel",
+  "tags": [
+   "job:train-driver"
+  ]
+ },
+ "train-spotter": {
+  "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",
+  "tags": []
+ },
+ "signal-go": {
+  "role": "Signal at green: happy eyes and a rail signal with the green lamp lit; all clear, status OK",
+  "tags": []
+ },
+ "signal-stop": {
+  "role": "Signal at red: wide eyes and a rail signal with the red lamp lit; stop, error, outage",
+  "tags": []
  }
 }

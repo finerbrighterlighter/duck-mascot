@@ -1,0 +1,163 @@
+# duck-mascot train-spotter
+newmtl c_001621
+Kd 0.0000 0.0863 0.1294
+illum 1
+newmtl c_001b26
+Kd 0.0000 0.1059 0.1490
+illum 1
+newmtl c_001f3f
+Kd 0.0000 0.1216 0.2471
+illum 1
+newmtl c_00204c
+Kd 0.0000 0.1255 0.2980
+illum 1
+newmtl c_00205b
+Kd 0.0000 0.1255 0.3569
+illum 1
+newmtl c_00889a
+Kd 0.0000 0.5333 0.6039
+illum 1
+newmtl c_009bab
+Kd 0.0000 0.6078 0.6706
+illum 1
+newmtl c_00b1ff
+Kd 0.0000 0.6941 1.0000
+illum 1
+newmtl c_121212
+Kd 0.0706 0.0706 0.0706
+illum 1
+newmtl c_161616
+Kd 0.0863 0.0863 0.0863
+illum 1
+newmtl c_1d1d1d
+Kd 0.1137 0.1137 0.1137
+illum 1
+newmtl c_1e1e1e
+Kd 0.1176 0.1176 0.1176
+illum 1
+newmtl c_1e3b29
+Kd 0.1176 0.2314 0.1608
+illum 1
+newmtl c_1f1f1f
+Kd 0.1216 0.1216 0.1216
+illum 1
+newmtl c_222222
+Kd 0.1333 0.1333 0.1333
+illum 1
+newmtl c_22442e
+Kd 0.1333 0.2667 0.1804
+illum 1
+newmtl c_232323
+Kd 0.1373 0.1373 0.1373
+illum 1
+newmtl c_295240
+Kd 0.1608 0.3216 0.2510
+illum 1
+newmtl c_2c2c2c
+Kd 0.1725 0.1725 0.1725
+illum 1
+newmtl c_2c4a85
+Kd 0.1725 0.2902 0.5216
+illum 1
+newmtl c_2c5748
+Kd 0.1725 0.3412 0.2824
+illum 1
+newmtl c_2f2f2f
+Kd 0.1843 0.1843 0.1843
+illum 1
+newmtl c_2f5d50
+Kd 0.1843 0.3647 0.3137
+illum 1
+newmtl c_333333
+Kd 0.2000 0.2000 0.2000
+illum 1
+newmtl c_4dbcff
+Kd 0.3020 0.7373 1.0000
+illum 1
+newmtl c_7cc4ff
+Kd 0.4863 0.7686 1.0000
+illum 1
+newmtl c_7d0a44
+Kd 0.4902 0.0392 0.2667
+illum 1
+newmtl c_8f0b50
+Kd 0.5608 0.0431 0.3137
+illum 1
+newmtl c_9f9f9f
+Kd 0.6235 0.6235 0.6235
+illum 1
+newmtl c_af0e3f
+Kd 0.6863 0.0549 0.2471
+illum 1
+newmtl c_b5b5b5
+Kd 0.7098 0.7098 0.7098
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_bb0f37
+Kd 0.7333 0.0588 0.2157
+illum 1
+newmtl c_c75d00
+Kd 0.7804 0.3647 0.0000
+illum 1
+newmtl c_c8102e
+Kd 0.7843 0.0627 0.1804
+illum 1
+newmtl c_d6d6d6
+Kd 0.8392 0.8392 0.8392
+illum 1
+newmtl c_de7500
+Kd 0.8706 0.4588 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_e4e4e4
+Kd 0.8941 0.8941 0.8941
+illum 1
+newmtl c_e69600
+Kd 0.9020 0.5882 0.0000
+illum 1
+newmtl c_e6a800
+Kd 0.9020 0.6588 0.0000
+illum 1
+newmtl c_e6b800
+Kd 0.9020 0.7216 0.0000
+illum 1
+newmtl c_e76600
+Kd 0.9059 0.4000 0.0000
+illum 1
+newmtl c_f2f2f2
+Kd 0.9490 0.9490 0.9490
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8304
+Kd 1.0000 0.5137 0.0157
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ff8b3f
+Kd 1.0000 0.5451 0.2471
+illum 1
+newmtl c_ffb700
+Kd 1.0000 0.7176 0.0000
+illum 1
+newmtl c_ffca00
+Kd 1.0000 0.7922 0.0000
+illum 1
+newmtl c_ffd16d
+Kd 1.0000 0.8196 0.4275
+illum 1
+newmtl c_ffdc00
+Kd 1.0000 0.8627 0.0000
+illum 1
+newmtl c_ffe804
+Kd 1.0000 0.9098 0.0157
+illum 1
