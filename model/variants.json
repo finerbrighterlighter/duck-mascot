@@ -2455,6 +2455,86 @@
    }
   ]
  },
+ "porter": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "luggage_pile",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#a8743f",
+     "prop_accent": "#4a2c16",
+     "prop_light": "#c8102e",
+     "prop_extra": "#ffdc00"
+    }
+   }
+  ]
+ },
+ "porter-old-data": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "cargo_old",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#b08850",
+     "prop_dark": "#5a3a22",
+     "prop_accent": "#efe4c8",
+     "prop_extra": "#2b2f36"
+    }
+   }
+  ]
+ },
+ "porter-new-data": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "cargo_new",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#f4f6fa",
+     "prop_accent": "#1e88e5",
+     "prop_extra": "#ffffff",
+     "prop_dark": "#0b1220"
+    }
+   }
+  ]
+ },
  "train-spotter": {
   "palette": "station",
   "add": [

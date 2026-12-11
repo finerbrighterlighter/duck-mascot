@@ -1,0 +1,109 @@
+# duck-mascot porter
+newmtl c_001621
+Kd 0.0000 0.0863 0.1294
+illum 1
+newmtl c_001b26
+Kd 0.0000 0.1059 0.1490
+illum 1
+newmtl c_001f3f
+Kd 0.0000 0.1216 0.2471
+illum 1
+newmtl c_00204c
+Kd 0.0000 0.1255 0.2980
+illum 1
+newmtl c_00205b
+Kd 0.0000 0.1255 0.3569
+illum 1
+newmtl c_04090b
+Kd 0.0157 0.0353 0.0431
+illum 1
+newmtl c_050b0e
+Kd 0.0196 0.0431 0.0549
+illum 1
+newmtl c_080f17
+Kd 0.0314 0.0588 0.0902
+illum 1
+newmtl c_09111b
+Kd 0.0353 0.0667 0.1059
+illum 1
+newmtl c_0b1220
+Kd 0.0431 0.0706 0.1255
+illum 1
+newmtl c_361310
+Kd 0.2118 0.0745 0.0627
+illum 1
+newmtl c_401613
+Kd 0.2510 0.0863 0.0745
+illum 1
+newmtl c_462215
+Kd 0.2745 0.1333 0.0824
+illum 1
+newmtl c_482715
+Kd 0.2824 0.1529 0.0824
+illum 1
+newmtl c_4a2c16
+Kd 0.2902 0.1725 0.0863
+illum 1
+newmtl c_7d0a44
+Kd 0.4902 0.0392 0.2667
+illum 1
+newmtl c_813e30
+Kd 0.5059 0.2431 0.1882
+illum 1
+newmtl c_8f0b50
+Kd 0.5608 0.0431 0.3137
+illum 1
+newmtl c_954538
+Kd 0.5843 0.2706 0.2196
+illum 1
+newmtl c_a0603c
+Kd 0.6275 0.3765 0.2353
+illum 1
+newmtl c_a46a3d
+Kd 0.6431 0.4157 0.2392
+illum 1
+newmtl c_a8743f
+Kd 0.6588 0.4549 0.2471
+illum 1
+newmtl c_af0e3f
+Kd 0.6863 0.0549 0.2471
+illum 1
+newmtl c_ba2c00
+Kd 0.7294 0.1725 0.0000
+illum 1
+newmtl c_bb0f37
+Kd 0.7333 0.0588 0.2157
+illum 1
+newmtl c_c8102e
+Kd 0.7843 0.0627 0.1804
+illum 1
+newmtl c_de7500
+Kd 0.8706 0.4588 0.0000
+illum 1
+newmtl c_e23a05
+Kd 0.8863 0.2275 0.0196
+illum 1
+newmtl c_ff4200
+Kd 1.0000 0.2588 0.0000
+illum 1
+newmtl c_ff6700
+Kd 1.0000 0.4039 0.0000
+illum 1
+newmtl c_ff8304
+Kd 1.0000 0.5137 0.0157
+illum 1
+newmtl c_ff8b00
+Kd 1.0000 0.5451 0.0000
+illum 1
+newmtl c_ffb700
+Kd 1.0000 0.7176 0.0000
+illum 1
+newmtl c_ffca00
+Kd 1.0000 0.7922 0.0000
+illum 1
+newmtl c_ffdc00
+Kd 1.0000 0.8627 0.0000
+illum 1
+newmtl c_ffe804
+Kd 1.0000 0.9098 0.0157
+illum 1

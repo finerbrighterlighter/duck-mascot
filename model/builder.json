@@ -134,6 +134,9 @@
     "can",
     "suitcase",
     "suitcase-next-stop",
+    "luggage_pile",
+    "cargo_old",
+    "cargo_new",
     "database",
     "book_stack",
     "book_cart",
@@ -371,7 +374,10 @@
   "flap_board_ok": "Departure board (OK)",
   "flap_board_dep": "Departure board (DEP)",
   "flap_board_mnt": "Departure board (MNT)",
-  "traffic_cone": "Traffic cone"
+  "traffic_cone": "Traffic cone",
+  "luggage_pile": "Luggage pile",
+  "cargo_old": "Old data crate (floppy)",
+  "cargo_new": "New data parcels"
  },
  "faces": {
   "open": "Plain",

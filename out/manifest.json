@@ -4903,6 +4903,96 @@
    },
    "hash": "f8e07ce64a885aa9"
   },
+  "porter": {
+   "group": "Work",
+   "role": "Porter: conductor cap and a pile of luggage, a trunk with a red suitcase on top: moves things, transfers, uploads",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter.svg",
+    "png": {
+     "16": "png/porter-16.png",
+     "32": "png/porter-32.png",
+     "180": "png/porter-180.png",
+     "512": "png/porter-512.png"
+    },
+    "ico": "ico/porter.ico",
+    "blueprint": "svg/blueprint/porter.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter.svg",
+    "glb": "3d/porter.glb",
+    "obj": "3d/porter.obj",
+    "mtl": "3d/porter.mtl",
+    "stl": "3d/porter.stl",
+    "printStl": "3d/porter-print.stl",
+    "views": {
+     "front": "views/porter-front.svg",
+     "side": "views/porter-side.svg",
+     "top": "views/porter-top.svg"
+    }
+   },
+   "hash": "7db9a3bce86878b1"
+  },
+  "porter-old-data": {
+   "group": "Work",
+   "role": "Porter with old data: tired eyes, a wooden crate with a floppy disk and a tied bundle of printouts: legacy data, old versions, migrations from",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-old-data.svg",
+    "png": {
+     "16": "png/porter-old-data-16.png",
+     "32": "png/porter-old-data-32.png",
+     "180": "png/porter-old-data-180.png",
+     "512": "png/porter-old-data-512.png"
+    },
+    "ico": "ico/porter-old-data.ico",
+    "blueprint": "svg/blueprint/porter-old-data.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-old-data.svg",
+    "glb": "3d/porter-old-data.glb",
+    "obj": "3d/porter-old-data.obj",
+    "mtl": "3d/porter-old-data.mtl",
+    "stl": "3d/porter-old-data.stl",
+    "printStl": "3d/porter-old-data-print.stl",
+    "views": {
+     "front": "views/porter-old-data-front.svg",
+     "side": "views/porter-old-data-side.svg",
+     "top": "views/porter-old-data-top.svg"
+    }
+   },
+   "hash": "86d7b52ef7fe265f"
+  },
+  "porter-new-data": {
+   "group": "Work",
+   "role": "Porter with new data: clean white parcels with blue tape and a scan code: fresh data, new releases, migrations to",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-new-data.svg",
+    "png": {
+     "16": "png/porter-new-data-16.png",
+     "32": "png/porter-new-data-32.png",
+     "180": "png/porter-new-data-180.png",
+     "512": "png/porter-new-data-512.png"
+    },
+    "ico": "ico/porter-new-data.ico",
+    "blueprint": "svg/blueprint/porter-new-data.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-new-data.svg",
+    "glb": "3d/porter-new-data.glb",
+    "obj": "3d/porter-new-data.obj",
+    "mtl": "3d/porter-new-data.mtl",
+    "stl": "3d/porter-new-data.stl",
+    "printStl": "3d/porter-new-data-print.stl",
+    "views": {
+     "front": "views/porter-new-data-front.svg",
+     "side": "views/porter-new-data-side.svg",
+     "top": "views/porter-new-data-top.svg"
+    }
+   },
+   "hash": "56fef901c2f0e5c5"
+  },
   "train-spotter": {
    "group": "Props",
    "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",

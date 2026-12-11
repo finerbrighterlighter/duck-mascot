@@ -883,6 +883,24 @@
    "job:train-driver"
   ]
  },
+ "porter": {
+  "role": "Porter: conductor cap and a pile of luggage, a trunk with a red suitcase on top: moves things, transfers, uploads",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ "porter-old-data": {
+  "role": "Porter with old data: tired eyes, a wooden crate with a floppy disk and a tied bundle of printouts: legacy data, old versions, migrations from",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ "porter-new-data": {
+  "role": "Porter with new data: clean white parcels with blue tape and a scan code: fresh data, new releases, migrations to",
+  "tags": [
+   "job:porter"
+  ]
+ },
  "train-spotter": {
   "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",
   "tags": []
