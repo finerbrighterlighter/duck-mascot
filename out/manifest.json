@@ -4905,7 +4905,7 @@
   },
   "porter": {
    "group": "Work",
-   "role": "Porter: conductor cap and a pile of luggage, a trunk with a red suitcase on top: moves things, transfers, uploads",
+   "role": "Porter: conductor cap and happy eyes, hands free: a base for any cargo",
    "tags": [
     "job:porter"
    ],
@@ -4931,7 +4931,97 @@
      "top": "views/porter-top.svg"
     }
    },
-   "hash": "7db9a3bce86878b1"
+   "hash": "7f897dea693d237b"
+  },
+  "porter-luggage": {
+   "group": "Work",
+   "role": "Porter with luggage: a trunk with a red suitcase on top: moves things, transfers, uploads",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-luggage.svg",
+    "png": {
+     "16": "png/porter-luggage-16.png",
+     "32": "png/porter-luggage-32.png",
+     "180": "png/porter-luggage-180.png",
+     "512": "png/porter-luggage-512.png"
+    },
+    "ico": "ico/porter-luggage.ico",
+    "blueprint": "svg/blueprint/porter-luggage.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-luggage.svg",
+    "glb": "3d/porter-luggage.glb",
+    "obj": "3d/porter-luggage.obj",
+    "mtl": "3d/porter-luggage.mtl",
+    "stl": "3d/porter-luggage.stl",
+    "printStl": "3d/porter-luggage-print.stl",
+    "views": {
+     "front": "views/porter-luggage-front.svg",
+     "side": "views/porter-luggage-side.svg",
+     "top": "views/porter-luggage-top.svg"
+    }
+   },
+   "hash": "2c312c471622c926"
+  },
+  "porter-papers": {
+   "group": "Work",
+   "role": "Porter with a trolley of paper stacks: paperwork, documents, data in transit",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-papers.svg",
+    "png": {
+     "16": "png/porter-papers-16.png",
+     "32": "png/porter-papers-32.png",
+     "180": "png/porter-papers-180.png",
+     "512": "png/porter-papers-512.png"
+    },
+    "ico": "ico/porter-papers.ico",
+    "blueprint": "svg/blueprint/porter-papers.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-papers.svg",
+    "glb": "3d/porter-papers.glb",
+    "obj": "3d/porter-papers.obj",
+    "mtl": "3d/porter-papers.mtl",
+    "stl": "3d/porter-papers.stl",
+    "printStl": "3d/porter-papers-print.stl",
+    "views": {
+     "front": "views/porter-papers-front.svg",
+     "side": "views/porter-papers-side.svg",
+     "top": "views/porter-papers-top.svg"
+    }
+   },
+   "hash": "2fa8225b34516192"
+  },
+  "porter-trolley": {
+   "group": "Work",
+   "role": "Porter with a luggage trolley: a trunk, a tall red suitcase and a small case: travel, big moves",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-trolley.svg",
+    "png": {
+     "16": "png/porter-trolley-16.png",
+     "32": "png/porter-trolley-32.png",
+     "180": "png/porter-trolley-180.png",
+     "512": "png/porter-trolley-512.png"
+    },
+    "ico": "ico/porter-trolley.ico",
+    "blueprint": "svg/blueprint/porter-trolley.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-trolley.svg",
+    "glb": "3d/porter-trolley.glb",
+    "obj": "3d/porter-trolley.obj",
+    "mtl": "3d/porter-trolley.mtl",
+    "stl": "3d/porter-trolley.stl",
+    "printStl": "3d/porter-trolley-print.stl",
+    "views": {
+     "front": "views/porter-trolley-front.svg",
+     "side": "views/porter-trolley-side.svg",
+     "top": "views/porter-trolley-top.svg"
+    }
+   },
+   "hash": "e7a26c0915c9e1c8"
   },
   "porter-old-data": {
    "group": "Work",

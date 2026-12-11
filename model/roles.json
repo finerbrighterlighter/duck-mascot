@@ -884,7 +884,25 @@
   ]
  },
  "porter": {
-  "role": "Porter: conductor cap and a pile of luggage, a trunk with a red suitcase on top: moves things, transfers, uploads",
+  "role": "Porter: conductor cap and happy eyes, hands free: a base for any cargo",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ "porter-luggage": {
+  "role": "Porter with luggage: a trunk with a red suitcase on top: moves things, transfers, uploads",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ "porter-papers": {
+  "role": "Porter with a trolley of paper stacks: paperwork, documents, data in transit",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ "porter-trolley": {
+  "role": "Porter with a luggage trolley: a trunk, a tall red suitcase and a small case: travel, big moves",
   "tags": [
    "job:porter"
   ]

@@ -137,6 +137,8 @@
     "luggage_pile",
     "cargo_old",
     "cargo_new",
+    "trolley_papers",
+    "trolley_luggage",
     "database",
     "book_stack",
     "book_cart",
@@ -377,7 +379,9 @@
   "traffic_cone": "Traffic cone",
   "luggage_pile": "Luggage pile",
   "cargo_old": "Old data crate (floppy)",
-  "cargo_new": "New data parcels"
+  "cargo_new": "New data parcels",
+  "trolley_papers": "Trolley with paper stacks",
+  "trolley_luggage": "Luggage trolley"
  },
  "faces": {
   "open": "Plain",

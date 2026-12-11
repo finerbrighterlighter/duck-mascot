@@ -2470,6 +2470,24 @@
      "prop_dark": "#0b1220",
      "prop_extra": "#ffdc00"
     }
+   }
+  ]
+ },
+ "porter-luggage": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
    },
    {
     "prop": "luggage_pile",
@@ -2479,6 +2497,62 @@
      "prop_accent": "#4a2c16",
      "prop_light": "#c8102e",
      "prop_extra": "#ffdc00"
+    }
+   }
+  ]
+ },
+ "porter-papers": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "trolley_papers",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#6b7480",
+     "prop_extra": "#9aa3ad",
+     "prop_light": "#fbfaf3",
+     "prop_accent": "#c8102e"
+    }
+   }
+  ]
+ },
+ "porter-trolley": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_happy",
+   "eye_r": "eye_r_happy"
+  },
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "trolley_luggage",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_dark": "#6b7480",
+     "prop_extra": "#ffdc00",
+     "prop_light": "#a8743f",
+     "prop_accent": "#c8102e"
     }
    }
   ]
