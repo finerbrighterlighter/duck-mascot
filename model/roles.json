@@ -919,6 +919,12 @@
    "job:porter"
   ]
  },
+ "porter-sealed": {
+  "role": "Porter with sealed cargo: a steel crate with red seal tape, a wax seal and a gold padlock: private or locked data, confidential transfers",
+  "tags": [
+   "job:porter"
+  ]
+ },
  "train-spotter": {
   "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",
   "tags": []

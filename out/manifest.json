@@ -5083,6 +5083,36 @@
    },
    "hash": "56fef901c2f0e5c5"
   },
+  "porter-sealed": {
+   "group": "Work",
+   "role": "Porter with sealed cargo: a steel crate with red seal tape, a wax seal and a gold padlock: private or locked data, confidential transfers",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-sealed.svg",
+    "png": {
+     "16": "png/porter-sealed-16.png",
+     "32": "png/porter-sealed-32.png",
+     "180": "png/porter-sealed-180.png",
+     "512": "png/porter-sealed-512.png"
+    },
+    "ico": "ico/porter-sealed.ico",
+    "blueprint": "svg/blueprint/porter-sealed.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-sealed.svg",
+    "glb": "3d/porter-sealed.glb",
+    "obj": "3d/porter-sealed.obj",
+    "mtl": "3d/porter-sealed.mtl",
+    "stl": "3d/porter-sealed.stl",
+    "printStl": "3d/porter-sealed-print.stl",
+    "views": {
+     "front": "views/porter-sealed-front.svg",
+     "side": "views/porter-sealed-side.svg",
+     "top": "views/porter-sealed-top.svg"
+    }
+   },
+   "hash": "24968c6a94b22c62"
+  },
   "train-spotter": {
    "group": "Props",
    "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",

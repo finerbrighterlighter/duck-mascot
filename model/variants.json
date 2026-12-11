@@ -2609,6 +2609,30 @@
    }
   ]
  },
+ "porter-sealed": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "cargo_sealed",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#8593a3",
+     "prop_dark": "#3a4250",
+     "prop_accent": "#c8102e",
+     "prop_extra": "#e6b800"
+    }
+   }
+  ]
+ },
  "train-spotter": {
   "palette": "station",
   "add": [

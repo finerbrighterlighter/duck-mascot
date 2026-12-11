@@ -4,7 +4,7 @@
 
 <h1 align="center">duck-mascot</h1>
 
-<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 181 variants.</p>
+<p align="center">A yellow low-poly isometric duck, kept as a 3D box model, with a generator for 182 variants.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/repo-size/finerbrighterlighter/duck-mascot" alt="Repository size">
 </p>
 
-A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 181 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
+A yellow low-poly isometric duck, kept as a 3D box model. A small generator turns the model into the master duck and 182 variants: SVG, PNG, ICO, a favicon set, scroll-animation SVGs, 3D models (OBJ, STL, print STL, GLB), front/side/top views and a contact sheet.
 
 **Build your own duck:** [duck.htunteza.com](https://duck.htunteza.com) is a web page that puts a duck together from the kit's parts: colour, face, hat, outfit, things to hold and more. It runs in your browser and downloads SVG or PNG. See [Duck builder](#duck-builder).
 
@@ -155,6 +155,7 @@ The master `duck.svg` is about 4 KB (budget 4.5 KB), 512 × 512, with a `viewBox
 | | `porter` | Conductor cap and happy eyes, no cargo: a base porter |
 | | `porter-luggage`, `porter-papers`, `porter-trolley` | Porter with a pile of luggage; with a trolley of paper stacks (documents, data in transit); with a luggage trolley (travel, big moves) |
 | | `porter-old-data`, `porter-new-data` | Conductor cap with cargo. Old: a wooden crate with a floppy disk and printouts, tired eyes. New: white parcels with blue tape and a scan code. Use the pair for migrations, before and after |
+| | `porter-sealed` | Conductor cap and a steel crate with red seal tape, a wax seal and a gold padlock: private or locked data |
 | | `migraine` | An ice pack on the head, eyes shut: migraine research |
 | | `privacy`, `survival`, `grant` | A padlock on a database; a Kaplan-Meier curve on a clipboard; papers and a money bag |
 | Places | `burmese` | Myanmar: gaung baung headwrap and thanaka on the cheeks |

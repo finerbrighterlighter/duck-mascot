@@ -137,6 +137,7 @@
     "luggage_pile",
     "cargo_old",
     "cargo_new",
+    "cargo_sealed",
     "trolley_papers",
     "trolley_luggage",
     "database",
@@ -381,7 +382,8 @@
   "cargo_old": "Old data crate (floppy)",
   "cargo_new": "New data parcels",
   "trolley_papers": "Trolley with paper stacks",
-  "trolley_luggage": "Luggage trolley"
+  "trolley_luggage": "Luggage trolley",
+  "cargo_sealed": "Sealed crate (padlock)"
  },
  "faces": {
   "open": "Plain",
