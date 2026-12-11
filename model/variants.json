@@ -2633,6 +2633,58 @@
    }
   ]
  },
+ "porter-sealed-old": {
+  "palette": "station",
+  "swap": {
+   "eye_l": "eye_l_tired",
+   "eye_r": "eye_r_tired"
+  },
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "cargo_old_sealed",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#b08850",
+     "prop_dark": "#4a2c16",
+     "prop_accent": "#c8102e",
+     "prop_extra": "#2b2f36"
+    }
+   }
+  ]
+ },
+ "porter-sealed-new": {
+  "palette": "station",
+  "add": [
+   {
+    "prop": "conductor_cap",
+    "at": "head.top",
+    "colours": {
+     "prop_accent": "#00205b",
+     "prop_dark": "#0b1220",
+     "prop_extra": "#ffdc00"
+    }
+   },
+   {
+    "prop": "cargo_new_sealed",
+    "at": "foot_l.base",
+    "colours": {
+     "prop_light": "#f4f6fa",
+     "prop_accent": "#1e88e5",
+     "prop_extra": "#2ee06a",
+     "prop_dark": "#0b1220"
+    }
+   }
+  ]
+ },
  "train-spotter": {
   "palette": "station",
   "add": [

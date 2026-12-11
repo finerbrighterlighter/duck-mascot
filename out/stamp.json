@@ -1,8 +1,8 @@
 {
  "format": "stamp/1",
  "source": "duck-mascot",
- "hash": "32dd695e0f99f7da",
- "count": 183,
+ "hash": "9d9546df2c90a5e5",
+ "count": 185,
  "items": {
   "angry": "ba3dcd8b7c07cc89",
   "archivist": "54ed84c35e762d96",
@@ -127,6 +127,8 @@
   "porter-old-data": "86d7b52ef7fe265f",
   "porter-papers": "2fa8225b34516192",
   "porter-sealed": "24968c6a94b22c62",
+  "porter-sealed-new": "85afa7fbf5285f29",
+  "porter-sealed-old": "9dd30e007d27ed87",
   "porter-trolley": "e7a26c0915c9e1c8",
   "pride": "b79cc4395ad62c86",
   "privacy": "0501b6ceafe53ad2",

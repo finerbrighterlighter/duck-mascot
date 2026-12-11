@@ -16,7 +16,7 @@ GROUPS = {
     "Work": ["data-engineer", "data-janitor", "janitor", "phd-student", "phd-defended", "epidemiologist", "doctor", "dentist", "researcher", "lab",
              "reviewer-2", "deadline", "blood-donor", "photographer", "popcorn", "writer",
              "imputation", "speaker", "conference", "datathon", "published", "librarian", "web-builder",
-             "usage-meter", "archivist", "station-master", "station-master-dark", "ticket-inspector", "train-driver", "porter", "porter-luggage", "porter-papers", "porter-trolley", "porter-old-data", "porter-new-data", "porter-sealed", "migraine", "privacy", "survival", "grant"],
+             "usage-meter", "archivist", "station-master", "station-master-dark", "ticket-inspector", "train-driver", "porter", "porter-luggage", "porter-papers", "porter-trolley", "porter-old-data", "porter-new-data", "porter-sealed", "porter-sealed-old", "porter-sealed-new", "migraine", "privacy", "survival", "grant"],
     "Places": ["burmese", "burmese-longyi", "burmese-flag", "burmese-flag-old", "myanmar-flag", "myanmar-flag-old", "thai", "thai-flag", "norway",
                "norway-winter", "viking", "ghana-visit", "lusekofte", "brunost", "polar-night", "midnight-sun", "mohinga", "chinlone", "mango-sticky-rice"],
     "Seasons": ["thingyan", "songkran", "syttende-mai", "santa", "halloween",

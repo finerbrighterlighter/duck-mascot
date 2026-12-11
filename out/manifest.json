@@ -5113,6 +5113,66 @@
    },
    "hash": "24968c6a94b22c62"
   },
+  "porter-sealed-old": {
+   "group": "Work",
+   "role": "Porter with sealed old data: a wooden crate with a floppy disk, red seal tape, a wax seal and an iron padlock: locked legacy data, closed archives",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-sealed-old.svg",
+    "png": {
+     "16": "png/porter-sealed-old-16.png",
+     "32": "png/porter-sealed-old-32.png",
+     "180": "png/porter-sealed-old-180.png",
+     "512": "png/porter-sealed-old-512.png"
+    },
+    "ico": "ico/porter-sealed-old.ico",
+    "blueprint": "svg/blueprint/porter-sealed-old.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-sealed-old.svg",
+    "glb": "3d/porter-sealed-old.glb",
+    "obj": "3d/porter-sealed-old.obj",
+    "mtl": "3d/porter-sealed-old.mtl",
+    "stl": "3d/porter-sealed-old.stl",
+    "printStl": "3d/porter-sealed-old-print.stl",
+    "views": {
+     "front": "views/porter-sealed-old-front.svg",
+     "side": "views/porter-sealed-old-side.svg",
+     "top": "views/porter-sealed-old-top.svg"
+    }
+   },
+   "hash": "9dd30e007d27ed87"
+  },
+  "porter-sealed-new": {
+   "group": "Work",
+   "role": "Porter with sealed new data: white parcels with cross tape, a seal band and an e-lock with a green light: locked fresh data, embargoed releases",
+   "tags": [
+    "job:porter"
+   ],
+   "files": {
+    "svg": "svg/porter-sealed-new.svg",
+    "png": {
+     "16": "png/porter-sealed-new-16.png",
+     "32": "png/porter-sealed-new-32.png",
+     "180": "png/porter-sealed-new-180.png",
+     "512": "png/porter-sealed-new-512.png"
+    },
+    "ico": "ico/porter-sealed-new.ico",
+    "blueprint": "svg/blueprint/porter-sealed-new.svg",
+    "blueprint-yellow": "svg/blueprint-yellow/porter-sealed-new.svg",
+    "glb": "3d/porter-sealed-new.glb",
+    "obj": "3d/porter-sealed-new.obj",
+    "mtl": "3d/porter-sealed-new.mtl",
+    "stl": "3d/porter-sealed-new.stl",
+    "printStl": "3d/porter-sealed-new-print.stl",
+    "views": {
+     "front": "views/porter-sealed-new-front.svg",
+     "side": "views/porter-sealed-new-side.svg",
+     "top": "views/porter-sealed-new-top.svg"
+    }
+   },
+   "hash": "85afa7fbf5285f29"
+  },
   "train-spotter": {
    "group": "Props",
    "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",

@@ -925,6 +925,18 @@
    "job:porter"
   ]
  },
+ "porter-sealed-old": {
+  "role": "Porter with sealed old data: a wooden crate with a floppy disk, red seal tape, a wax seal and an iron padlock: locked legacy data, closed archives",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ "porter-sealed-new": {
+  "role": "Porter with sealed new data: white parcels with cross tape, a seal band and an e-lock with a green light: locked fresh data, embargoed releases",
+  "tags": [
+   "job:porter"
+  ]
+ },
  "train-spotter": {
   "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",
   "tags": []
